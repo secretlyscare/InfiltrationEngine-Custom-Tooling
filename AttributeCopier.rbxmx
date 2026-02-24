@@ -1,0 +1,89 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+	<External>null</External>
+	<External>nil</External>
+	<Item class="Folder" referent="RBX284828DABC35485A9E5E9C20106DE023">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<string name="Name">AttributeCopier</string>
+			<int64 name="SourceAssetId">-1</int64>
+			<BinaryString name="Tags"></BinaryString>
+		</Properties>
+		<Item class="Script" referent="RBX5E46A5E14EC64333A034772CC3900C0D">
+			<Properties>
+				<ProtectedString name="Source"><![CDATA[local copiedAttributes = {}
+local toolbar = plugin:CreateToolbar("Attribute Copier")
+local selection = game:GetService("Selection")
+local copy = toolbar:CreateButton(
+	"Copy",
+	"Copies the attributes on the selected object",
+	"rbxassetid://112854289700790",
+	"Copy"
+)
+local paste = toolbar:CreateButton(
+	"Paste",
+	"Adds the copied attributes to the selected object",
+	"rbxassetid://110709729366049",
+	"Paste"
+)
+
+local cut = toolbar:CreateButton(
+	"Cut",
+	"Equivilant to copy but deletes attributes off of the selected object",
+	"rbxassetid://126604644877748",
+	"Cut"
+)
+
+paste.Click:Connect(function()
+	if copiedAttributes == {} or selection:Get() == {} then
+		return
+	end
+	for _, v in selection:Get() do
+		for i, b in copiedAttributes do
+			v:SetAttribute(i, b)
+		end
+	end
+end)
+
+local function copy2()
+	if selection:Get() == {} then
+		return
+	end
+	table.clear(copiedAttributes)
+	for _, v in selection:Get() do
+		local atts = v:GetAttributes()
+		for i, b in atts do
+			if copiedAttributes[i] ~= nil then
+				continue
+			end
+			copiedAttributes[i] = b
+		end
+	end
+end
+
+copy.Click:Connect(copy2)
+
+cut.Click:Connect(function()
+	copy2()
+	for _, v in selection:Get() do
+		local atts = v:GetAttributes()
+		for i, b in atts do
+			v:SetAttribute(i, nil)
+		end
+	end
+end)]]></ProtectedString>
+				<bool name="Disabled">false</bool>
+				<Content name="LinkedSource"><null></null></Content>
+				<token name="RunContext">3</token>
+				<string name="ScriptGuid">{76EC709E-7AAF-4114-987B-23D60D650D1B}</string>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<string name="Name">Script</string>
+				<int64 name="SourceAssetId">-1</int64>
+				<BinaryString name="Tags"></BinaryString>
+			</Properties>
+		</Item>
+	</Item>
+</roblox>
