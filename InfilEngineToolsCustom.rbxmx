@@ -1,7 +1,7 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Folder" referent="RBX78AA4AD953EC44DA98B4D45D8E36DBDA">
+	<Item class="Folder" referent="RBXFD1B69C77FBA421B81DA0B0D3E0FB6F5">
 		<Properties>
 			<Color3 name="IconTint">
 				<R>0</R>
@@ -16,7 +16,7 @@
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 		</Properties>
-		<Item class="ModuleScript" referent="RBX3CA5D425846F46FF8FFCB5E1FA36D5FF">
+		<Item class="ModuleScript" referent="RBX23DE7188292D414E89BD64B3214D568E">
 			<Properties>
 				<Content name="LinkedSource"><null></null></Content>
 				<ProtectedString name="Source"><![CDATA[--[[
@@ -158,7 +158,7 @@ APIConsumer.DoAPILoop = function<StateT>(
 end
 
 return APIConsumer]]></ProtectedString>
-				<string name="ScriptGuid">{2E32DC8F-D103-491C-95C6-801E21840B05}</string>
+				<string name="ScriptGuid">{C2BF5F37-6EFE-43D8-B7FA-13680696B164}</string>
 				<BinaryString name="AttributesSerialize"></BinaryString>
 				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 				<bool name="DefinesCapabilities">false</bool>
@@ -168,22 +168,38 @@ return APIConsumer]]></ProtectedString>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 			</Properties>
 		</Item>
-		<Item class="Script" referent="RBXF696DA032BEB4B678A1ABF3A292C8BAE">
+		<Item class="Script" referent="RBX7A13530A96AE4347938CD1B0CC2B233D">
 			<Properties>
 				<ProtectedString name="Source"><![CDATA[local Consumer = require(script.Parent.APIConsumer)
 local toolbar = plugin:CreateToolbar("Infil2")
 local Tools = script.Parent.Tools
 local API = Consumer.WaitForAPI(15)
 for _, v in Tools:GetChildren() do
-	if not v:IsA("ModuleScript") then continue end
-	local content = require(v)
-	if not v:GetAttribute("NoButton") then
-		local button = toolbar:CreateButton(unpack(content.Setup))
-		content.Button = button
-		button.Click:Connect(content.Activate)
+	if not v:IsA("ModuleScript") and v:IsA("Folder") and v:FindFirstChild("_init") then
+		-- This is used to allow building from source while sustaining
+		local module = Instance.new("ModuleScript")
+		module.Parent = v.Parent
+		module.Source = v._init.Source
+		v._init:Destroy()
+		for _, b in v:GetChildren() do
+			b.Parent = module
+		end
+		module.Name = v.Name
+		v:Destroy()
+		v = module
 	end
-	content.Reference = API
-	content.Init()
+	task.spawn(function()
+		local content = require(v)
+		local success, NoButton = pcall(function() return v.NoButton end)
+		if not success then NoButton = false end
+		if NoButton == false then
+			local button = toolbar:CreateButton(unpack(content.Setup))
+			content.Button = button
+			button.Click:Connect(content.Activate)
+		end
+		content.Reference = API
+		content.Init()
+	end)
 end
 while task.wait(10) do
 	local s, e = Consumer.TryGetAPI()
@@ -197,7 +213,7 @@ end]]></ProtectedString>
 				<bool name="Disabled">false</bool>
 				<Content name="LinkedSource"><null></null></Content>
 				<token name="RunContext">3</token>
-				<string name="ScriptGuid">{00700944-C466-44C1-9B3F-673758ED56EF}</string>
+				<string name="ScriptGuid">{B331206A-5005-4315-AFD2-D9BF7DA19EFB}</string>
 				<BinaryString name="AttributesSerialize"></BinaryString>
 				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 				<bool name="DefinesCapabilities">false</bool>
@@ -207,7 +223,7 @@ end]]></ProtectedString>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 			</Properties>
 		</Item>
-		<Item class="Folder" referent="RBXEFE1E422A47D4670AE7424E1C1AB3587">
+		<Item class="Folder" referent="RBXD4BCDA182E914D768F97AEA4F2284080">
 			<Properties>
 				<Color3 name="IconTint">
 					<R>0</R>
@@ -222,7 +238,7 @@ end]]></ProtectedString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 			</Properties>
-			<Item class="ModuleScript" referent="RBXF20560F97A8B4E0A9C029CA4ECE0697E">
+			<Item class="ModuleScript" referent="RBXC2D1988E2BD944E992A40F0AD85542BE">
 				<Properties>
 					<Content name="LinkedSource"><null></null></Content>
 					<ProtectedString name="Source"><![CDATA[local module = {}
@@ -446,7 +462,7 @@ end
 
 return module
 ]]></ProtectedString>
-					<string name="ScriptGuid">{D2DDDF17-4251-4331-AE11-05FD8AE29FB6}</string>
+					<string name="ScriptGuid">{2AE2DAE8-E69D-4F89-9545-AE150B5B7DB8}</string>
 					<BinaryString name="AttributesSerialize"></BinaryString>
 					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 					<bool name="DefinesCapabilities">false</bool>
@@ -455,7 +471,7 @@ return module
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 				</Properties>
-				<Item class="ModuleScript" referent="RBXF83B195A0B8A4D58BBA0860B80924D40">
+				<Item class="ModuleScript" referent="RBXD5D227C9D66D47159A3B7B65CE4000F2">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
 						<ProtectedString name="Source"><![CDATA[-- NOTE: Do not edit this file manually. Use PropCompiler.py.
@@ -2241,7 +2257,7 @@ return {
 		PersistOnReload = {AttributeType.BOOL, false},
 	},
 }]]></ProtectedString>
-						<string name="ScriptGuid">{83CA6D68-0A15-4319-8482-88FCD7718A5F}</string>
+						<string name="ScriptGuid">{46578E11-5C74-4D71-9574-252BF3CDEF9B}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -2251,7 +2267,7 @@ return {
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBXCEAA19618B4F4CCF8876D50B321FBA2F">
+				<Item class="ModuleScript" referent="RBX01C85FABCE834CA7B167494D42534329">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
 						<ProtectedString name="Source"><![CDATA[local PropAttributeTypes
@@ -2275,7 +2291,7 @@ PropAttributeTypes = {
 
 return PropAttributeTypes
 ]]></ProtectedString>
-						<string name="ScriptGuid">{1E34F7BA-C201-42DE-906D-20D8B2F6EA9D}</string>
+						<string name="ScriptGuid">{5A5FF437-B6DD-49AA-B2CF-E45469DB24A6}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -2285,7 +2301,7 @@ return PropAttributeTypes
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBXBFF3CDF0976B47AD99856968426BA8F8">
+				<Item class="ModuleScript" referent="RBXB7AF19D2FF504E0FA0F66F4DAEC0C528">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
 						<ProtectedString name="Source"><![CDATA[local InstanceType = {
@@ -2528,7 +2544,7 @@ return {
 	CustomConversation = false, 
 }
 ]]></ProtectedString>
-						<string name="ScriptGuid">{B8CE1598-6114-418F-99B8-C09EB88D137C}</string>
+						<string name="ScriptGuid">{856745AA-C948-4D83-89B7-4D949B790185}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -2538,7 +2554,7 @@ return {
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 					</Properties>
 				</Item>
-				<Item class="TextButton" referent="RBXE07F30D61A7F46CA8FAE5549377DAE55">
+				<Item class="TextButton" referent="RBX9CC04F347E164D9786F176DD4A653740">
 					<Properties>
 						<Font name="FontFace">
 							<Family><url>rbxasset://fonts/families/Zekton.json</url></Family>
@@ -2639,7 +2655,7 @@ return {
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 					</Properties>
-					<Item class="UIStroke" referent="RBX7E685E8EDE644A1DA7313067326A5E2B">
+					<Item class="UIStroke" referent="RBXC3E25E55832E44F1A0A08B92874D7511">
 						<Properties>
 							<token name="ApplyStrokeMode">1</token>
 							<UDim name="BorderOffset">
@@ -2667,7 +2683,7 @@ return {
 							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 						</Properties>
 					</Item>
-					<Item class="UIAspectRatioConstraint" referent="RBX6EDAE9EEAF59493D81E2DD0E882E94FF">
+					<Item class="UIAspectRatioConstraint" referent="RBXD89E914542A441C488F7410B9D608C5E">
 						<Properties>
 							<float name="AspectRatio">5.33333349</float>
 							<token name="AspectType">0</token>
@@ -2682,7 +2698,7 @@ return {
 						</Properties>
 					</Item>
 				</Item>
-				<Item class="ScreenGui" referent="RBX6E1A5BD077C242A3AB6B6CB2ACAD729E">
+				<Item class="ScreenGui" referent="RBX17C2918D27194D3581C2857F0903F964">
 					<Properties>
 						<bool name="ClipToDeviceSafeArea">true</bool>
 						<int name="DisplayOrder">0</int>
@@ -2706,7 +2722,7 @@ return {
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 					</Properties>
-					<Item class="Frame" referent="RBXC1F454F352734FFCAE0A2B94EA96D917">
+					<Item class="Frame" referent="RBX34F3086457FC48ADBCCFC47097867257">
 						<Properties>
 							<token name="Style">0</token>
 							<bool name="Active">false</bool>
@@ -2771,7 +2787,7 @@ return {
 							<int64 name="SourceAssetId">-1</int64>
 							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 						</Properties>
-						<Item class="TextButton" referent="RBX635087C498C04F5A922288AB9843EF9C">
+						<Item class="TextButton" referent="RBX72F68BEDFFF246FCA6C76D7062FD9FC3">
 							<Properties>
 								<Font name="FontFace">
 									<Family><url>rbxasset://fonts/families/Zekton.json</url></Family>
@@ -2872,7 +2888,7 @@ return {
 								<int64 name="SourceAssetId">-1</int64>
 								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 							</Properties>
-							<Item class="UIStroke" referent="RBX59EB3A3B3CAF43179C3157D2F6886361">
+							<Item class="UIStroke" referent="RBXB93EDBE3D97D44499236ED509A5003A2">
 								<Properties>
 									<token name="ApplyStrokeMode">1</token>
 									<UDim name="BorderOffset">
@@ -2900,7 +2916,7 @@ return {
 									<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 								</Properties>
 							</Item>
-							<Item class="UIAspectRatioConstraint" referent="RBXCB729385179F4F1490383EEEDFE1ADE5">
+							<Item class="UIAspectRatioConstraint" referent="RBXEF72A7DEAA614020AAE304F13C73CBB8">
 								<Properties>
 									<float name="AspectRatio">1</float>
 									<token name="AspectType">0</token>
@@ -2915,7 +2931,7 @@ return {
 								</Properties>
 							</Item>
 						</Item>
-						<Item class="TextButton" referent="RBXB623F20E8B8B46A688AA224C37B32250">
+						<Item class="TextButton" referent="RBX92036681C39949E0AEE681A4DE19F1C2">
 							<Properties>
 								<Font name="FontFace">
 									<Family><url>rbxasset://fonts/families/Zekton.json</url></Family>
@@ -3016,7 +3032,7 @@ return {
 								<int64 name="SourceAssetId">-1</int64>
 								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 							</Properties>
-							<Item class="UIStroke" referent="RBXCAA1A149A97547519BEA1CC772DFC539">
+							<Item class="UIStroke" referent="RBXDDB4DFCCB1E24D37B0EBD03520AC126B">
 								<Properties>
 									<token name="ApplyStrokeMode">1</token>
 									<UDim name="BorderOffset">
@@ -3044,7 +3060,7 @@ return {
 									<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 								</Properties>
 							</Item>
-							<Item class="UIAspectRatioConstraint" referent="RBX15B61197430B4605993919034C7AF664">
+							<Item class="UIAspectRatioConstraint" referent="RBXE8492FF516D24F8C9D7F834E5BE1A2C8">
 								<Properties>
 									<float name="AspectRatio">1</float>
 									<token name="AspectType">0</token>
@@ -3059,7 +3075,7 @@ return {
 								</Properties>
 							</Item>
 						</Item>
-						<Item class="TextButton" referent="RBX01EE3ADCDB28483E98A722022271D820">
+						<Item class="TextButton" referent="RBX3D59C41952B34CC8AD716498E0D69239">
 							<Properties>
 								<Font name="FontFace">
 									<Family><url>rbxasset://fonts/families/Zekton.json</url></Family>
@@ -3160,7 +3176,7 @@ return {
 								<int64 name="SourceAssetId">-1</int64>
 								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 							</Properties>
-							<Item class="UIStroke" referent="RBX44CBB2C1C9B44EC0A3FFE39DA5C09540">
+							<Item class="UIStroke" referent="RBX12379CECE1D24915A4825527B6E5A7BC">
 								<Properties>
 									<token name="ApplyStrokeMode">1</token>
 									<UDim name="BorderOffset">
@@ -3188,7 +3204,7 @@ return {
 									<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 								</Properties>
 							</Item>
-							<Item class="UIAspectRatioConstraint" referent="RBXE702F5C3F511486DA5BF1C1B5A8DF58F">
+							<Item class="UIAspectRatioConstraint" referent="RBXADF6DB6787CA49A086E47B2A3CB4390A">
 								<Properties>
 									<float name="AspectRatio">1</float>
 									<token name="AspectType">0</token>
@@ -3203,7 +3219,7 @@ return {
 								</Properties>
 							</Item>
 						</Item>
-						<Item class="TextBox" referent="RBX9FC59237D09243B19E2DFFE522044557">
+						<Item class="TextBox" referent="RBX8C4D398BF1A446F88ACBACE5FDB8FF17">
 							<Properties>
 								<bool name="ClearTextOnFocus">true</bool>
 								<Font name="FontFace">
@@ -3308,7 +3324,7 @@ return {
 								<int64 name="SourceAssetId">-1</int64>
 								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 							</Properties>
-							<Item class="UIStroke" referent="RBXAB33344ED8094E59A2E1FA0B256B3569">
+							<Item class="UIStroke" referent="RBXD24007EFD7164B998EC33F4D12FA95C8">
 								<Properties>
 									<token name="ApplyStrokeMode">1</token>
 									<UDim name="BorderOffset">
@@ -3336,7 +3352,7 @@ return {
 									<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 								</Properties>
 							</Item>
-							<Item class="UIAspectRatioConstraint" referent="RBX344EF227F9804940B030004096EEF982">
+							<Item class="UIAspectRatioConstraint" referent="RBXFBF4DA3722E74067BDF462B49A16EB41">
 								<Properties>
 									<float name="AspectRatio">2.4000001</float>
 									<token name="AspectType">0</token>
@@ -3351,7 +3367,7 @@ return {
 								</Properties>
 							</Item>
 						</Item>
-						<Item class="UIStroke" referent="RBX46C1941E45D9433889471F399AF945F2">
+						<Item class="UIStroke" referent="RBXA6CF895361E441E09B4749F15B10A6F2">
 							<Properties>
 								<token name="ApplyStrokeMode">0</token>
 								<UDim name="BorderOffset">
@@ -3379,7 +3395,7 @@ return {
 								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 							</Properties>
 						</Item>
-						<Item class="TextButton" referent="RBXBC62397979AB4FFD84C1D64D512FDBD3">
+						<Item class="TextButton" referent="RBX6391D4584D0641AB92CD2317E244FBBF">
 							<Properties>
 								<Font name="FontFace">
 									<Family><url>rbxasset://fonts/families/Zekton.json</url></Family>
@@ -3480,7 +3496,7 @@ return {
 								<int64 name="SourceAssetId">-1</int64>
 								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 							</Properties>
-							<Item class="UIStroke" referent="RBX233476CDEDEE466895628191B4275B22">
+							<Item class="UIStroke" referent="RBX8649CE9AC8234FB18DCA3DE146538A99">
 								<Properties>
 									<token name="ApplyStrokeMode">1</token>
 									<UDim name="BorderOffset">
@@ -3508,7 +3524,7 @@ return {
 									<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 								</Properties>
 							</Item>
-							<Item class="UIAspectRatioConstraint" referent="RBX1FED2805771E400EAFC996C75EA9527F">
+							<Item class="UIAspectRatioConstraint" referent="RBX383AFEC00EA74640A17C32CB07AAE85B">
 								<Properties>
 									<float name="AspectRatio">1</float>
 									<token name="AspectType">0</token>
@@ -3523,7 +3539,7 @@ return {
 								</Properties>
 							</Item>
 						</Item>
-						<Item class="TextBox" referent="RBX8B9C9F64B8A54D97BD21C87DC7FB98E1">
+						<Item class="TextBox" referent="RBXB2A3E29776FB4DC88ED605AD0894A9BF">
 							<Properties>
 								<bool name="ClearTextOnFocus">true</bool>
 								<Font name="FontFace">
@@ -3628,7 +3644,7 @@ return {
 								<int64 name="SourceAssetId">-1</int64>
 								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 							</Properties>
-							<Item class="UIStroke" referent="RBX9D14A053B34C4A7F94321C0E2CD66A73">
+							<Item class="UIStroke" referent="RBXEFC53F9B354041269A77B2BE29D06670">
 								<Properties>
 									<token name="ApplyStrokeMode">1</token>
 									<UDim name="BorderOffset">
@@ -3658,7 +3674,7 @@ return {
 							</Item>
 						</Item>
 					</Item>
-					<Item class="ScrollingFrame" referent="RBX4E3D2434194347BA88A7891203D8AE6E">
+					<Item class="ScrollingFrame" referent="RBX5A92C570521E4468A5503253AB9CA3F7">
 						<Properties>
 							<token name="AutomaticCanvasSize">2</token>
 							<Content name="BottomImage"><url>rbxasset://textures/ui/Scroll/scroll-bottom.png</url></Content>
@@ -3749,7 +3765,7 @@ return {
 							<int64 name="SourceAssetId">-1</int64>
 							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 						</Properties>
-						<Item class="UIStroke" referent="RBX1A836C9DDF784BEC81E8B64DF461CAD7">
+						<Item class="UIStroke" referent="RBX65AB64AE4FAB4BFC90E6AFD7B9CDF28D">
 							<Properties>
 								<token name="ApplyStrokeMode">0</token>
 								<UDim name="BorderOffset">
@@ -3777,7 +3793,7 @@ return {
 								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 							</Properties>
 						</Item>
-						<Item class="UIListLayout" referent="RBX83C651796E5744099400209729EDF488">
+						<Item class="UIListLayout" referent="RBXC13A1A6C8B2D4A889A8DB5D8A29BF86B">
 							<Properties>
 								<token name="HorizontalFlex">0</token>
 								<token name="ItemLineAlignment">0</token>
@@ -3800,7 +3816,7 @@ return {
 								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 							</Properties>
 						</Item>
-						<Item class="UIAspectRatioConstraint" referent="RBX15E4C2F1CDE14978A6FA2CCE5473C23D">
+						<Item class="UIAspectRatioConstraint" referent="RBXF64B2C89462C4E13881759BC9DE5D8BB">
 							<Properties>
 								<float name="AspectRatio">0.671641767</float>
 								<token name="AspectType">0</token>
@@ -3817,7 +3833,7 @@ return {
 					</Item>
 				</Item>
 			</Item>
-			<Item class="ModuleScript" referent="RBX318AE118339D4B0298E49AC523DDA3CA">
+			<Item class="ModuleScript" referent="RBXEC63404F8A5E4D8B8569C51CAE5FA9F3">
 				<Properties>
 					<Content name="LinkedSource"><null></null></Content>
 					<ProtectedString name="Source"><![CDATA[local module = {}
@@ -3950,7 +3966,7 @@ end
 
 return module
 ]]></ProtectedString>
-					<string name="ScriptGuid">{F8A26B86-9CEC-4E32-AE40-087F3486FE8D}</string>
+					<string name="ScriptGuid">{AEFDCA54-5005-4AB7-9C5C-D4C847DFEE94}</string>
 					<BinaryString name="AttributesSerialize"></BinaryString>
 					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 					<bool name="DefinesCapabilities">false</bool>
@@ -3959,7 +3975,7 @@ return module
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 				</Properties>
-				<Item class="ModuleScript" referent="RBXAE90BB7FC88C48CDB2C96866BEBD315E">
+				<Item class="ModuleScript" referent="RBX3AED5BD3FDDF4A42862BBBFD56158BD9">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
 						<ProtectedString name="Source"><![CDATA[-- This asset is licensed under Creative Commons BY-NC-SA 4.0
@@ -4032,7 +4048,7 @@ return {
 	ExtraLoot = {},
 }
 ]]></ProtectedString>
-						<string name="ScriptGuid">{D3CD0B99-3CD7-4913-9F1B-DCA191A4699A}</string>
+						<string name="ScriptGuid">{2D293B59-83D5-46F5-8B02-07F621F7E168}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -4043,87 +4059,7 @@ return {
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="ModuleScript" referent="RBXDBD22EEC20E74079924648915E43124B">
-				<Properties>
-					<Content name="LinkedSource"><null></null></Content>
-					<ProtectedString name="Source"><![CDATA[local module = {}
-type Token = string
-type Hook = (...any) -> nil
-type HookType = "APIExtensionLoaded"|"APIExtensionUnloaded"|"PreSerialize"|"PreSerializeMissionSetup"|"SerializerUnloaded"
-type APIExtension = { [string] : (...any) -> ...any }
-type APIReference = {
-	-- Generic
-	GetAPIVersion 			: () -> number,
-	GetCodeVersion 			: () -> number,
-	GetAttributesMap 		: () -> { [string] : { [number] : any } },
-	GetAttributeTypes 		: () -> { [string] : number },
-	GetRegistrantFactory	: (author: string, plugin: string) -> ((hookName: string) -> string), 
-
-	-- HookTypes
-	GetHookTypes 			: () -> { [number] : string },
-	IsHookTypeValid 		: (hookType: string, warnCaller: string?) -> boolean,
-
-	-- Hooks
-	AddHook 				: (hookType: HookType, registrant: string, hook: Hook, hookState: {any}?) -> Token,
-	RemoveHook 				: (token: Token) -> nil,
-
-	-- APIExtensions
-	AddAPIExtension 		: (name: string, author: string, contents: APIExtension) -> Token,
-	GetAPIExtension			: (name: string, author: string) -> APIExtension,
-	RemoveAPIExtension		: (token: Token) -> nil
-}
-
-module.Reference = nil:: APIReference
-
-function module.ArrayCopy(v: Instance, Mission: Folder)
-	local function  Eval(x, y, Values, new, i)
-		if typeof(x) ~= "string" then return end
-		if v:GetAttribute("CopyValue") then
-			local newstring = string.gsub(x, "INDEX", Values[i+1])
-			new:SetAttribute(y, newstring)
-		else
-			local newstring = string.gsub(x, "INDEX", i)
-			new:SetAttribute(y, newstring)
-		end
-	end
-	local Values = string.split(v:GetAttribute("CopyValue"), "|")
-	local Copy = v:GetAttribute("ArrayCopy")
-	for i=0, Copy-1 do
-		local new = v:Clone()
-		new.Parent = v.Parent
-		string.gsub(new.Name, "INDEX", i)
-		for y, x in new:GetAttributes() do
-			Eval(x, y, Values, new, i)
-		end
-		
-	end
-end
-
-function module.Init()
-	--[[repeat task.wait(5) until module.Reference ~= nil
-	module.Reference.AddHook("PreSerialize", "MissionAdditives", function(_, _, Mission: Folder)
-		for i, v in Mission:GetDescendants() do
-			if v:GetAttribute("Additive") then
-				local Additive = v:GetAttribute("Additive")
-				module[Additive](v, Mission)
-			end
-		end
-	end)]]
-end
-
-return module
-]]></ProtectedString>
-					<string name="ScriptGuid">{A0EBA17A-C4C1-4CFE-A50D-50DBAEF68721}</string>
-					<BinaryString name="AttributesSerialize">AQAAAAgAAABOb0J1dHRvbgMB</BinaryString>
-					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-					<bool name="DefinesCapabilities">false</bool>
-					<string name="Name">MissionAdditives</string>
-					<BinaryString name="SerializedOverrides"></BinaryString>
-					<int64 name="SourceAssetId">-1</int64>
-					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				</Properties>
-			</Item>
-			<Item class="ModuleScript" referent="RBXF08729C6CDF2485A9EA2E8D015A7DB08">
+			<Item class="ModuleScript" referent="RBX6ADB328427DE40178AD28F553465A7CC">
 				<Properties>
 					<Content name="LinkedSource"><null></null></Content>
 					<ProtectedString name="Source"><![CDATA[local module = {}
@@ -4160,64 +4096,122 @@ module.Setup = {
 	"Shuffle Set",
 }
 local TakenCollections = {}
+local TakenShuffles = {}
+local BreakShuffles = {}
 
 local function GetShuffle(v, i)
 	local victimshuffle = v.ShuffleTargets[i]
+	if table.find(BreakShuffles, victimshuffle) then return end
 	if table.find(TakenCollections, victimshuffle) then victimshuffle = GetShuffle(v, math.random(1, #v.ShuffleTargets)) end
 	table.insert(TakenCollections, victimshuffle)
 	return victimshuffle
 end
-
+local function GetCollection(v, i)
+	local victimshuffle = v.PartCollections[i]
+	--if table.find(BreakShuffles, victimshuffle) then return end
+	if table.find(TakenShuffles, victimshuffle) then victimshuffle = GetCollection(v, math.random(1, #v.PartCollections)) end
+	table.insert(TakenShuffles, victimshuffle)
+	return victimshuffle
+end
+local function CreateRender(Root)
+	local x = Instance.new("Model")
+	x.Name = "_ShuffleTargetRender"
+	x.Parent = Root
+	return x
+end
 module.Reference = nil:: APIReference
 module.PositionTrackConnections = {}
+local function GenerateRandom(v, i)
+	Random.new():Shuffle(v.PartCollections)
+	Random.new():Shuffle(v.ShuffleTargets)
+	return GetCollection(v, i), GetShuffle(v, i)
+end
+local function CreateSingleTarget(victimshuffle: BasePart, victimcollection, DebugMission, Root, v, i)
+	table.insert(TakenCollections, victimshuffle)
+	local DebugModel = Instance.new("Model")
+	local parts = Util.GetPartsInBounds(DebugMission, victimcollection)
+	for _, part in parts do
+		local clone = part:Clone()
+		if part.Name == "ShuffleTarget" then
+			table.insert(BreakShuffles, part)
+			clone.Parent = Root:FindFirstChild("_ShuffleTargetRender") or CreateRender(Root)
+		else
+			clone.Parent = DebugModel
+		end
+
+		if part:FindFirstAncestor("Props") and game.ReplicatedStorage:FindFirstChild("Assets") and game.ReplicatedStorage.Assets.Props:FindFirstChild(part.Name) then
+			if not workspace:FindFirstChild("PropPreviewModels") then continue end -- Filter if prop preview is enabled
+			local Assets = game.ReplicatedStorage:FindFirstChild("Assets")
+			local Props = Assets.Props
+			local Prop = Props:FindFirstChild(part.Name):Clone():: Model
+			if not Prop or #Prop:GetDescendants() <= 1 then continue end
+			Prop.Parent = DebugModel
+			clone.Transparency = 1
+			Prop.PrimaryPart = Prop:FindFirstChild("Base")
+			Prop:PivotTo(clone:GetPivot())
+		end
+	end
+	DebugModel.Parent = Root
+	local CloneOrigin = victimcollection:Clone()
+	CloneOrigin.Parent = DebugModel
+	CloneOrigin.Transparency = 1
+	DebugModel.PrimaryPart = CloneOrigin
+	DebugModel:PivotTo(victimshuffle:GetPivot())
+	table.insert(module.PositionTrackConnections, victimshuffle:GetPropertyChangedSignal("Position"):Connect(function()
+		DebugModel:PivotTo(victimshuffle:GetPivot())
+	end))
+	table.insert(module.PositionTrackConnections, victimshuffle:GetPropertyChangedSignal("Parent"):Connect(function()
+		if not victimshuffle or not victimshuffle.Parent then
+			DebugModel:Destroy()
+		end
+	end))
+	return DebugModel
+end
+
 local function CreateTarget(v, DebugMission, Root)
 	for i=1, #v.ShuffleTargets do
-		Random.new():Shuffle(v.PartCollections)
-		Random.new():Shuffle(v.ShuffleTargets)
-		local victimcollection = v.PartCollections[math.random(1, #v.PartCollections)]
-		local victimshuffle = GetShuffle(v, i)
-		table.insert(TakenCollections, victimshuffle)
-		local DebugModel = Instance.new("Model")
-		local parts = Util.GetPartsInBounds(DebugMission, victimcollection)
-		for _, part in parts do
-			local clone = part:Clone()
-			clone.Parent = DebugModel
-			if part:FindFirstAncestor("Props") and game.ReplicatedStorage:FindFirstChild("Assets") and game.ReplicatedStorage.Assets.Props:FindFirstChild(part.Name) then
-				if not workspace:FindFirstChild("PropPreviewModels") then continue end -- Filter if prop preview is enabled
-				local Assets = game.ReplicatedStorage:FindFirstChild("Assets")
-				local Props = Assets.Props
-				local Prop = Props:FindFirstChild(part.Name):Clone():: Model
-				if not Prop or #Prop:GetDescendants() <= 1 then continue end
-				Prop.Parent = DebugModel
-				clone.Transparency = 1
-				Prop.PrimaryPart = Prop:FindFirstChild("Base")
-				Prop:PivotTo(clone:GetPivot())
-			end
-		end
-		DebugModel.Parent = Root
-		local CloneOrigin = victimcollection:Clone()
-		CloneOrigin.Parent = DebugModel
-		CloneOrigin.Transparency = 1
-		DebugModel.PrimaryPart = CloneOrigin
-		DebugModel:PivotTo(victimshuffle:GetPivot())
-		table.insert(module.PositionTrackConnections, victimshuffle:GetPropertyChangedSignal("Position"):Connect(function()
-			DebugModel:PivotTo(victimshuffle:GetPivot())
-		end))
-		table.insert(module.PositionTrackConnections, victimshuffle:GetPropertyChangedSignal("Parent"):Connect(function()
-			if not victimshuffle or not victimshuffle.Parent then
-				DebugModel:Destroy()
-			end
-		end))
+		local victimcollection, victimshuffle = GenerateRandom(v, i)
+		if victimshuffle == nil then continue end
+		CreateSingleTarget(victimshuffle, victimcollection, DebugMission, Root, v, i)
 	end
+end
+local function SortDict(self, func: any)
+	local tab = {}
+
+	for i, v in self do
+		table.insert(tab, v)
+	end
+
+	table.sort(tab, func)
+	local newtab = {}
+	for i = 1,#tab do
+		newtab[tostring(i)] = tab[i]
+	end
+	return newtab
 end
 local function Create(DebugMission, Root)
 	local Tags = Util.GetShuffleTags(DebugMission)
-	for _, v in Tags do
+	Tags = SortDict(Tags, function() return function(a, b)
+		return tonumber(a) < tonumber(b)
+		end end)
+	print(Tags)
+	local LowestPriority = 0
+	for priority, c in Tags do
+	for tag, v in c do
+		
+		--[[for a, b in v do
+			b.PartCollections = {Util.GetPartCollections(DebugMission, tag)}
+		end]]
+		print(priority)
 		CreateTarget(v, DebugMission, Root)
+		
 	end
+	end
+	print("Shuffle Set - loaded shuffle targets into workspace")
 end
 local function Cleanup(root)
 	TakenCollections = {}
+	TakenShuffles = {}
 	root:ClearAllChildren()
 	for i, v: RBXScriptConnection in module.PositionTrackConnections do
 		v:Disconnect()
@@ -4228,20 +4222,40 @@ local function RefreshAll(root, debugMission)
 	Create(debugMission, root)
 end
 local Active = false
+module.HoldingControl = false
 function module.Init()
 	if workspace:FindFirstChild("ShuffleTargetRendering") then
 		workspace.ShuffleTargetRendering:Destroy()
 	end
+	game.UserInputService.InputBegan:Connect(function(input)
+		module.HoldingControl = input:IsModifierKeyDown(Enum.ModifierKey.Ctrl)
+	end)
+	game.UserInputService.InputEnded:Connect(function(input)
+		module.HoldingControl = input:IsModifierKeyDown(Enum.ModifierKey.Ctrl)
+	end)
+	workspace.DescendantAdded:Connect(function(desc)
+		if desc.Name == "ShuffleTarget" and desc:FindFirstAncestor("Props") and Active then
+			RefreshAll(workspace.ShuffleTargetRendering, workspace.DebugMission)
+		end
+	end)
+	for i, v in Util.GetAllShuffleTargets(workspace.DebugMission) do
+		v:GetAttributeChangedSignal("ShuffleTag"):Connect(function()
+			if not Active then return end
+			RefreshAll(workspace.ShuffleTargetRendering, workspace.DebugMission)
+		end)
+	end
+		
 end
 
 function module.Activate()
 	if not workspace:FindFirstChild("DebugMission") then return end
-	Active = not Active
+	
 	if not workspace:FindFirstChild("ShuffleTargetRendering") then
 		local RenderFolder = Instance.new("Folder")
 		RenderFolder.Parent = workspace
 		RenderFolder.Name = "ShuffleTargetRendering"
 		Instance.new("WorldModel", RenderFolder)
+		Instance.new("Model", RenderFolder:FindFirstChildOfClass("WorldModel")).Name = "_ShuffleTargetRender"
 	end
 	local root = workspace.ShuffleTargetRendering:FindFirstChildOfClass("WorldModel")
 	--[[workspace.DescendantAdded:Connect(function(ins)
@@ -4250,7 +4264,14 @@ function module.Activate()
 			CreateTarget(tag)
 		end
 	end)]]
-	if Active then
+	
+	
+	if not module.HoldingControl then
+		Active = not Active
+	else
+		print("ShuffleSet - Refreshing...")
+	end
+	if Active or module.HoldingControl then
 		Create(workspace:FindFirstChild("DebugMission"), root)
 		Util.SetAllTargetTransparency(workspace:FindFirstChild("DebugMission"), 1)
 	else
@@ -4259,7 +4280,7 @@ function module.Activate()
 	end
 end
 return module]]></ProtectedString>
-					<string name="ScriptGuid">{8F0D3CE2-000A-4790-BDB9-6059171A6C34}</string>
+					<string name="ScriptGuid">{441E68C4-0CC6-4BF6-B0A3-2315250F1EDF}</string>
 					<BinaryString name="AttributesSerialize"></BinaryString>
 					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 					<bool name="DefinesCapabilities">false</bool>
@@ -4268,7 +4289,7 @@ return module]]></ProtectedString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 				</Properties>
-				<Item class="ModuleScript" referent="RBXC2D8167DC31C4755A315A871351D4A80">
+				<Item class="ModuleScript" referent="RBXDE401CC1EFBB41A0A7F78F20EB7CF90A">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
 						<ProtectedString name="Source"><![CDATA[local module = {}
@@ -4294,6 +4315,14 @@ function module.GetAllShuffleTargets(DebugMission: DebugMission)
 			table.insert(collections, v)
 		end
 	end
+	if workspace:FindFirstChild("ShuffleTargetRendering") and workspace.ShuffleTargetRendering:FindFirstChild("WorldModel") and workspace.ShuffleTargetRendering.WorldModel:FindFirstChild("_ShuffleTargetRender") then
+		for i, v in workspace.ShuffleTargetRendering.WorldModel:FindFirstChild("_ShuffleTargetRender"):QueryDescendants("BasePart") do
+			if v.Name == "ShuffleTarget" then
+				table.insert(collections, v)
+			end
+		end
+		
+	end
 	return collections
 end
 
@@ -4305,7 +4334,7 @@ end
 
 function module.GetPartCollections(DebugMission: DebugMission, ShuffleTarget: string)
 	local collections = {}
-	for i, v in module.GetAllPartCollections() do
+	for i, v in module.GetAllPartCollections(DebugMission) do
 		if v:GetAttribute("ShuffleTarget") ~= ShuffleTarget then continue end
 		table.insert(collections, v)
 	end
@@ -4324,20 +4353,16 @@ function module.GetShuffleTags(DebugMission: DebugMission): ShuffleTagResult
 	local PartCollections = module.GetAllPartCollections(DebugMission)
 	local ShuffleTargets = module.GetAllShuffleTargets(DebugMission)
 	local tags = {}
-	for i, v in PartCollections do
-		local tag = v:GetAttribute("ShuffleTarget")
-		if not tags[tag] then
-			tags[tag] = {ShuffleTargets = {}, PartCollections = {v}}
-		else
-			table.insert(tags[tag].PartCollections, v)
-		end
-	end
 	for i, v in ShuffleTargets do
 		local tag = v:GetAttribute("ShuffleTag")
-		if not tags[tag] then
-			tags[tag] = {ShuffleTargets = {v}, PartCollections = {}}
+		local ResolvePriority = tostring(v:GetAttribute("ResolvePriority") or 0)
+		if not tags[ResolvePriority] then
+			tags[ResolvePriority] = {}
+		end
+		if not tags[ResolvePriority][tag] then
+			tags[ResolvePriority][tag] = {ShuffleTargets = {v}, PartCollections = module.GetPartCollections(DebugMission, tag)}
 		else
-			table.insert(tags[tag].ShuffleTargets, v)
+			table.insert(tags[ResolvePriority][tag].ShuffleTargets, v)
 		end
 	end
 	return tags
@@ -4353,7 +4378,7 @@ end
 
 return module
 ]]></ProtectedString>
-						<string name="ScriptGuid">{248805F3-3890-4C1E-A147-72D11378ABD3}</string>
+						<string name="ScriptGuid">{F0F553F4-639D-410B-94C9-C6A35E66906E}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
