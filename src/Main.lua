@@ -20,7 +20,7 @@ for _, v in Tools:GetChildren() do
 		local content = require(v)
 		local success, NoButton = pcall(function() return v.NoButton end)
 		if not success then NoButton = false end
-		local s, YieldForMission = pcall(function() return v.YieldForMission end)
+		local s, YieldForMission = pcall(function() return content.YieldForMission end)
 		if not s then YieldForMission = true end
 		if YieldForMission then 
 			repeat task.wait() until workspace:FindFirstChild("DebugMission") 
