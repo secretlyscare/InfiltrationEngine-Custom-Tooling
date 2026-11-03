@@ -193,7 +193,7 @@ for _, v in Tools:GetChildren() do
 		local success, NoButton = pcall(function() return v.NoButton end)
 		if not success then NoButton = false end
 		local s, YieldForMission = pcall(function() return content.YieldForMission end)
-		if not s then YieldForMission = true end
+		if not s or YieldForMission == nil then YieldForMission = true end
 		if YieldForMission then 
 			repeat task.wait() until workspace:FindFirstChild("DebugMission") 
 				or game.ReplicatedStorage:FindFirstChild("DebugMission") 
@@ -4321,7 +4321,7 @@ return {
 	ExtraLoot = {},
 }
 ]]></ProtectedString>
-						<string name="ScriptGuid">{B23F8344-1D12-41DD-8202-8A924278211A}</string>
+						<string name="ScriptGuid">{9099BB4A-434D-4022-8B99-EFBDECB5B99F}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
