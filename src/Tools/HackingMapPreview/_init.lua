@@ -67,7 +67,7 @@ local StandardNetworkDeviceHacks = {
 		{
 			Priority = 7,
 			HackDesc = "DEVICE_SCAN - Mark Nearby People",
-			Icon = "rbxassetid://14109134404",
+			Icon = "rbxassetid://89449044781266",
 			NetworkResources = 50,
 			Suspicion = 1,
 			DeployTime = 16,
