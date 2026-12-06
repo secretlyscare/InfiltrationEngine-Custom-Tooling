@@ -1,0 +1,318 @@
+local module = {}
+type Token = string
+type Hook = (...any) -> nil
+type HookType = "APIExtensionLoaded"|"APIExtensionUnloaded"|"PreSerialize"|"PreSerializeMissionSetup"|"SerializerUnloaded"
+type APIExtension = { [string] : (...any) -> ...any }
+type APIReference = {
+	-- Generic
+	GetAPIVersion 			: () -> number,
+	GetCodeVersion 			: () -> number,
+	GetAttributesMap 		: () -> { [string] : { [number] : any } },
+	GetAttributeTypes 		: () -> { [string] : number },
+	GetRegistrantFactory	: (author: string, plugin: string) -> ((hookName: string) -> string), 
+
+	-- HookTypes
+	GetHookTypes 			: () -> { [number] : string },
+	IsHookTypeValid 		: (hookType: string, warnCaller: string?) -> boolean,
+
+	-- Hooks
+	AddHook 				: (hookType: HookType, registrant: string, hook: Hook, hookState: {any}?) -> Token,
+	RemoveHook 				: (token: Token) -> nil,
+
+	-- APIExtensions
+	AddAPIExtension 		: (name: string, author: string, contents: APIExtension) -> Token,
+	GetAPIExtension			: (name: string, author: string) -> APIExtension,
+	RemoveAPIExtension		: (token: Token) -> nil
+}
+module.Setup = {
+	"IconLibrary",
+	"A library of InfiltrationEngine icon and asset ids",
+	"rbxassetid://116749120073095",
+	"Icon Library",
+}
+module.Button = nil
+module.DockUI = nil
+module.UseDockUI = true
+module.DockWidgetInfo = DockWidgetPluginGuiInfo.new(Enum.InitialDockState.Left)
+module.YieldForMission = false
+
+module.UIList = 1
+
+local lib = require(script.lib)
+
+local function Create(Class: string, properties: {[string]: any}, children: {Instance}?, attributes: {[string]: any}?): Instance
+	local instance = Instance.new(Class)
+	for i, v in properties do
+		instance[i] = v
+	end
+	if children then
+		for i, v in children do
+			v.Parent = instance
+		end
+	end
+	if attributes then
+		for i, v in attributes do
+			instance:SetAttribute(i, v)
+		end
+	end
+	return instance
+end
+
+local Pallete = {
+	Background = Color3.fromHex("191a1f"),
+	Darker1 = Color3.fromHex("1e1f24"),
+	Darker2 = Color3.fromHex("131316"),
+	Text = Color3.fromRGB(255, 255, 255)
+}
+
+local DefaultButton = {
+	"TextButton",
+	{
+		Text = "",
+		Size = UDim2.new(0, 100, 0, 110),
+		BackgroundColor3 = Pallete.Darker2
+	},
+	{
+		Create("UICorner", {CornerRadius = UDim.new(0, 10)}),
+	}
+}
+
+function module.Activate()
+	module.DockUI.Enabled = not module.DockUI.Enabled
+end
+
+function module.HideUnsearched(List, Query: string)
+	for _, v in List:QueryDescendants("TextButton") do
+		v.Visible = true
+	end
+	for _, v in List:QueryDescendants("TextButton") do
+		local selfCategories = string.split((v:GetAttribute("Category") or ""):lower(), "|")
+		local HasCategory = false
+		for _, category in selfCategories do
+			if category:find(Query:lower()) then
+				HasCategory = true
+				break
+			end
+		end
+		if not v.Name:lower():find(Query:lower()) 
+			and not v:GetAttribute("SearchExclude") 
+			and not HasCategory then
+			v.Visible = false
+		end
+	end
+end
+
+local function UpdateUI()
+	for i, v: Instance in module.DockUI:GetChildren() do
+		if not v:IsA("GuiObject") then continue end
+		local UIList = v:GetAttribute("UIListItem") or 1 -- UI list determines the visible UI tab
+		v.Visible = module.UIList == UIList
+	end
+end
+
+--[[function module.SetupCustomUI(UI: ScrollingFrame)
+	local PreviewSize = UDim2.new(0, 100, 0, 100)
+	
+	-- Button
+	
+	local CustomIconButton = Create(unpack(DefaultButton))
+	CustomIconButton.Parent = UI
+	CustomIconButton:SetAttribute("SearchExclude", true)
+	CustomIconButton.Name = "A0"
+	CustomIconButton.BorderSizePixel = 0
+	Create("TextLabel", {
+		Size = UDim2.new(0, 90, 0, 90),
+		Position = UDim2.new(0, 5, 0, 5),
+		BackgroundColor3 = Pallete.Darker1,
+		TextColor3 = Pallete.Text,
+		TextScaled = true,
+		Text = "+",
+		RichText = true,
+		Parent = CustomIconButton
+	}, {Create("UICorner", {CornerRadius = UDim.new(0, 10)}), Create("UIStroke", {Thickness = 2})})
+	Create("TextBox", {
+		PlaceholderText = "",
+		TextEditable = false,
+		Text = "Custom Icon",
+		Size = UDim2.new(.9, 0, 0, 10),
+		Position = UDim2.new(0.05, 0, 0, 100),
+		BackgroundTransparency = 1,
+		TextColor3 = Pallete.Text,
+		Parent = CustomIconButton
+	})
+	CustomIconButton.Activated:Connect(function()
+		module.UIList = 2
+		UpdateUI()
+	end)
+	
+	-- UI
+	
+	local Holder = Create("ScrollingFrame", {
+			Size = UDim2.new(1, 0, 1, 0),
+			Position = UDim2.new(0, 0, 0, 0),
+			BackgroundTransparency = 1,
+			AutomaticCanvasSize = Enum.AutomaticSize.Y,
+			CanvasSize = UDim2.new(0, 0, 0, 0),
+			Parent = module.DockUI,	
+			Visible = false
+		}, nil, {UIListItem = 2,}
+	)
+	
+	local ImageBox = Create("TextBox", {
+		PlaceholderText = "Asset ID...",
+		TextEditable = true,
+		Text = "",
+		Size = UDim2.new(.9, 0, 0, 50),
+		Position = UDim2.new(0.05, 0, 0, 10),
+		BackgroundColor3 = Pallete.Darker1,
+		TextColor3 = Pallete.Text,
+		PlaceholderColor3 = Pallete.Text,
+		Parent = Holder,
+		TextSize = 20,
+	})
+	local NameBox = Create("TextBox", {
+		PlaceholderText = "Icon name...",
+		TextEditable = true,
+		Text = "",
+		Size = UDim2.new(.9, 0, 0, 50),
+		Position = UDim2.new(0.05, 0, 0, 70),
+		BackgroundColor3 = Pallete.Darker1,
+		TextColor3 = Pallete.Text,
+		PlaceholderColor3 = Pallete.Text,
+		Parent = Holder,
+		TextSize = 20,
+	})
+	local ImagePreview = Create("ImageLabel", {
+		BackgroundColor3 = Pallete.Darker1,
+		Position = UDim2.new(.5, -(PreviewSize.X.Offset/2), 0, PreviewSize.Y.Offset/3*2+70),
+		Size = PreviewSize,
+		Parent = Holder,
+	})
+	local SubmitButton = Create("TextButton", {
+		Text = "Create",
+		TextColor3 = Pallete.Text,
+		Size = UDim2.new(.7, 0, 0, 50),
+		Position = UDim2.new(.15, 0, 0, 250),
+		Parent = Holder,
+		BackgroundColor3 = Pallete.Darker1,
+		TextScaled = true,
+	}, {
+		Create("UICorner", {CornerRadius = UDim.new(0, 10)}),
+		Create("UIStroke", {Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border})
+	})
+	local Cancel = Create("TextButton", {
+		Text = "Close",
+		TextColor3 = Pallete.Text,
+		Size = UDim2.new(.7, 0, 0, 50),
+		Position = UDim2.new(.15, 0, 0, 320),
+		Parent = Holder,
+		BackgroundColor3 = Pallete.Darker1,
+		TextScaled = true,
+	}, {
+		Create("UICorner", {CornerRadius = UDim.new(0, 10)}),
+		Create("UIStroke", {Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border})
+	})
+	local text = ImageBox.Text:: string
+	ImageBox:GetPropertyChangedSignal("Text"):Connect(function()
+		text = ImageBox.Text
+		if not text:find("rbxassetid://") then
+			text = "rbxassetid://"..text
+		end
+		ImagePreview.Image = text
+	end)
+	
+	-- Activation
+	
+	SubmitButton.Activated:Connect(function()
+		if text ~= "" and NameBox.Text ~= "" then
+			print("Submit custom button")
+			
+			module.UIList = 1
+			UpdateUI()
+		else
+			warn("Required fields missing for button creation")
+		end
+	end)
+	Cancel.Activated:Connect(function()
+		module.UIList = 1
+		UpdateUI()
+	end)
+	
+end]]
+
+function module.Init()
+	UpdateUI() -- Make sure UI on secondary lists aren't visible
+	module.DockUI.Name = "InfiltrationEngineIcons"
+	module.DockUI.Title = "Icon	Library"
+	local UI = Create(
+		"ScrollingFrame",
+		{
+			Size = UDim2.new(1, 0, .9, 0),
+			Position = UDim2.new(0, 0, .1, 0),
+			BackgroundTransparency = 1,
+			AutomaticCanvasSize = Enum.AutomaticSize.Y,
+			CanvasSize = UDim2.new(0, 0, 0, 0)
+		},
+		{
+			Create("UIGridLayout", {CellPadding = UDim2.new(0, 10, 0, 10), CellSize = UDim2.new(0, 100, 0, 115)}),
+			Create("UIPadding", {PaddingLeft = UDim.new(0, 10), PaddingTop = UDim.new(0, 10)}),
+		}
+	)
+	UI:SetAttribute("UIListItem", 1)
+	local SearchBar = Create("TextBox", {
+		PlaceholderText = "Search...",
+		PlaceholderColor3 = Pallete.Text,
+		TextColor3 = Pallete.Text,
+		Text = "",
+		BackgroundColor3 = Pallete.Darker2,
+		Size = UDim2.new(1, 0, .1, 0),
+		Position = UDim2.new(0, 0, 0, 0),
+		Parent = module.DockUI,
+		TextSize = 13
+	}):: TextBox
+	SearchBar:SetAttribute("UIListItem", 1)
+	SearchBar:GetPropertyChangedSignal("Text"):Connect(function()
+		module.HideUnsearched(UI, SearchBar.Text)
+	end)
+	UI.Parent = module.DockUI
+	
+	-- Custom icons
+	
+	--module.SetupCustomUI(UI)
+	
+	for _, id in lib do
+		local UIButton = Create(unpack(DefaultButton))
+		UIButton:SetAttribute("Category", id.Category or "")
+		UIButton.Name = id.Name
+		UIButton.Parent = UI
+		local UIIconPreview = Create("ImageLabel", {
+			Size = UDim2.new(0, 90, 0, 90),
+			Position = UDim2.new(0, 5, 0, 5),
+			BackgroundColor3 = Pallete.Darker1,
+			Image = `rbxassetid://{id.Icon}`
+		}, {Create("UICorner", {CornerRadius = UDim.new(0, 10)})})
+		UIIconPreview.Parent = UIButton
+		local NameText = Create("TextBox", {
+			PlaceholderText = "",
+			TextEditable = false,
+			Text = id.Name,
+			Size = UDim2.new(.9, 0, 0, 10),
+			Position = UDim2.new(0.05, 0, 0, 100),
+			BackgroundTransparency = 1,
+			TextColor3 = Pallete.Text,
+		}):: TextBox
+		NameText.Parent = UIButton
+		UIButton.Activated:Connect(function()
+			print(UIIconPreview.Image)
+			NameText.Text = UIIconPreview.Image
+			NameText:CaptureFocus()
+			NameText.SelectionStart = 0
+			NameText.CursorPosition = #NameText.Text+1
+			NameText.FocusLost:Wait()
+			NameText.Text = id.Name
+		end)
+	end
+end
+
+
+return module
