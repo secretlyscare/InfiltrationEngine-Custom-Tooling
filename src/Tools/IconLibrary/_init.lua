@@ -36,6 +36,7 @@ module.UseDockUI = true
 module.DockWidgetInfo = DockWidgetPluginGuiInfo.new(Enum.InitialDockState.Left)
 module.YieldForMission = false
 
+module.UIHolderFrame = nil
 module.UIList = 1
 
 local lib = require(script.lib)
@@ -77,6 +78,39 @@ local DefaultButton = {
 	}
 }
 
+function module.AddButton(id)
+	local UI = module.UIHolderFrame
+	local UIButton = Create(unpack(DefaultButton))
+	UIButton:SetAttribute("Category", id.Category or "")
+	UIButton.Name = id.Name
+	UIButton.Parent = UI
+	local UIIconPreview = Create("ImageLabel", {
+		Size = UDim2.new(0, 90, 0, 90),
+		Position = UDim2.new(0, 5, 0, 5),
+		BackgroundColor3 = Pallete.Darker1,
+		Image = `rbxassetid://{string.gsub(id.Icon, "rbxassetid://", "")}`
+	}, {Create("UICorner", {CornerRadius = UDim.new(0, 10)})})
+	UIIconPreview.Parent = UIButton
+	local NameText = Create("TextBox", {
+		PlaceholderText = "",
+		TextEditable = false,
+		Text = id.Name,
+		Size = UDim2.new(.9, 0, 0, 10),
+		Position = UDim2.new(0.05, 0, 0, 100),
+		BackgroundTransparency = 1,
+		TextColor3 = Pallete.Text,
+	}):: TextBox
+	NameText.Parent = UIButton
+	UIButton.Activated:Connect(function()
+		NameText.Text = UIIconPreview.Image
+		NameText:CaptureFocus()
+		NameText.SelectionStart = 0
+		NameText.CursorPosition = #NameText.Text+1
+		NameText.FocusLost:Wait()
+		NameText.Text = id.Name
+	end)
+end
+
 function module.Activate()
 	module.DockUI.Enabled = not module.DockUI.Enabled
 end
@@ -110,7 +144,15 @@ local function UpdateUI()
 	end
 end
 
---[[function module.SetupCustomUI(UI: ScrollingFrame)
+function module.SetupCustomUI(UI: ScrollingFrame)
+	local PluginSettingStore = script.Parent.Parent.PluginSettingStorage
+	local currentValue = game:GetService("HttpService"):JSONDecode(PluginSettingStore.Value)
+	for i, v in currentValue do
+		if i:find("IconLibrary") then
+			module.AddButton({Category = "Custom", Icon = v, Name = "Custom Icon"})
+		end
+	end
+	
 	local PreviewSize = UDim2.new(0, 100, 0, 100)
 	
 	-- Button
@@ -170,18 +212,6 @@ end
 		Parent = Holder,
 		TextSize = 20,
 	})
-	local NameBox = Create("TextBox", {
-		PlaceholderText = "Icon name...",
-		TextEditable = true,
-		Text = "",
-		Size = UDim2.new(.9, 0, 0, 50),
-		Position = UDim2.new(0.05, 0, 0, 70),
-		BackgroundColor3 = Pallete.Darker1,
-		TextColor3 = Pallete.Text,
-		PlaceholderColor3 = Pallete.Text,
-		Parent = Holder,
-		TextSize = 20,
-	})
 	local ImagePreview = Create("ImageLabel", {
 		BackgroundColor3 = Pallete.Darker1,
 		Position = UDim2.new(.5, -(PreviewSize.X.Offset/2), 0, PreviewSize.Y.Offset/3*2+70),
@@ -224,10 +254,17 @@ end
 	-- Activation
 	
 	SubmitButton.Activated:Connect(function()
-		if text ~= "" and NameBox.Text ~= "" then
-			print("Submit custom button")
-			
+		if text ~= "" then
+			currentValue = game:GetService("HttpService"):JSONDecode(PluginSettingStore.Value)
+			local iconName = "Custom Icon"
+			currentValue[`IconLibrary_{#currentValue}`] = text
+			PluginSettingStore.Value = game:GetService("HttpService"):JSONEncode(currentValue)
 			module.UIList = 1
+			module.AddButton({
+				Category = "Custom",
+				Icon = text,
+				iconName
+			})
 			UpdateUI()
 		else
 			warn("Required fields missing for button creation")
@@ -238,7 +275,7 @@ end
 		UpdateUI()
 	end)
 	
-end]]
+end
 
 function module.Init()
 	UpdateUI() -- Make sure UI on secondary lists aren't visible
@@ -275,42 +312,14 @@ function module.Init()
 		module.HideUnsearched(UI, SearchBar.Text)
 	end)
 	UI.Parent = module.DockUI
+	module.UIHolderFrame = UI
 	
 	-- Custom icons
 	
-	--module.SetupCustomUI(UI)
+	module.SetupCustomUI(UI)
 	
 	for _, id in lib do
-		local UIButton = Create(unpack(DefaultButton))
-		UIButton:SetAttribute("Category", id.Category or "")
-		UIButton.Name = id.Name
-		UIButton.Parent = UI
-		local UIIconPreview = Create("ImageLabel", {
-			Size = UDim2.new(0, 90, 0, 90),
-			Position = UDim2.new(0, 5, 0, 5),
-			BackgroundColor3 = Pallete.Darker1,
-			Image = `rbxassetid://{id.Icon}`
-		}, {Create("UICorner", {CornerRadius = UDim.new(0, 10)})})
-		UIIconPreview.Parent = UIButton
-		local NameText = Create("TextBox", {
-			PlaceholderText = "",
-			TextEditable = false,
-			Text = id.Name,
-			Size = UDim2.new(.9, 0, 0, 10),
-			Position = UDim2.new(0.05, 0, 0, 100),
-			BackgroundTransparency = 1,
-			TextColor3 = Pallete.Text,
-		}):: TextBox
-		NameText.Parent = UIButton
-		UIButton.Activated:Connect(function()
-			print(UIIconPreview.Image)
-			NameText.Text = UIIconPreview.Image
-			NameText:CaptureFocus()
-			NameText.SelectionStart = 0
-			NameText.CursorPosition = #NameText.Text+1
-			NameText.FocusLost:Wait()
-			NameText.Text = id.Name
-		end)
+		module.AddButton(id)
 	end
 end
 
