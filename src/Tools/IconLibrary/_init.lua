@@ -39,7 +39,8 @@ module.YieldForMission = false
 module.UIHolderFrame = nil
 module.UIList = 1
 
-local lib = require(script.lib)
+local CoreGui = game.CoreGui
+local lib = require(`@self/lib`)
 
 local function Create(Class: string, properties: {[string]: any}, children: {Instance}?, attributes: {[string]: any}?): Instance
 	local instance = Instance.new(Class)
@@ -142,6 +143,47 @@ local function UpdateUI()
 		local UIList = v:GetAttribute("UIListItem") or 1 -- UI list determines the visible UI tab
 		v.Visible = module.UIList == UIList
 	end
+end
+
+function module.SetupAPI()
+	shared["InfilToolsCustom_IconLibraryAPI"] = {
+		AddIcon = module.AddButton,
+		AddPermanentIcon = function(data)
+			warn("Icon Library - A plugin is currently adding an icon to your library. If you didn't approve this, consider vetting your plugins")
+			local PluginSettingStore = script.Parent.Parent.PluginSettingStorage
+			local currentValue = game:GetService("HttpService"):JSONDecode(PluginSettingStore.Value)
+			local iconName = "Custom Icon"
+			currentValue[`IconLibrary_{#currentValue}`] = data.Id
+			PluginSettingStore.Value = game:GetService("HttpService"):JSONEncode(currentValue)
+			module.AddButton(data)
+		end,
+		PluginIcons = lib,
+		GetLocalIcons = function()
+			local t = {}
+			local PluginSettingStore = script.Parent.Parent.PluginSettingStorage
+			local currentValue = game:GetService("HttpService"):JSONDecode(PluginSettingStore.Value)
+			for i, v in currentValue do
+				if i:find("IconLibrary") then
+					table.insert(t, {Category = "Custom", Icon = v, Name = "Custom Icon"})
+				end
+			end
+			return t
+		end,
+		GetAllIcons = function()
+			local t = {}
+			local PluginSettingStore = script.Parent.Parent.PluginSettingStorage
+			local currentValue = game:GetService("HttpService"):JSONDecode(PluginSettingStore.Value)
+			for i, v in currentValue do
+				if i:find("IconLibrary") then
+					table.insert(t, {Category = "Custom", Icon = v, Name = "Custom Icon"})
+				end
+			end
+			for i, v in lib do
+				table.insert(t, v)
+			end
+			return t
+		end,
+	}
 end
 
 function module.SetupCustomUI(UI: ScrollingFrame)
@@ -317,6 +359,10 @@ function module.Init()
 	-- Custom icons
 	
 	module.SetupCustomUI(UI)
+	
+	-- API (for the bot seed calculator guy)
+	
+	module.SetupAPI()
 	
 	for _, id in lib do
 		module.AddButton(id)
