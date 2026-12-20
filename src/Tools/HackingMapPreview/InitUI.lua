@@ -114,21 +114,18 @@ G2L["9"]["Position"] = UDim2.new(0.38988, 0, 0.71313, 0);
 
 
 -- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.Background
-G2L["a"] = Instance.new("Frame", G2L["1"]);
+G2L["a"] = Instance.new("ImageLabel", G2L["1"]);
 G2L["a"]["ZIndex"] = 0;
 G2L["a"]["BorderSizePixel"] = 0;
 G2L["a"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["a"]["Size"] = UDim2.new(0, 738, 0, 177);
-G2L["a"]["Position"] = UDim2.new(0.30834, 0, 0.71313, 0);
+G2L["a"]["Size"] = UDim2.new(0.8, 0, 0.5, 0);
+G2L["a"]["Position"] = UDim2.new(0.36, 0, 0.6, 0);
 G2L["a"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["a"]["Name"] = [[Background]];
-G2L["a"]["BackgroundTransparency"] = 0.4;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.Background.UIGradient
-G2L["b"] = Instance.new("UIGradient", G2L["a"]);
-G2L["b"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 0),NumberSequenceKeypoint.new(0.000, 1),NumberSequenceKeypoint.new(0.478, 0.23125),NumberSequenceKeypoint.new(1.000, 0),NumberSequenceKeypoint.new(1.000, 1)};
-
+G2L["a"]["Image"] = [[rbxassetid://17286999047]];
+G2L["a"]["ImageTransparency"] = .5;
+G2L["a"]["ImageColor3"] = Color3.fromRGB(0, 0, 0)
+G2L["a"]["BackgroundTransparency"] = 1;
 
 
 return G2L["1"]
