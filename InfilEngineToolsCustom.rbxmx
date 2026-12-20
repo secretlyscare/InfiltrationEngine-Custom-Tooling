@@ -1,7 +1,7 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Folder" referent="RBX84DBBCE0D7B94E71961A5C1AF76D2435">
+	<Item class="Folder" referent="RBXD9E0D9205DC941759B8BA2B84A8D4333">
 		<Properties>
 			<Content name="ExplorerIconContent">
 				<null></null>
@@ -19,7 +19,7 @@
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 		</Properties>
-		<Item class="ModuleScript" referent="RBX35853C10B01B443C974F1E59A577DD4A">
+		<Item class="ModuleScript" referent="RBX019709AF13754760BF5258B1915BFB3B">
 			<Properties>
 				<Content name="LinkedSource"><null></null></Content>
 				<ProtectedString name="Source"><![CDATA[--[[
@@ -160,102 +160,19 @@ APIConsumer.DoAPILoop = function<StateT>(
 	end)
 end
 
-return APIConsumer]]></ProtectedString>
-				<string name="ScriptGuid">{826E1178-36AD-4E08-9C01-91077AC6C03D}</string>
+return APIConsumer
+]]></ProtectedString>
+				<string name="ScriptGuid">{290FA36E-6E0F-4DC6-AFEF-060C537AFFA7}</string>
 				<BinaryString name="AttributesSerialize"></BinaryString>
 				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 				<bool name="DefinesCapabilities">false</bool>
 				<string name="Name">APIConsumer</string>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
-				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+				<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
 			</Properties>
 		</Item>
-		<Item class="Script" referent="RBXCEE494BA0B2940EFB0F752187C91CEF9">
-			<Properties>
-				<ProtectedString name="Source"><![CDATA[local Consumer = require(script.Parent.APIConsumer)
-local toolbar = plugin:CreateToolbar("Infil2")
-local Tools = script.Parent.Tools
-local API = nil
-for _, v in Tools:GetChildren() do
-	if not v:IsA("ModuleScript") and v:IsA("Folder") and v:FindFirstChild("_init") then
-		-- This is used to allow building from source while sustaining
-		local module = Instance.new("ModuleScript")
-		module.Parent = v.Parent
-		module.Source = v._init.Source
-		v._init:Destroy()
-		for _, b in v:GetChildren() do
-			b.Parent = module
-		end
-		module.Name = v.Name
-		v:Destroy()
-		v = module
-	end
-	task.spawn(function()
-		local content = require(v)
-		local success, NoButton = pcall(function() return v.NoButton end)
-		if not success then NoButton = false end
-		local s, YieldForMission = pcall(function() return content.YieldForMission end)
-		local success3, UseDockUI = pcall(function() return content.UseDockUI end)
-		if not s or YieldForMission == nil then YieldForMission = true end
-		if YieldForMission then 
-			repeat task.wait() until workspace:FindFirstChild("DebugMission") 
-				or game.ReplicatedStorage:FindFirstChild("DebugMission") 
-		end
-		if success3 and UseDockUI then
-			content.DockUI = plugin:CreateDockWidgetPluginGuiAsync(content.Setup[1], content.DockWidgetInfo)
-		end
-		if NoButton == false then
-			local button = toolbar:CreateButton(unpack(content.Setup))
-			content.Button = button
-			button.Click:Connect(content.Activate)
-		end
-		content.Reference = API
-		content.Init()
-	end)
-end
-
-local PluginSettingStore = script.Parent.PluginSettingStorage
-local HttpService = game:GetService("HttpService")
-local success, playerSettings = pcall(function()
-	return plugin:GetSetting("PluginSettings")
-end)
-if success and playerSettings ~= nil then
-	PluginSettingStore.Value = HttpService:JSONEncode(playerSettings)
-else
-	plugin:SetSetting("PluginSettings", {})
-	PluginSettingStore.Value = "{}"
-end
-PluginSettingStore:GetPropertyChangedSignal("Value"):Connect(function()
-	local self = PluginSettingStore.Value
-	plugin:SetSetting("PluginSettings", HttpService:JSONDecode(self))
-end)
-
-API = Consumer.WaitForAPI(15)
-while task.wait(10) do
-	local s, e = Consumer.TryGetAPI()
-	if s then API = e end
-	for _, v in Tools:GetChildren() do
-		if not v:IsA("ModuleScript") then continue end
-		local content = require(v)
-		content.Reference = API
-	end
-	print(shared)
-end]]></ProtectedString>
-				<bool name="Disabled">false</bool>
-				<Content name="LinkedSource"><null></null></Content>
-				<token name="RunContext">3</token>
-				<string name="ScriptGuid">{32368539-B6D4-4D77-9DF4-D9E9AB5168A0}</string>
-				<BinaryString name="AttributesSerialize"></BinaryString>
-				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-				<bool name="DefinesCapabilities">false</bool>
-				<string name="Name">Main</string>
-				<BinaryString name="SerializedOverrides"></BinaryString>
-				<int64 name="SourceAssetId">-1</int64>
-				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			</Properties>
-		</Item>
-		<Item class="Folder" referent="RBX9523185796A849D688EAEBCBBDCCF78B">
+		<Item class="Folder" referent="RBX1BFA42C2D44E4DBCAD95A6493C18D94F">
 			<Properties>
 				<Content name="ExplorerIconContent">
 					<null></null>
@@ -271,258 +188,27 @@ end]]></ProtectedString>
 				<string name="Name">Tools</string>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
-				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+				<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
 			</Properties>
-			<Item class="ModuleScript" referent="RBX6866E1F14D42417A9FBD16FB3F41D8C0">
+			<Item class="Folder" referent="RBX8642CF5D9FDC45DAB8A3B072970A71E2">
 				<Properties>
-					<Content name="LinkedSource"><null></null></Content>
-					<ProtectedString name="Source"><![CDATA[local module = {}
-type Token = string
-type Hook = (...any) -> nil
-type HookType = "APIExtensionLoaded"|"APIExtensionUnloaded"|"PreSerialize"|"PreSerializeMissionSetup"|"SerializerUnloaded"
-type APIExtension = { [string] : (...any) -> ...any }
-type APIReference = {
-	-- Generic
-	GetAPIVersion 			: () -> number,
-	GetCodeVersion 			: () -> number,
-	GetAttributesMap 		: () -> { [string] : { [number] : any } },
-	GetAttributeTypes 		: () -> { [string] : number },
-	GetRegistrantFactory	: (author: string, plugin: string) -> ((hookName: string) -> string), 
-
-	-- HookTypes
-	GetHookTypes 			: () -> { [number] : string },
-	IsHookTypeValid 		: (hookType: string, warnCaller: string?) -> boolean,
-
-	-- Hooks
-	AddHook 				: (hookType: HookType, registrant: string, hook: Hook, hookState: {any}?) -> Token,
-	RemoveHook 				: (token: Token) -> nil,
-
-	-- APIExtensions
-	AddAPIExtension 		: (name: string, author: string, contents: APIExtension) -> Token,
-	GetAPIExtension			: (name: string, author: string) -> APIExtension,
-	RemoveAPIExtension		: (token: Token) -> nil
-}
-local function DefaultAttributeTypeIfNil(AttributeType: number)
-	local Match = {
-		0,
-		0,
-		"",
-		"", -- what
-		"",
-		0,
-		"",
-		false,
-		"",
-		"",
-		Vector3.new(),
-		0,
-		false,
-		CFrame.new(),
-	}
-	return Match[AttributeType]
-end
-module.Setup = {
-	"AnythingInserter",
-	"Inserts anything in the attributes map. Use wisely",
-	"rbxassetid://112832131144905",
-	"Anything Inserter",
-}
-module.Button = nil
-module.Reference = nil:: APIReference
-module.Mode = "Auto"
-module.Enabled = false
-module.UI = require(script.InitUI) --script.AnythingInserter
-module.Path = ""
-module.ModeConfig = {
-	Prop = {"Part", "Props", {
-		Anchored = true,
-		CastShadow = false,
-		TopSurface = Enum.SurfaceType.Smooth,
-		Transparency = .5, -- if prop preview is off
-	}},
-	StateComponent = {"BoolValue", "StateComponents", {}},
-}
-function module.Activate()
-	local CoreGUI = game.CoreGui
-	if not workspace:FindFirstChild("DebugMission") then
-		warn("No DebugMission found in the Workspace. Cannot load plugin")
-		return
-	end
-	local DebugMission = workspace:FindFirstChild("DebugMission")
-	module.Enabled = not module.Enabled
-	if module.Enabled then
-		module.UI.Parent = CoreGUI
-	else
-		module.UI.Parent = script
-	end
-	local map
-	if module.Reference then
-		map = module.Reference.GetAttributesMap()
-	else
-		map = require(script.AttributesMapBackup)
-	end
-	module.UpdateList(map, DebugMission)
-end
-
-function module.CleanList()
-	for _, v in module.UI.Main:GetChildren() do
-		if v:IsA("TextButton") then
-			v:Destroy()
-		end
-	end
-end
-
-function module.PredictType(v: string)
-	local t = require(script.KnownTypes)[v]
-	if t ~= nil then
-		return t and module.ModeConfig.Prop or module.ModeConfig.StateComponent
-	else
-		warn("Could not find type for instance, now being parented as prop")
-		return module.ModeConfig.Prop
-	end
-end
-
-function module.UpdateList(Map: APIReference, DebugMission: Folder)
-	module.CleanList()
-	local List = module.UI.Main
-	local Template = Instance.new("TextButton") --script.Button
-	Template.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-	Template.BackgroundTransparency = .5
-	Template.FontFace = Font.fromEnum(Enum.Font.SciFi)
-	Template.TextColor3 = Color3.fromRGB(255, 255, 255)
-	Template.Size = UDim2.new(0, 256, 0, 48)
-	Template.TextSize = 20
-	local TemplateAspectRatio = Instance.new("UIAspectRatioConstraint")
-	TemplateAspectRatio.AspectRatio = 5.333
-	TemplateAspectRatio.AspectType = Enum.AspectType.FitWithinMaxSize
-	TemplateAspectRatio.DominantAxis = Enum.DominantAxis.Width
-	TemplateAspectRatio.Parent = Template
-	local TemplateStroke = Instance.new("UIStroke")
-	TemplateStroke.Parent = Template
-	TemplateStroke.Color = Color3.fromRGB(0, 0, 0)
-	TemplateStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	TemplateStroke.LineJoinMode = Enum.LineJoinMode.Round
-	local Selection = game.Selection
-	for i, v in Map do
-		local Button = Template:Clone()
-		Button.Parent = List
-		Button.Name = i
-		Button.Text = i
-		Button.Activated:Connect(function()
-			
-			local Config
-			if module.Mode == "Auto" then
-				Config = module.PredictType(i)
-			else
-				Config = module.ModeConfig[module.Mode]
-			end
-			local InstanceRef = Instance.new(Config[1]):: Instance
-			
-			if module.Path ~= "" then
-				InstanceRef.Parent = DebugMission[module.Path]
-			else
-				InstanceRef.Parent = DebugMission[Config[2]]
-			end
-			
-			InstanceRef.Name = i
-			if InstanceRef:IsA("BasePart") and game.ReplicatedStorage:FindFirstChild("Assets") and game.ReplicatedStorage.Assets.Props:FindFirstChild(i) then
-				InstanceRef.Size = game.ReplicatedStorage.Assets.Props[i].Base.Size
-			end
-			if module.Mode == "StateComponent" then
-				InstanceRef:SetAttribute("Type", i)
-			end
-			for a, b in Config[3] do
-				InstanceRef[a] = b
-			end
-			for a, b in v do
-				if v[2] == nil then
-					local default = DefaultAttributeTypeIfNil(b[1])
-					InstanceRef:SetAttribute(a, default)
-				else
-					InstanceRef:SetAttribute(a, b[2])
-				end
-			end
-			Selection:Set({InstanceRef})
-		end)
-	end 
-end
-
-function module.HideUnsearched(Query: string)
-	local List = module.UI.Main
-	for _, v in List:QueryDescendants("TextButton") do
-		v.Visible = true
-	end
-	for _, v in List:QueryDescendants("TextButton") do
-		if not v.Name:lower():find(Query:lower()) then
-			v.Visible = false
-		end
-	end
-end
-
-local function SelectButton(highlight: {TextButton}, unhighlight: {TextButton})
-	for _, v in highlight do
-		v.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-		v.TextColor3 = Color3.fromRGB(0, 0, 0)
-	end
-	for _, v in unhighlight do
-		v.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-		v.TextColor3 = Color3.fromRGB(255, 255, 255)
-	end
-end
-
-function module.Init()
-	local UI = module.UI
-	local Menu = UI.Menu
-	local List = UI.Main
-	Menu.Prop.Activated:Connect(function()
-		module.Mode = "Prop"
-		SelectButton({Menu.Prop}, {Menu.StateComponent, Menu.Auto})
-	end)
-	Menu.StateComponent.Activated:Connect(function()
-		module.Mode = "StateComponent"
-		SelectButton({Menu.StateComponent}, {Menu.Prop, Menu.Auto})
-	end)
-	Menu.Auto.Activated:Connect(function()
-		module.Mode = "Auto"
-		SelectButton({Menu.Auto}, {Menu.StateComponent, Menu.Prop})
-	end)
-	Menu.Close.Activated:Connect(function()
-		module.Activate()
-	end)
-	Menu.Search:GetPropertyChangedSignal("Text"):Connect(function()
-		module.HideUnsearched(Menu.Search.Text)
-	end)
-	Menu.Path.Changed:Connect(function()
-		module.Path = Menu.Path.Text
-	end)
-	local NumKeys = {
-		Enum.KeyCode.One,
-		Enum.KeyCode.Two,
-		Enum.KeyCode.Three,
-		Enum.KeyCode.Four,
-		Enum.KeyCode.Five
-	}
-	game.UserInputService.InputBegan:Connect(function(input, gpe)
-		if gpe then return end
-		if table.find(NumKeys, input.KeyCode) then
-			module.Enabled = true
-			module.Activate() -- automatically hide the plugin
-		end
-	end)
-end
-
-return module
-]]></ProtectedString>
-					<string name="ScriptGuid">{4F045D9A-3559-4EFF-88EF-753B3DEFD6AB}</string>
+					<Content name="ExplorerIconContent">
+						<null></null>
+					</Content>
+					<Color3 name="IconTint">
+						<R>0</R>
+						<G>0</G>
+						<B>0</B>
+					</Color3>
 					<BinaryString name="AttributesSerialize"></BinaryString>
 					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 					<bool name="DefinesCapabilities">false</bool>
 					<string name="Name">AnythingInserter</string>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
-					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+					<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX669C4D947B6E481987304F3B22F7B1F3">
+				<Item class="ModuleScript" referent="RBX28478E5C832841E0872126FB95F15200">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
 						<ProtectedString name="Source"><![CDATA[-- NOTE: Do not edit this file manually. Use PropCompiler.py.
@@ -2307,52 +1993,259 @@ return {
 		MusicType = {AttributeType.STRING, Stealth},
 		PersistOnReload = {AttributeType.BOOL, false},
 	},
-}]]></ProtectedString>
-						<string name="ScriptGuid">{D2BDA675-3B5E-4F66-847F-B4DDACE687B2}</string>
+}
+]]></ProtectedString>
+						<string name="ScriptGuid">{C79EBF4E-2975-4FE1-B709-0C495739A75E}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
 						<string name="Name">AttributesMapBackup</string>
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
-						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX7C5FCC4952224EE08C335E3B0412443E">
+				<Item class="ModuleScript" referent="RBXB48A91521B304C919A10BA0C82867881">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
-						<ProtectedString name="Source"><![CDATA[local PropAttributeTypes
+						<ProtectedString name="Source"><![CDATA[--[=[
+ d888b  db    db d888888b      .d888b.      db      db    db  .d8b.  
+88' Y8b 88    88   `88'        VP  `8D      88      88    88 d8' `8b 
+88      88    88    88            odD'      88      88    88 88ooo88 
+88  ooo 88    88    88          .88'        88      88    88 88~~~88 
+88. ~8~ 88b  d88   .88.        j88.         88booo. 88b  d88 88   88    @uniquadev
+ Y888P  ~Y8888P' Y888888P      888888D      Y88888P ~Y8888P' YP   YP  CONVERTER 
+]=]
 
-PropAttributeTypes = {
-	NUMBER = 1,
-	INT = 2,
-	EXPRESSION = 3,
-	STATE_VALUE = 4,
-	STRING = 5,
-	NETWORK_ID = 6,
-	NETWORK_ID_STRING = 7,
-	OPTIONAL_BOOL = 8,
-	OPTIONAL_MISSION_COLOR = 9,
-	OPTIONAL_MATERIAL = 10,
-	VECTOR3 = 11,
-	OPTIONAL_INT = 12,
-	BOOL = 13,
-	CFRAME = 14,
-}
+-- Instances: 24 | Scripts: 0 | Modules: 0 | Tags: 0
+local G2L = {};
 
-return PropAttributeTypes
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter
+G2L["1"] = Instance.new("ScreenGui");
+G2L["1"]["Name"] = [[AnythingInserter]];
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu
+G2L["2"] = Instance.new("Frame", G2L["1"]);
+G2L["2"]["BorderSizePixel"] = 0;
+G2L["2"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["2"]["Size"] = UDim2.new(0.24816, 0, 0.15976, 0);
+G2L["2"]["Position"] = UDim2.new(0.74265, 0, 0.01639, 0);
+G2L["2"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["2"]["Name"] = [[Menu]];
+G2L["2"]["BackgroundTransparency"] = 0.5;
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.StateComponent
+G2L["3"] = Instance.new("TextButton", G2L["2"]);
+G2L["3"]["TextWrapped"] = true;
+G2L["3"]["BorderSizePixel"] = 0;
+G2L["3"]["TextSize"] = 14;
+G2L["3"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["3"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["3"]["FontFace"] = Font.new([[rbxasset://fonts/families/Zekton.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["3"]["BackgroundTransparency"] = 0.5;
+G2L["3"]["Size"] = UDim2.new(0.18519, 0, 1, 0);
+G2L["3"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["3"]["Text"] = [[StateComponent]];
+G2L["3"]["Name"] = [[StateComponent]];
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.StateComponent.UIStroke
+G2L["4"] = Instance.new("UIStroke", G2L["3"]);
+G2L["4"]["Thickness"] = 0.5;
+G2L["4"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.StateComponent.UIAspectRatioConstraint
+G2L["5"] = Instance.new("UIAspectRatioConstraint", G2L["3"]);
+
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Prop
+G2L["6"] = Instance.new("TextButton", G2L["2"]);
+G2L["6"]["TextWrapped"] = true;
+G2L["6"]["BorderSizePixel"] = 0;
+G2L["6"]["TextSize"] = 14;
+G2L["6"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["6"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["6"]["FontFace"] = Font.new([[rbxasset://fonts/families/Zekton.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["6"]["BackgroundTransparency"] = 0.5;
+G2L["6"]["Size"] = UDim2.new(0.18519, 0, 1, 0);
+G2L["6"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["6"]["Text"] = [[Prop]];
+G2L["6"]["Name"] = [[Prop]];
+G2L["6"]["Position"] = UDim2.new(0.18518, 0, 0, 0);
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Prop.UIStroke
+G2L["7"] = Instance.new("UIStroke", G2L["6"]);
+G2L["7"]["Thickness"] = 0.5;
+G2L["7"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Prop.UIAspectRatioConstraint
+G2L["8"] = Instance.new("UIAspectRatioConstraint", G2L["6"]);
+
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Close
+G2L["9"] = Instance.new("TextButton", G2L["2"]);
+G2L["9"]["TextWrapped"] = true;
+G2L["9"]["BorderSizePixel"] = 0;
+G2L["9"]["TextSize"] = 14;
+G2L["9"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["9"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["9"]["FontFace"] = Font.new([[rbxasset://fonts/families/Zekton.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["9"]["BackgroundTransparency"] = 0.5;
+G2L["9"]["Size"] = UDim2.new(0.18519, 0, 1, 0);
+G2L["9"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["9"]["Text"] = [[Close]];
+G2L["9"]["Name"] = [[Close]];
+G2L["9"]["Position"] = UDim2.new(0.81481, 0, 0, 0);
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Close.UIStroke
+G2L["a"] = Instance.new("UIStroke", G2L["9"]);
+G2L["a"]["Thickness"] = 0.5;
+G2L["a"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Close.UIAspectRatioConstraint
+G2L["b"] = Instance.new("UIAspectRatioConstraint", G2L["9"]);
+
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Search
+G2L["c"] = Instance.new("TextBox", G2L["2"]);
+G2L["c"]["Name"] = [[Search]];
+G2L["c"]["PlaceholderColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["c"]["BorderSizePixel"] = 0;
+G2L["c"]["TextWrapped"] = true;
+G2L["c"]["TextSize"] = 14;
+G2L["c"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["c"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["c"]["FontFace"] = Font.new([[rbxasset://fonts/families/Zekton.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["c"]["PlaceholderText"] = [[Search]];
+G2L["c"]["Size"] = UDim2.new(0.44444, 0, 1, 0);
+G2L["c"]["Position"] = UDim2.new(0.37037, 0, 0, 0);
+G2L["c"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["c"]["Text"] = [[]];
+G2L["c"]["BackgroundTransparency"] = 0.5;
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Search.UIStroke
+G2L["d"] = Instance.new("UIStroke", G2L["c"]);
+G2L["d"]["Thickness"] = 0.5;
+G2L["d"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Search.UIAspectRatioConstraint
+G2L["e"] = Instance.new("UIAspectRatioConstraint", G2L["c"]);
+G2L["e"]["AspectRatio"] = 2.4;
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.UIStroke
+G2L["f"] = Instance.new("UIStroke", G2L["2"]);
+
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Auto
+G2L["10"] = Instance.new("TextButton", G2L["2"]);
+G2L["10"]["TextWrapped"] = true;
+G2L["10"]["BorderSizePixel"] = 0;
+G2L["10"]["TextSize"] = 14;
+G2L["10"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["10"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["10"]["FontFace"] = Font.new([[rbxasset://fonts/families/Zekton.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["10"]["BackgroundTransparency"] = 0.5;
+G2L["10"]["Size"] = UDim2.new(0.18519, 0, 1, 0);
+G2L["10"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["10"]["Text"] = [[Auto]];
+G2L["10"]["Name"] = [[Auto]];
+G2L["10"]["Position"] = UDim2.new(-0.00017, 0, 0.49709, 0);
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Auto.UIStroke
+G2L["11"] = Instance.new("UIStroke", G2L["10"]);
+G2L["11"]["Thickness"] = 0.5;
+G2L["11"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Auto.UIAspectRatioConstraint
+G2L["12"] = Instance.new("UIAspectRatioConstraint", G2L["10"]);
+
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Path
+G2L["13"] = Instance.new("TextBox", G2L["2"]);
+G2L["13"]["Name"] = [[Path]];
+G2L["13"]["PlaceholderColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["13"]["BorderSizePixel"] = 0;
+G2L["13"]["TextWrapped"] = true;
+G2L["13"]["TextSize"] = 14;
+G2L["13"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["13"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["13"]["FontFace"] = Font.new([[rbxasset://fonts/families/Zekton.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["13"]["PlaceholderText"] = [[Custom Path]];
+G2L["13"]["Size"] = UDim2.new(0.81482, 0, 0.50677, 0);
+G2L["13"]["Position"] = UDim2.new(0.18518, 0, 0.49709, 0);
+G2L["13"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["13"]["Text"] = [[]];
+G2L["13"]["BackgroundTransparency"] = 0.5;
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Path.UIStroke
+G2L["14"] = Instance.new("UIStroke", G2L["13"]);
+G2L["14"]["Thickness"] = 0.25;
+G2L["14"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Main
+G2L["15"] = Instance.new("ScrollingFrame", G2L["1"]);
+G2L["15"]["Active"] = true;
+G2L["15"]["BorderSizePixel"] = 0;
+G2L["15"]["CanvasSize"] = UDim2.new(0, 0, 20, 0);
+G2L["15"]["Name"] = [[Main]];
+G2L["15"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["15"]["AutomaticCanvasSize"] = Enum.AutomaticSize.Y;
+G2L["15"]["Size"] = UDim2.new(0.24816, 0, 0.65902, 0);
+G2L["15"]["ScrollBarImageColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["15"]["Position"] = UDim2.new(0.74265, 0, 0.20064, 0);
+G2L["15"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["15"]["BackgroundTransparency"] = 0.5;
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Main.UIStroke
+G2L["16"] = Instance.new("UIStroke", G2L["15"]);
+
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Main.UIListLayout
+G2L["17"] = Instance.new("UIListLayout", G2L["15"]);
+G2L["17"]["HorizontalAlignment"] = Enum.HorizontalAlignment.Center;
+G2L["17"]["Padding"] = UDim.new(0, 2);
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Main.UIAspectRatioConstraint
+G2L["18"] = Instance.new("UIAspectRatioConstraint", G2L["15"]);
+G2L["18"]["AspectRatio"] = 0.67164;
+
+
+
+return G2L["1"]
 ]]></ProtectedString>
-						<string name="ScriptGuid">{CA8990EF-5EDB-4A46-ADC7-FF0A202D1CD3}</string>
+						<string name="ScriptGuid">{DFBDBBCC-1147-4476-A5D7-2DBF73D4C608}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
-						<string name="Name">PropAttributeTypes</string>
+						<string name="Name">InitUI</string>
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
-						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX2D7C35ED1212415F960232D062E48122">
+				<Item class="ModuleScript" referent="RBXAC3BA436F20743A18B6552FA0024FA20">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
 						<ProtectedString name="Source"><![CDATA[local InstanceType = {
@@ -2595,642 +2488,54 @@ return {
 	CustomConversation = false, 
 }
 ]]></ProtectedString>
-						<string name="ScriptGuid">{1BC3DB4E-DBB8-48A6-8C46-F59339FD78CC}</string>
+						<string name="ScriptGuid">{CF28789E-6DB4-4642-9B44-348E4C6DEF76}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
 						<string name="Name">KnownTypes</string>
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
-						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBXE9B8886AEFE344E389CF41807572A8A7">
+				<Item class="ModuleScript" referent="RBX7D4757F2283F491286636850CFF464E4">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
-						<ProtectedString name="Source"><![CDATA[--[=[
- d888b  db    db d888888b      .d888b.      db      db    db  .d8b.  
-88' Y8b 88    88   `88'        VP  `8D      88      88    88 d8' `8b 
-88      88    88    88            odD'      88      88    88 88ooo88 
-88  ooo 88    88    88          .88'        88      88    88 88~~~88 
-88. ~8~ 88b  d88   .88.        j88.         88booo. 88b  d88 88   88    @uniquadev
- Y888P  ~Y8888P' Y888888P      888888D      Y88888P ~Y8888P' YP   YP  CONVERTER 
-]=]
+						<ProtectedString name="Source"><![CDATA[local PropAttributeTypes
 
--- Instances: 24 | Scripts: 0 | Modules: 0 | Tags: 0
-local G2L = {};
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter
-G2L["1"] = Instance.new("ScreenGui");
-G2L["1"]["Name"] = [[AnythingInserter]];
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu
-G2L["2"] = Instance.new("Frame", G2L["1"]);
-G2L["2"]["BorderSizePixel"] = 0;
-G2L["2"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["2"]["Size"] = UDim2.new(0.24816, 0, 0.15976, 0);
-G2L["2"]["Position"] = UDim2.new(0.74265, 0, 0.01639, 0);
-G2L["2"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["2"]["Name"] = [[Menu]];
-G2L["2"]["BackgroundTransparency"] = 0.5;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.StateComponent
-G2L["3"] = Instance.new("TextButton", G2L["2"]);
-G2L["3"]["TextWrapped"] = true;
-G2L["3"]["BorderSizePixel"] = 0;
-G2L["3"]["TextSize"] = 14;
-G2L["3"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
-G2L["3"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["3"]["FontFace"] = Font.new([[rbxasset://fonts/families/Zekton.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
-G2L["3"]["BackgroundTransparency"] = 0.5;
-G2L["3"]["Size"] = UDim2.new(0.18519, 0, 1, 0);
-G2L["3"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["3"]["Text"] = [[StateComponent]];
-G2L["3"]["Name"] = [[StateComponent]];
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.StateComponent.UIStroke
-G2L["4"] = Instance.new("UIStroke", G2L["3"]);
-G2L["4"]["Thickness"] = 0.5;
-G2L["4"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.StateComponent.UIAspectRatioConstraint
-G2L["5"] = Instance.new("UIAspectRatioConstraint", G2L["3"]);
-
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Prop
-G2L["6"] = Instance.new("TextButton", G2L["2"]);
-G2L["6"]["TextWrapped"] = true;
-G2L["6"]["BorderSizePixel"] = 0;
-G2L["6"]["TextSize"] = 14;
-G2L["6"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
-G2L["6"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["6"]["FontFace"] = Font.new([[rbxasset://fonts/families/Zekton.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
-G2L["6"]["BackgroundTransparency"] = 0.5;
-G2L["6"]["Size"] = UDim2.new(0.18519, 0, 1, 0);
-G2L["6"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["6"]["Text"] = [[Prop]];
-G2L["6"]["Name"] = [[Prop]];
-G2L["6"]["Position"] = UDim2.new(0.18518, 0, 0, 0);
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Prop.UIStroke
-G2L["7"] = Instance.new("UIStroke", G2L["6"]);
-G2L["7"]["Thickness"] = 0.5;
-G2L["7"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Prop.UIAspectRatioConstraint
-G2L["8"] = Instance.new("UIAspectRatioConstraint", G2L["6"]);
-
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Close
-G2L["9"] = Instance.new("TextButton", G2L["2"]);
-G2L["9"]["TextWrapped"] = true;
-G2L["9"]["BorderSizePixel"] = 0;
-G2L["9"]["TextSize"] = 14;
-G2L["9"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
-G2L["9"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["9"]["FontFace"] = Font.new([[rbxasset://fonts/families/Zekton.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
-G2L["9"]["BackgroundTransparency"] = 0.5;
-G2L["9"]["Size"] = UDim2.new(0.18519, 0, 1, 0);
-G2L["9"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["9"]["Text"] = [[Close]];
-G2L["9"]["Name"] = [[Close]];
-G2L["9"]["Position"] = UDim2.new(0.81481, 0, 0, 0);
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Close.UIStroke
-G2L["a"] = Instance.new("UIStroke", G2L["9"]);
-G2L["a"]["Thickness"] = 0.5;
-G2L["a"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Close.UIAspectRatioConstraint
-G2L["b"] = Instance.new("UIAspectRatioConstraint", G2L["9"]);
-
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Search
-G2L["c"] = Instance.new("TextBox", G2L["2"]);
-G2L["c"]["Name"] = [[Search]];
-G2L["c"]["PlaceholderColor3"] = Color3.fromRGB(255, 255, 255);
-G2L["c"]["BorderSizePixel"] = 0;
-G2L["c"]["TextWrapped"] = true;
-G2L["c"]["TextSize"] = 14;
-G2L["c"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
-G2L["c"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["c"]["FontFace"] = Font.new([[rbxasset://fonts/families/Zekton.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
-G2L["c"]["PlaceholderText"] = [[Search]];
-G2L["c"]["Size"] = UDim2.new(0.44444, 0, 1, 0);
-G2L["c"]["Position"] = UDim2.new(0.37037, 0, 0, 0);
-G2L["c"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["c"]["Text"] = [[]];
-G2L["c"]["BackgroundTransparency"] = 0.5;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Search.UIStroke
-G2L["d"] = Instance.new("UIStroke", G2L["c"]);
-G2L["d"]["Thickness"] = 0.5;
-G2L["d"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Search.UIAspectRatioConstraint
-G2L["e"] = Instance.new("UIAspectRatioConstraint", G2L["c"]);
-G2L["e"]["AspectRatio"] = 2.4;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.UIStroke
-G2L["f"] = Instance.new("UIStroke", G2L["2"]);
-
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Auto
-G2L["10"] = Instance.new("TextButton", G2L["2"]);
-G2L["10"]["TextWrapped"] = true;
-G2L["10"]["BorderSizePixel"] = 0;
-G2L["10"]["TextSize"] = 14;
-G2L["10"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["10"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
-G2L["10"]["FontFace"] = Font.new([[rbxasset://fonts/families/Zekton.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
-G2L["10"]["BackgroundTransparency"] = 0.5;
-G2L["10"]["Size"] = UDim2.new(0.18519, 0, 1, 0);
-G2L["10"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["10"]["Text"] = [[Auto]];
-G2L["10"]["Name"] = [[Auto]];
-G2L["10"]["Position"] = UDim2.new(-0.00017, 0, 0.49709, 0);
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Auto.UIStroke
-G2L["11"] = Instance.new("UIStroke", G2L["10"]);
-G2L["11"]["Thickness"] = 0.5;
-G2L["11"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Auto.UIAspectRatioConstraint
-G2L["12"] = Instance.new("UIAspectRatioConstraint", G2L["10"]);
-
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Path
-G2L["13"] = Instance.new("TextBox", G2L["2"]);
-G2L["13"]["Name"] = [[Path]];
-G2L["13"]["PlaceholderColor3"] = Color3.fromRGB(255, 255, 255);
-G2L["13"]["BorderSizePixel"] = 0;
-G2L["13"]["TextWrapped"] = true;
-G2L["13"]["TextSize"] = 14;
-G2L["13"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
-G2L["13"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["13"]["FontFace"] = Font.new([[rbxasset://fonts/families/Zekton.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
-G2L["13"]["PlaceholderText"] = [[Custom Path]];
-G2L["13"]["Size"] = UDim2.new(0.81482, 0, 0.50677, 0);
-G2L["13"]["Position"] = UDim2.new(0.18518, 0, 0.49709, 0);
-G2L["13"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["13"]["Text"] = [[]];
-G2L["13"]["BackgroundTransparency"] = 0.5;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Menu.Path.UIStroke
-G2L["14"] = Instance.new("UIStroke", G2L["13"]);
-G2L["14"]["Thickness"] = 0.25;
-G2L["14"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Main
-G2L["15"] = Instance.new("ScrollingFrame", G2L["1"]);
-G2L["15"]["Active"] = true;
-G2L["15"]["BorderSizePixel"] = 0;
-G2L["15"]["CanvasSize"] = UDim2.new(0, 0, 20, 0);
-G2L["15"]["Name"] = [[Main]];
-G2L["15"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["15"]["AutomaticCanvasSize"] = Enum.AutomaticSize.Y;
-G2L["15"]["Size"] = UDim2.new(0.24816, 0, 0.65902, 0);
-G2L["15"]["ScrollBarImageColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["15"]["Position"] = UDim2.new(0.74265, 0, 0.20064, 0);
-G2L["15"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["15"]["BackgroundTransparency"] = 0.5;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Main.UIStroke
-G2L["16"] = Instance.new("UIStroke", G2L["15"]);
-
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Main.UIListLayout
-G2L["17"] = Instance.new("UIListLayout", G2L["15"]);
-G2L["17"]["HorizontalAlignment"] = Enum.HorizontalAlignment.Center;
-G2L["17"]["Padding"] = UDim.new(0, 2);
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.AnythingInserter.AnythingInserter.Main.UIAspectRatioConstraint
-G2L["18"] = Instance.new("UIAspectRatioConstraint", G2L["15"]);
-G2L["18"]["AspectRatio"] = 0.67164;
-
-
-
-return G2L["1"]]]></ProtectedString>
-						<string name="ScriptGuid">{8F5B9CF5-A66E-4B83-83B7-0D814707C3B5}</string>
-						<BinaryString name="AttributesSerialize"></BinaryString>
-						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-						<bool name="DefinesCapabilities">false</bool>
-						<string name="Name">InitUI</string>
-						<BinaryString name="SerializedOverrides"></BinaryString>
-						<int64 name="SourceAssetId">-1</int64>
-						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					</Properties>
-				</Item>
-				<Item class="TextButton" referent="RBX16571CE02397483EA7E4E0BA9AE3CD2F">
-					<Properties>
-						<Font name="FontFace">
-							<Family><url>rbxasset://fonts/families/Zekton.json</url></Family>
-							<Weight>400</Weight>
-							<Style>Normal</Style>
-						</Font>
-						<float name="LineHeight">1</float>
-						<string name="LocalizationMatchIdentifier"></string>
-						<string name="LocalizationMatchedSourceText"></string>
-						<int name="MaxVisibleGraphemes">-1</int>
-						<string name="OpenTypeFeatures"></string>
-						<bool name="RichText">false</bool>
-						<string name="Text">SuperMicroBotState</string>
-						<Color3 name="TextColor3">
-							<R>1</R>
-							<G>1</G>
-							<B>1</B>
-						</Color3>
-						<token name="TextDirection">0</token>
-						<bool name="TextScaled">false</bool>
-						<float name="TextSize">20</float>
-						<Color3 name="TextStrokeColor3">
-							<R>0</R>
-							<G>0</G>
-							<B>0</B>
-						</Color3>
-						<float name="TextStrokeTransparency">1</float>
-						<float name="TextTransparency">0</float>
-						<token name="TextTruncate">0</token>
-						<bool name="TextWrapped">true</bool>
-						<token name="TextXAlignment">2</token>
-						<token name="TextYAlignment">1</token>
-						<bool name="AutoButtonColor">true</bool>
-						<Ref name="HoverHapticEffect">null</Ref>
-						<bool name="Modal">false</bool>
-						<Ref name="PressHapticEffect">null</Ref>
-						<bool name="Selected">false</bool>
-						<token name="Style">0</token>
-						<bool name="Active">true</bool>
-						<Vector2 name="AnchorPoint">
-							<X>0</X>
-							<Y>0</Y>
-						</Vector2>
-						<token name="AutomaticSize">0</token>
-						<Color3 name="BackgroundColor3">
-							<R>0</R>
-							<G>0</G>
-							<B>0</B>
-						</Color3>
-						<float name="BackgroundTransparency">0.5</float>
-						<Color3 name="BorderColor3">
-							<R>0</R>
-							<G>0</G>
-							<B>0</B>
-						</Color3>
-						<token name="BorderMode">0</token>
-						<int name="BorderSizePixel">0</int>
-						<bool name="ClipsDescendants">false</bool>
-						<bool name="Draggable">false</bool>
-						<bool name="Interactable">true</bool>
-						<int name="LayoutOrder">0</int>
-						<Ref name="NextSelectionDown">null</Ref>
-						<Ref name="NextSelectionLeft">null</Ref>
-						<Ref name="NextSelectionRight">null</Ref>
-						<Ref name="NextSelectionUp">null</Ref>
-						<UDim2 name="Position">
-							<XS>0</XS>
-							<XO>0</XO>
-							<YS>0</YS>
-							<YO>0</YO>
-						</UDim2>
-						<float name="Rotation">0</float>
-						<bool name="Selectable">true</bool>
-						<Ref name="SelectionImageObject">null</Ref>
-						<int name="SelectionOrder">0</int>
-						<token name="Sink">1</token>
-						<UDim2 name="Size">
-							<XS>0</XS>
-							<XO>256</XO>
-							<YS>0</YS>
-							<YO>48</YO>
-						</UDim2>
-						<token name="SizeConstraint">0</token>
-						<bool name="Visible">true</bool>
-						<int name="ZIndex">1</int>
-						<bool name="AutoLocalize">true</bool>
-						<Ref name="RootLocalizationTable">null</Ref>
-						<token name="SelectionBehaviorDown">0</token>
-						<token name="SelectionBehaviorLeft">0</token>
-						<token name="SelectionBehaviorRight">0</token>
-						<token name="SelectionBehaviorUp">0</token>
-						<bool name="SelectionGroup">false</bool>
-						<BinaryString name="AttributesSerialize"></BinaryString>
-						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-						<bool name="DefinesCapabilities">false</bool>
-						<string name="Name">Button</string>
-						<BinaryString name="SerializedOverrides"></BinaryString>
-						<int64 name="SourceAssetId">-1</int64>
-						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					</Properties>
-					<Item class="UIStroke" referent="RBX8876A78F098746D2A8452D966FD55310">
-						<Properties>
-							<token name="ApplyStrokeMode">1</token>
-							<UDim name="BorderOffset">
-								<S>0</S>
-								<O>0</O>
-							</UDim>
-							<token name="BorderStrokePosition">0</token>
-							<Color3 name="Color">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<bool name="Enabled">true</bool>
-							<token name="LineJoinMode">0</token>
-							<token name="StrokeSizingMode">0</token>
-							<float name="Thickness">1</float>
-							<float name="Transparency">0</float>
-							<int name="ZIndex">1</int>
-							<BinaryString name="AttributesSerialize"></BinaryString>
-							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-							<bool name="DefinesCapabilities">false</bool>
-							<string name="Name">UIStroke</string>
-							<BinaryString name="SerializedOverrides"></BinaryString>
-							<int64 name="SourceAssetId">-1</int64>
-							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						</Properties>
-					</Item>
-					<Item class="UIAspectRatioConstraint" referent="RBX8FEFC81A0B994D368D8E54C8AE3AE612">
-						<Properties>
-							<float name="AspectRatio">5.33333349</float>
-							<token name="AspectType">0</token>
-							<token name="DominantAxis">0</token>
-							<BinaryString name="AttributesSerialize"></BinaryString>
-							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-							<bool name="DefinesCapabilities">false</bool>
-							<string name="Name">UIAspectRatioConstraint</string>
-							<BinaryString name="SerializedOverrides"></BinaryString>
-							<int64 name="SourceAssetId">-1</int64>
-							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						</Properties>
-					</Item>
-				</Item>
-			</Item>
-			<Item class="ModuleScript" referent="RBXDF103666801147E3B879D9D96E1183F5">
-				<Properties>
-					<Content name="LinkedSource"><null></null></Content>
-					<ProtectedString name="Source"><![CDATA[local module = {}
-
-module.YieldForMission = false
-
-module.Setup = {
-	"Initiation",
-	"Creates a DebugMission, removes lighting",
-	"rbxassetid://74211640878573",
-	"Initiation",
+PropAttributeTypes = {
+	NUMBER = 1,
+	INT = 2,
+	EXPRESSION = 3,
+	STATE_VALUE = 4,
+	STRING = 5,
+	NETWORK_ID = 6,
+	NETWORK_ID_STRING = 7,
+	OPTIONAL_BOOL = 8,
+	OPTIONAL_MISSION_COLOR = 9,
+	OPTIONAL_MATERIAL = 10,
+	VECTOR3 = 11,
+	OPTIONAL_INT = 12,
+	BOOL = 13,
+	CFRAME = 14,
 }
-module.Button = nil
-module.Reference = nil
-module.Structure = {
-	{
-		Name = "Barrier",
-	},
-	{
-		Name = "BotStorage",
-	},
-	{
-		Name = "BotTemplates",
-	},
-	{
-		Name = "Bots",
-	},
-	{
-		Name = "Cells",
-	},
-	{
-		Name = "CombatFlowMap",
-	},
-	{
-		Name = "ConditionalGeometry",
-	},
-	{
-		Name = "CustomItems",
-	},
-	{
-		Name = "CustomProps",
-	},
-	{
-		Name = "Disabled",
-	},
-	{
-		Name = "Geometry",
-	},
-	{
-		Name = "Glass",
-	},
-	{
-		Name = "LoudSpawns",
-	},
-	{
-		Name = "Nodes",
-	},
-	{
-		Name = "Props",
-	},
-	{
-		Name = "StateComponents",
-	},
-	{
-		Name = "StateComponentTemplates",
-	},
-	{
-		Name = "StateComponentsPreprocess",
-	},
-	{
-		Name = "CustomMissionSettings",
-		Class = "BoolValue",
-	},
-	{
-		Name = "AuthorName",
-		Class = "StringValue",
-		Parent = "CustomMissionSettings",
-	},
-	{
-		Name = "EnforceCellLinks",
-		Class = "BoolValue",
-		Properties = {Value = true},
-		Parent = "CustomMissionSettings",
-	},
-	{
-		Name = "ExportVersion",
-		Class = "StringValue",
-		Parent = "CustomMissionSettings",
-	},
-	{
-		Name = "MissionDesc",
-		Class = "StringValue",
-		Parent = "CustomMissionSettings",
-	},
-	{
-		Name = "MissionName",
-		Class = "StringValue",
-		Parent = "CustomMissionSettings",
-	},
-	{
-		Name = "StringMissionSetup",
-		Class = "StringValue",
-	},
-	{
-		Name = "TableMissionSetup",
-		Class = "StringValue"
-	},
-	
-}
-function module.Activate()
-	module.Button.Enabled = false
-	if not workspace:FindFirstChild("DebugMission") then
-		local DebugMission = Instance.new("Folder")
-		DebugMission.Parent = workspace
-		DebugMission.Name = "DebugMission"
-		for _, v in module.Structure do
-			local InstanceRef = Instance.new(v.Class or "Folder")
-			InstanceRef.Parent = DebugMission:FindFirstChild(v.Parent or "DebugMission", true) or DebugMission
-			InstanceRef.Name = v.Name
-			for a, b in v.Properties or {} do
-				InstanceRef[a] = b
-			end
-		end
-		local setup = script.MissionSetup:Clone()
-		setup.Parent = DebugMission
-	end
-	if not game.ReplicatedStorage:FindFirstChild("Assets") then
-		local s, e = pcall(function()
-			return game.HttpService:GetAsync("https://raw.githubusercontent.com/MoonstoneSkies/InfiltrationEngine-Custom-Missions/main/Templates/Props.rbxm")
-		end)
-		if s and e ~= nil then
-			local tobuffer = buffer.fromstring(e)
-			game.SerializationService:DeserializeInstancesAsync(tobuffer)[1]:Clone().Parent = game.ReplicatedStorage
-		end
-	end
-	game.Lighting:ClearAllChildren()
-end
-function module.Init()
-	module.Button.Enabled = not workspace:FindFirstChild("DebugMission")	
-end
 
-return module
+return PropAttributeTypes
 ]]></ProtectedString>
-					<string name="ScriptGuid">{D0CB5D8C-E411-43B7-A9DA-54D4A3E67BB0}</string>
-					<BinaryString name="AttributesSerialize"></BinaryString>
-					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-					<bool name="DefinesCapabilities">false</bool>
-					<string name="Name">Init</string>
-					<BinaryString name="SerializedOverrides"></BinaryString>
-					<int64 name="SourceAssetId">-1</int64>
-					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				</Properties>
-				<Item class="ModuleScript" referent="RBXC276F04924724008A1ED1C92CBF2768E">
+						<string name="ScriptGuid">{0A2DADA9-3025-40C2-B9BA-32A4A57DC427}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<string name="Name">PropAttributeTypes</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBXE796D73E320A4C5AAEF951F57A88CA14">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
-						<ProtectedString name="Source"><![CDATA[-- This asset is licensed under Creative Commons BY-NC-SA 4.0
-
---[[
-	This sample defines a custom disguise for players
-]]
-
-return {
-	CustomStrings = {
-	},
-	DialogueTrigger = {},
-	DialogueTriggerV2 = {},
-	Dialogue = {},
-	CustomDisguises = {},
-	Globals = {},
-	Internals = {},
-	ClientState = {},
-
-	--[[
-	ForcedLoadout = {
-		Guns = {},
-		Items = {},
-	},
-	Character = {
-		Perks = {},
-		Speaker = {}
-	}
-	]] -- This is left commented out due to its impact on the mission when included.
-	
-	HackingMapIntel = {},
-
-	HackingMapFullyRevealed = false,
-	LightingSettings = "Daytime",
-	SoundTravelDistance = 1,
-
-	Colors = {
-		Wood = Color3.fromRGB(99, 95, 98),
-		WoodLight = Color3.fromRGB(149, 137, 136),
-		Metal = Color3.fromRGB(105, 106, 113),
-	},
-	CameraConfig = {
-		Main = {
-			OperatorTag = "CamOperator",
-			RoomTag = "SecurityCenter",
-		}
-	},
-	Cells = {
-	},
-	CustomMissionChallenges = {},
-	CustomMissionIntel = {},
-	Preplanning = {},
-	EnforceClass = {
-		None = {}, -- Never sees through disguise
-	},
-	Objectives = {
-		Mission = {},
-		Stealth = {},
-		Stealth2 = {},
-		Combat = {},
-		Intel = {},
-		Intel2 = {},
-		Intel3 = {},
-		Intel4 = {},
-		Timer = {
-			ShowTimer = "",
-			TrackVariable = "",
-		},
-	},
-	ExtraLoot = {},
-}
-]]></ProtectedString>
-						<string name="ScriptGuid">{9E549BF9-4864-462A-99C5-C251BB30FFC1}</string>
-						<BinaryString name="AttributesSerialize"></BinaryString>
-						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-						<bool name="DefinesCapabilities">false</bool>
-						<string name="Name">MissionSetup</string>
-						<BinaryString name="SerializedOverrides"></BinaryString>
-						<int64 name="SourceAssetId">-1</int64>
-						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					</Properties>
-				</Item>
-			</Item>
-			<Item class="ModuleScript" referent="RBX23EFD38A6A9E42AE982A417C05460168">
-				<Properties>
-					<Content name="LinkedSource"><null></null></Content>
-					<ProtectedString name="Source"><![CDATA[local module = {}
-local Util = require(script.Util)
+						<ProtectedString name="Source"><![CDATA[local module = {}
 type Token = string
 type Hook = (...any) -> nil
 type HookType = "APIExtensionLoaded"|"APIExtensionUnloaded"|"PreSerialize"|"PreSerializeMissionSetup"|"SerializerUnloaded"
@@ -3256,309 +2561,395 @@ type APIReference = {
 	GetAPIExtension			: (name: string, author: string) -> APIExtension,
 	RemoveAPIExtension		: (token: Token) -> nil
 }
+local function DefaultAttributeTypeIfNil(AttributeType: number)
+	local Match = {
+		0,
+		0,
+		"",
+		"", -- what
+		"",
+		0,
+		"",
+		false,
+		"",
+		"",
+		Vector3.new(),
+		0,
+		false,
+		CFrame.new(),
+	}
+	return Match[AttributeType]
+end
 module.Setup = {
-	"ShuffleSet",
-	"Creates a preview of possible shuffle target seeds",
-	"rbxassetid://76525404680211",
-	"Shuffle Set",
+	"AnythingInserter",
+	"Inserts anything in the attributes map. Use wisely",
+	"rbxassetid://112832131144905",
+	"Anything Inserter",
 }
-local TakenCollections = {}
-local TakenShuffles = {}
-local BreakShuffles = {}
-
-local function GetShuffle(v, i)
-	local victimshuffle = v.ShuffleTargets[i]
-	if table.find(BreakShuffles, victimshuffle) then return end
-	if table.find(TakenCollections, victimshuffle) then victimshuffle = GetShuffle(v, math.random(1, #v.ShuffleTargets)) end
-	table.insert(TakenCollections, victimshuffle)
-	return victimshuffle
-end
-local function GetCollection(v, i)
-	local victimshuffle = v.PartCollections[i]
-	--if table.find(BreakShuffles, victimshuffle) then return end
-	if table.find(TakenShuffles, victimshuffle) then victimshuffle = GetCollection(v, math.random(1, #v.PartCollections)) end
-	table.insert(TakenShuffles, victimshuffle)
-	return victimshuffle
-end
-local function CreateRender(Root)
-	local x = Instance.new("Model")
-	x.Name = "_ShuffleTargetRender"
-	x.Parent = Root
-	return x
-end
+module.Button = nil
 module.Reference = nil:: APIReference
-module.PositionTrackConnections = {}
-local function GenerateRandom(v, i)
-	Random.new():Shuffle(v.PartCollections)
-	Random.new():Shuffle(v.ShuffleTargets)
-	return GetCollection(v, i), GetShuffle(v, i)
-end
-local function CreateSingleTarget(victimshuffle: BasePart, victimcollection, DebugMission, Root, v, i)
-	table.insert(TakenCollections, victimshuffle)
-	local DebugModel = Instance.new("Model")
-	local parts = Util.GetPartsInBounds(DebugMission, victimcollection)
-	for _, part in parts do
-		local clone = part:Clone()
-		if part.Name == "ShuffleTarget" then
-			table.insert(BreakShuffles, part)
-			clone.Parent = Root:FindFirstChild("_ShuffleTargetRender") or CreateRender(Root)
-		else
-			clone.Parent = DebugModel
-		end
-
-		if part:FindFirstAncestor("Props") and game.ReplicatedStorage:FindFirstChild("Assets") and game.ReplicatedStorage.Assets.Props:FindFirstChild(part.Name) then
-			if not workspace:FindFirstChild("PropPreviewModels") then continue end -- Filter if prop preview is enabled
-			local Assets = game.ReplicatedStorage:FindFirstChild("Assets")
-			local Props = Assets.Props
-			local Prop = Props:FindFirstChild(part.Name):Clone():: Model
-			if not Prop or #Prop:GetDescendants() <= 1 then continue end
-			Prop.Parent = DebugModel
-			clone.Transparency = 1
-			Prop.PrimaryPart = Prop:FindFirstChild("Base")
-			Prop:PivotTo(clone:GetPivot())
-		end
-	end
-	DebugModel.Parent = Root
-	local CloneOrigin = victimcollection:Clone()
-	CloneOrigin.Parent = DebugModel
-	CloneOrigin.Transparency = 1
-	DebugModel.PrimaryPart = CloneOrigin
-	DebugModel:PivotTo(victimshuffle:GetPivot())
-	table.insert(module.PositionTrackConnections, victimshuffle:GetPropertyChangedSignal("Position"):Connect(function()
-		DebugModel:PivotTo(victimshuffle:GetPivot())
-	end))
-	table.insert(module.PositionTrackConnections, victimshuffle:GetPropertyChangedSignal("Parent"):Connect(function()
-		if not victimshuffle or not victimshuffle.Parent then
-			DebugModel:Destroy()
-		end
-	end))
-	return DebugModel
-end
-
-local function CreateTarget(v, DebugMission, Root)
-	for i=1, #v.ShuffleTargets do
-		local victimcollection, victimshuffle = GenerateRandom(v, i)
-		if victimshuffle == nil or victimcollection == nil then continue end
-		CreateSingleTarget(victimshuffle, victimcollection, DebugMission, Root, v, i)
-	end
-end
-local function SortDict(self, func: any)
-	local tab = {}
-
-	for i, v in self do
-		table.insert(tab, v)
-	end
-
-	table.sort(tab, func)
-	local newtab = {}
-	for i = 1,#tab do
-		newtab[tostring(i)] = tab[i]
-	end
-	return newtab
-end
-local function Create(DebugMission, Root)
-	local Tags = Util.GetShuffleTags(DebugMission)
-	Tags = SortDict(Tags, function() return function(a, b)
-		return tonumber(a) < tonumber(b)
-		end end)
-	local LowestPriority = 0
-	for priority, c in Tags do
-	for tag, v in c do
-		
-		--[[for a, b in v do
-			b.PartCollections = {Util.GetPartCollections(DebugMission, tag)}
-		end]]
-		CreateTarget(v, DebugMission, Root)
-		
-	end
-	end
-	print("Shuffle Set - loaded shuffle targets into workspace")
-end
-local function Cleanup(root)
-	TakenCollections = {}
-	TakenShuffles = {}
-	root:ClearAllChildren()
-	for i, v: RBXScriptConnection in module.PositionTrackConnections do
-		v:Disconnect()
-	end
-end
-local function RefreshAll(root, debugMission)
-	Cleanup(root)
-	Create(debugMission, root)
-end
-local Active = false
-module.HoldingControl = false
-function module.Init()
-	if workspace:FindFirstChild("ShuffleTargetRendering") then
-		workspace.ShuffleTargetRendering:Destroy()
-	end
-	game.UserInputService.InputBegan:Connect(function(input)
-		module.HoldingControl = input:IsModifierKeyDown(Enum.ModifierKey.Ctrl)
-	end)
-	game.UserInputService.InputEnded:Connect(function(input)
-		module.HoldingControl = input:IsModifierKeyDown(Enum.ModifierKey.Ctrl)
-	end)
-	workspace.DescendantAdded:Connect(function(desc)
-		if desc.Name == "ShuffleTarget" and desc:FindFirstAncestor("Props") and Active then
-			RefreshAll(workspace.ShuffleTargetRendering, workspace.DebugMission)
-		end
-	end)
-	for i, v in Util.GetAllShuffleTargets(workspace.DebugMission) do
-		v:GetAttributeChangedSignal("ShuffleTag"):Connect(function()
-			if not Active then return end
-			RefreshAll(workspace.ShuffleTargetRendering, workspace.DebugMission)
-		end)
-	end
-		
-end
-
-function module.Activate()
-	if not workspace:FindFirstChild("DebugMission") then return end
-	
-	if not workspace:FindFirstChild("ShuffleTargetRendering") then
-		local RenderFolder = Instance.new("Folder")
-		RenderFolder.Parent = workspace
-		RenderFolder.Name = "ShuffleTargetRendering"
-		Instance.new("WorldModel", RenderFolder)
-		Instance.new("Model", RenderFolder:FindFirstChildOfClass("WorldModel")).Name = "_ShuffleTargetRender"
-	end
-	local root = workspace.ShuffleTargetRendering:FindFirstChildOfClass("WorldModel")
-	--[[workspace.DescendantAdded:Connect(function(ins)
-		if ins.Name == "ShuffleTarget" and Active and ins:GetAttribute("ShuffleTag") ~= nil then
-			local tag = Util.GetShuffleTags(workspace.DebugMission)[ins:GetAttribute("ShuffleTag")]
-			CreateTarget(tag)
-		end
-	end)]]
-	
-	
-	if not module.HoldingControl then
-		Active = not Active
-	else
-		print("Shuffle Set - Refreshing...")
-	end
-	if Active or module.HoldingControl then
-		Create(workspace:FindFirstChild("DebugMission"), root)
-		Util.SetAllTargetTransparency(workspace:FindFirstChild("DebugMission"), 1)
-	else
-		print("Shuffle Set - Cleaning up...")
-		Cleanup(root)
-		Util.SetAllTargetTransparency(workspace:FindFirstChild("DebugMission"), .5)
-	end
-end
-return module]]></ProtectedString>
-					<string name="ScriptGuid">{5ADA0C37-A350-44D8-A0D7-73638BF1CB2D}</string>
-					<BinaryString name="AttributesSerialize"></BinaryString>
-					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-					<bool name="DefinesCapabilities">false</bool>
-					<string name="Name">ShuffleSet</string>
-					<BinaryString name="SerializedOverrides"></BinaryString>
-					<int64 name="SourceAssetId">-1</int64>
-					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				</Properties>
-				<Item class="ModuleScript" referent="RBX57B4E6D29E004BF0B9BAD432D0F477FA">
-					<Properties>
-						<Content name="LinkedSource"><null></null></Content>
-						<ProtectedString name="Source"><![CDATA[local module = {}
-export type DebugMission = Folder & {
-	Props: Folder,
-	Geometry: Folder
+module.Mode = "Auto"
+module.Enabled = false
+module.UI = require(script.InitUI) --script.AnythingInserter
+module.Path = ""
+module.ModeConfig = {
+	Prop = {"Part", "Props", {
+		Anchored = true,
+		CastShadow = false,
+		TopSurface = Enum.SurfaceType.Smooth,
+		Transparency = .5, -- if prop preview is off
+	}},
+	StateComponent = {"BoolValue", "StateComponents", {}},
 }
-export type ShuffleTagResult = {[string]: {ShuffleTargets: {BasePart}, PartCollections: {BasePart}}}
-function module.GetAllPartCollections(DebugMission: DebugMission)
-	local collections = {}
-	for i, v in DebugMission.Props:QueryDescendants("BasePart") do
-		if v.Name == "PartCollection" then
-			table.insert(collections, v)
-		end
+function module.Activate()
+	local CoreGUI = game.CoreGui
+	if not workspace:FindFirstChild("DebugMission") then
+		warn("No DebugMission found in the Workspace. Cannot load plugin")
+		return
 	end
-	return collections
+	local DebugMission = workspace:FindFirstChild("DebugMission")
+	module.Enabled = not module.Enabled
+	if module.Enabled then
+		module.UI.Parent = CoreGUI
+	else
+		module.UI.Parent = script
+	end
+	local map
+	if module.Reference then
+		map = module.Reference.GetAttributesMap()
+	else
+		map = require(script.AttributesMapBackup)
+	end
+	module.UpdateList(map, DebugMission)
 end
 
-function module.GetAllShuffleTargets(DebugMission: DebugMission)
-	local collections = {}
-	for i, v in DebugMission.Props:QueryDescendants("BasePart") do
-		if v.Name == "ShuffleTarget" then
-			table.insert(collections, v)
+function module.CleanList()
+	for _, v in module.UI.Main:GetChildren() do
+		if v:IsA("TextButton") then
+			v:Destroy()
 		end
 	end
-	if workspace:FindFirstChild("ShuffleTargetRendering") and workspace.ShuffleTargetRendering:FindFirstChild("WorldModel") and workspace.ShuffleTargetRendering.WorldModel:FindFirstChild("_ShuffleTargetRender") then
-		for i, v in workspace.ShuffleTargetRendering.WorldModel:FindFirstChild("_ShuffleTargetRender"):QueryDescendants("BasePart") do
-			if v.Name == "ShuffleTarget" then
-				table.insert(collections, v)
+end
+
+function module.PredictType(v: string)
+	local t = require(script.KnownTypes)[v]
+	if t ~= nil then
+		return t and module.ModeConfig.Prop or module.ModeConfig.StateComponent
+	else
+		warn("Could not find type for instance, now being parented as prop")
+		return module.ModeConfig.Prop
+	end
+end
+
+function module.UpdateList(Map: APIReference, DebugMission: Folder)
+	module.CleanList()
+	local List = module.UI.Main
+	local Template = Instance.new("TextButton") --script.Button
+	Template.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+	Template.BackgroundTransparency = .5
+	Template.FontFace = Font.fromEnum(Enum.Font.SciFi)
+	Template.TextColor3 = Color3.fromRGB(255, 255, 255)
+	Template.Size = UDim2.new(0, 256, 0, 48)
+	Template.TextSize = 20
+	local TemplateAspectRatio = Instance.new("UIAspectRatioConstraint")
+	TemplateAspectRatio.AspectRatio = 5.333
+	TemplateAspectRatio.AspectType = Enum.AspectType.FitWithinMaxSize
+	TemplateAspectRatio.DominantAxis = Enum.DominantAxis.Width
+	TemplateAspectRatio.Parent = Template
+	local TemplateStroke = Instance.new("UIStroke")
+	TemplateStroke.Parent = Template
+	TemplateStroke.Color = Color3.fromRGB(0, 0, 0)
+	TemplateStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	TemplateStroke.LineJoinMode = Enum.LineJoinMode.Round
+	local Selection = game.Selection
+	for i, v in Map do
+		local Button = Template:Clone()
+		Button.Parent = List
+		Button.Name = i
+		Button.Text = i
+		Button.Activated:Connect(function()
+			
+			local Config
+			if module.Mode == "Auto" then
+				Config = module.PredictType(i)
+			else
+				Config = module.ModeConfig[module.Mode]
 			end
-		end
-		
-	end
-	return collections
+			local InstanceRef = Instance.new(Config[1]):: Instance
+			
+			if module.Path ~= "" then
+				InstanceRef.Parent = DebugMission[module.Path]
+			else
+				InstanceRef.Parent = DebugMission[Config[2]]
+			end
+			
+			InstanceRef.Name = i
+			if InstanceRef:IsA("BasePart") and game.ReplicatedStorage:FindFirstChild("Assets") and game.ReplicatedStorage.Assets.Props:FindFirstChild(i) then
+				InstanceRef.Size = game.ReplicatedStorage.Assets.Props[i].Base.Size
+			end
+			if module.Mode == "StateComponent" then
+				InstanceRef:SetAttribute("Type", i)
+			end
+			for a, b in Config[3] do
+				InstanceRef[a] = b
+			end
+			for a, b in v do
+				if v[2] == nil then
+					local default = DefaultAttributeTypeIfNil(b[1])
+					InstanceRef:SetAttribute(a, default)
+				else
+					InstanceRef:SetAttribute(a, b[2])
+				end
+			end
+			Selection:Set({InstanceRef})
+		end)
+	end 
 end
 
-function module.SetAllTargetTransparency(DebugMission, transparency: number)
-	for _, v in module.GetAllShuffleTargets(DebugMission) do
-		v.Transparency = transparency
+function module.HideUnsearched(Query: string)
+	local List = module.UI.Main
+	for _, v in List:QueryDescendants("TextButton") do
+		v.Visible = true
 	end
-end
-
-function module.GetPartCollections(DebugMission: DebugMission, ShuffleTarget: string)
-	local collections = {}
-	for i, v in module.GetAllPartCollections(DebugMission) do
-		if v:GetAttribute("ShuffleTarget") ~= ShuffleTarget then continue end
-		table.insert(collections, v)
-	end
-	return collections
-end
-function module.GetShuffleTargets(DebugMission: DebugMission, ShuffleTag: string)
-	local collections = {}
-	for i, v in module.GetAllShuffleTargets() do
-		if v:GetAttribute("ShuffleTarget") ~= ShuffleTag then continue end
-		table.insert(collections, v)
-	end
-	return collections
-end
-
-function module.GetShuffleTags(DebugMission: DebugMission): ShuffleTagResult
-	local PartCollections = module.GetAllPartCollections(DebugMission)
-	local ShuffleTargets = module.GetAllShuffleTargets(DebugMission)
-	local tags = {}
-	for i, v in ShuffleTargets do
-		local tag = v:GetAttribute("ShuffleTag")
-		local ResolvePriority = tostring(v:GetAttribute("ResolvePriority") or 0)
-		if not tags[ResolvePriority] then
-			tags[ResolvePriority] = {}
-		end
-		if not tags[ResolvePriority][tag] then
-			tags[ResolvePriority][tag] = {ShuffleTargets = {v}, PartCollections = module.GetPartCollections(DebugMission, tag)}
-		else
-			table.insert(tags[ResolvePriority][tag].ShuffleTargets, v)
+	for _, v in List:QueryDescendants("TextButton") do
+		if not v.Name:lower():find(Query:lower()) then
+			v.Visible = false
 		end
 	end
-	return tags
 end
 
-function module.GetPartsInBounds(DebugMission: DebugMission, self: BasePart)
-	local overlapParams = OverlapParams.new()
-	overlapParams.FilterDescendantsInstances = DebugMission:GetDescendants()
-	overlapParams.FilterType = Enum.RaycastFilterType.Include
-	local PartsInBounds = workspace:GetPartsInPart(self, overlapParams)
-	return PartsInBounds
+local function SelectButton(highlight: {TextButton}, unhighlight: {TextButton})
+	for _, v in highlight do
+		v.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		v.TextColor3 = Color3.fromRGB(0, 0, 0)
+	end
+	for _, v in unhighlight do
+		v.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+		v.TextColor3 = Color3.fromRGB(255, 255, 255)
+	end
+end
+
+function module.Init()
+	local UI = module.UI
+	local Menu = UI.Menu
+	local List = UI.Main
+	Menu.Prop.Activated:Connect(function()
+		module.Mode = "Prop"
+		SelectButton({Menu.Prop}, {Menu.StateComponent, Menu.Auto})
+	end)
+	Menu.StateComponent.Activated:Connect(function()
+		module.Mode = "StateComponent"
+		SelectButton({Menu.StateComponent}, {Menu.Prop, Menu.Auto})
+	end)
+	Menu.Auto.Activated:Connect(function()
+		module.Mode = "Auto"
+		SelectButton({Menu.Auto}, {Menu.StateComponent, Menu.Prop})
+	end)
+	Menu.Close.Activated:Connect(function()
+		module.Activate()
+	end)
+	Menu.Search.Changed:Connect(function()
+		module.HideUnsearched(Menu.Search.Text)
+	end)
+	Menu.Path.Changed:Connect(function()
+		module.Path = Menu.Path.Text
+	end)
+	local NumKeys = {
+		Enum.KeyCode.One,
+		Enum.KeyCode.Two,
+		Enum.KeyCode.Three,
+		Enum.KeyCode.Four,
+		Enum.KeyCode.Five
+	}
+	game.UserInputService.InputBegan:Connect(function(input, gpe)
+		if gpe then return end
+		if table.find(NumKeys, input.KeyCode) then
+			module.Enabled = true
+			module.Activate() -- automatically hide the plugin
+		end
+	end)
 end
 
 return module
 ]]></ProtectedString>
-						<string name="ScriptGuid">{5A9C6C92-5353-45BA-98D1-F3E7B9D8C564}</string>
+						<string name="ScriptGuid">{5DD6A851-B5B7-466A-B49C-E3CD47EA2C94}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
-						<string name="Name">Util</string>
+						<string name="Name">_init</string>
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
-						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="ModuleScript" referent="RBX74AEB10EC18644F7BBC9E669B0388393">
+			<Item class="Folder" referent="RBX443FE8A8E6534A5BBAE3E1C490401AEA">
 				<Properties>
-					<Content name="LinkedSource"><null></null></Content>
-					<ProtectedString name="Source"><![CDATA[local module = {}
+					<Content name="ExplorerIconContent">
+						<null></null>
+					</Content>
+					<Color3 name="IconTint">
+						<R>0</R>
+						<G>0</G>
+						<B>0</B>
+					</Color3>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<string name="Name">HackingMapPreview</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
+				</Properties>
+				<Item class="ModuleScript" referent="RBXFE6130485FC740068FF990D4414E1595">
+					<Properties>
+						<Content name="LinkedSource"><null></null></Content>
+						<ProtectedString name="Source"><![CDATA[--[=[
+ d888b  db    db d888888b      .d888b.      db      db    db  .d8b.  
+88' Y8b 88    88   `88'        VP  `8D      88      88    88 d8' `8b 
+88      88    88    88            odD'      88      88    88 88ooo88 
+88  ooo 88    88    88          .88'        88      88    88 88~~~88 
+88. ~8~ 88b  d88   .88.        j88.         88booo. 88b  d88 88   88    @uniquadev
+ Y888P  ~Y8888P' Y888888P      888888D      Y88888P ~Y8888P' YP   YP  CONVERTER 
+]=]
+
+-- Instances: 11 | Scripts: 0 | Modules: 0 | Tags: 0
+local G2L = {};
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview
+G2L["1"] = Instance.new("ScreenGui");
+G2L["1"]["Name"] = [[HackingMapPreview]];
+G2L["1"]["ZIndexBehavior"] = Enum.ZIndexBehavior.Sibling;
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.List
+G2L["2"] = Instance.new("Frame", G2L["1"]);
+G2L["2"]["BorderSizePixel"] = 0;
+G2L["2"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["2"]["Size"] = UDim2.new(0.42174, 0, 0.18963, 0);
+G2L["2"]["Position"] = UDim2.new(0.57826, 0, 0.81037, 0);
+G2L["2"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["2"]["Name"] = [[List]];
+G2L["2"]["BackgroundTransparency"] = 1;
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.List.UIListLayout
+G2L["3"] = Instance.new("UIListLayout", G2L["2"]);
+G2L["3"]["HorizontalAlignment"] = Enum.HorizontalAlignment.Right;
+G2L["3"]["Padding"] = UDim.new(0, 5);
+G2L["3"]["VerticalAlignment"] = Enum.VerticalAlignment.Center;
+G2L["3"]["FillDirection"] = Enum.FillDirection.Horizontal;
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.List.UIPadding
+G2L["4"] = Instance.new("UIPadding", G2L["2"]);
+G2L["4"]["PaddingRight"] = UDim.new(0, 5);
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.List.Option0
+G2L["5"] = Instance.new("ImageButton", G2L["2"]);
+G2L["5"]["Active"] = false;
+G2L["5"]["BorderSizePixel"] = 0;
+G2L["5"]["BackgroundTransparency"] = 1;
+G2L["5"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["5"]["Selectable"] = false;
+G2L["5"]["Image"] = [[rbxassetid://13749858361]];
+G2L["5"]["Size"] = UDim2.new(0, 100, 0, 100);
+G2L["5"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["5"]["Name"] = [[Option0]];
+G2L["5"]["Position"] = UDim2.new(0.90628, 0, 0.83793, 0);
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.List.Option0.Icon
+G2L["6"] = Instance.new("ImageLabel", G2L["5"]);
+G2L["6"]["ZIndex"] = 2;
+G2L["6"]["BorderSizePixel"] = 0;
+G2L["6"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["6"]["ImageColor3"] = Color3.fromRGB(21, 21, 21);
+G2L["6"]["Image"] = [[rbxassetid://13727834556]];
+G2L["6"]["Size"] = UDim2.new(0.5, 0, 0.5, 0);
+G2L["6"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["6"]["BackgroundTransparency"] = 1;
+G2L["6"]["Name"] = [[Icon]];
+G2L["6"]["Position"] = UDim2.new(0.25, 0, 0.25, 0);
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.List.Option1
+G2L["7"] = Instance.new("ImageButton", G2L["2"]);
+G2L["7"]["Active"] = false;
+G2L["7"]["BorderSizePixel"] = 0;
+G2L["7"]["BackgroundTransparency"] = 1;
+G2L["7"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["7"]["Selectable"] = false;
+G2L["7"]["Image"] = [[rbxassetid://13749858361]];
+G2L["7"]["Size"] = UDim2.new(0, 100, 0, 100);
+G2L["7"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["7"]["Name"] = [[Option1]];
+G2L["7"]["Position"] = UDim2.new(0.90628, 0, 0.83793, 0);
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.List.Option1.Icon
+G2L["8"] = Instance.new("ImageLabel", G2L["7"]);
+G2L["8"]["ZIndex"] = 2;
+G2L["8"]["BorderSizePixel"] = 0;
+G2L["8"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["8"]["ImageColor3"] = Color3.fromRGB(21, 21, 21);
+G2L["8"]["Image"] = [[rbxassetid://103724573987295]];
+G2L["8"]["Size"] = UDim2.new(0.5, 0, 0.5, 0);
+G2L["8"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["8"]["BackgroundTransparency"] = 1;
+G2L["8"]["Name"] = [[Icon]];
+G2L["8"]["Position"] = UDim2.new(0.25, 0, 0.25, 0);
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.HoverLabel
+G2L["9"] = Instance.new("TextLabel", G2L["1"]);
+G2L["9"]["BorderSizePixel"] = 0;
+G2L["9"]["TextSize"] = 22;
+G2L["9"]["TextXAlignment"] = Enum.TextXAlignment.Right;
+G2L["9"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["9"]["FontFace"] = Font.new([[rbxasset://fonts/families/Inconsolata.json]], Enum.FontWeight.Medium, Enum.FontStyle.Normal);
+G2L["9"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["9"]["BackgroundTransparency"] = 1;
+G2L["9"]["RichText"] = true;
+G2L["9"]["Size"] = UDim2.new(0.60938, 0, 0.09566, 0);
+G2L["9"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["9"]["Text"] = [[<font color="#cfcfcf"><font size="18"><b>CAMERA_LOOP</b></font></font><br/>Overwrite Incoming Camera Feeds - <font color="#a05bf9">15 Resources,</font> 15 Detection Risk]];
+G2L["9"]["Name"] = [[HoverLabel]];
+G2L["9"]["Position"] = UDim2.new(0.38988, 0, 0.71313, 0);
+
+
+-- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.Background
+G2L["a"] = Instance.new("ImageLabel", G2L["1"]);
+G2L["a"]["ZIndex"] = 0;
+G2L["a"]["BorderSizePixel"] = 0;
+G2L["a"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["a"]["Size"] = UDim2.new(0.8, 0, 0.5, 0);
+G2L["a"]["Position"] = UDim2.new(0.36, 0, 0.6, 0);
+G2L["a"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["a"]["Name"] = [[Background]];
+G2L["a"]["Image"] = [[rbxassetid://17286999047]];
+G2L["a"]["ImageTransparency"] = .5;
+G2L["a"]["ImageColor3"] = Color3.fromRGB(0, 0, 0)
+G2L["a"]["BackgroundTransparency"] = 1;
+
+
+return G2L["1"]
+]]></ProtectedString>
+						<string name="ScriptGuid">{417153B0-F38E-4003-A8C2-D9FB9FD39149}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<string name="Name">InitUI</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBXBEB07CE7F7424A4AA378BD7E4DD1D998">
+					<Properties>
+						<Content name="LinkedSource"><null></null></Content>
+						<ProtectedString name="Source"><![CDATA[local module = {}
 type Token = string
 type Hook = (...any) -> nil
 type HookType = "APIExtensionLoaded"|"APIExtensionUnloaded"|"PreSerialize"|"PreSerializeMissionSetup"|"SerializerUnloaded"
@@ -3918,1698 +3309,39 @@ end
 
 return module
 ]]></ProtectedString>
-					<string name="ScriptGuid">{55C2FA86-890A-4ACD-9A93-3B59C9D58ADB}</string>
+						<string name="ScriptGuid">{989A4450-43BC-432E-890C-1899047C6983}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<string name="Name">_init</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Folder" referent="RBXFC7B4CA0AE44442E9397A78965394F03">
+				<Properties>
+					<Content name="ExplorerIconContent">
+						<null></null>
+					</Content>
+					<Color3 name="IconTint">
+						<R>0</R>
+						<G>0</G>
+						<B>0</B>
+					</Color3>
 					<BinaryString name="AttributesSerialize"></BinaryString>
 					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 					<bool name="DefinesCapabilities">false</bool>
-					<string name="Name">HackingMapPreview</string>
+					<string name="Name">IconLibrary</string>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
-					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+					<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
 				</Properties>
-				<Item class="ModuleScript" referent="RBXF490877D7E6F4A4BB7855485B1C09500">
+				<Item class="ModuleScript" referent="RBXE6C7A2913B284D789B547C2D2473E024">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
-						<ProtectedString name="Source"><![CDATA[--[=[
- d888b  db    db d888888b      .d888b.      db      db    db  .d8b.  
-88' Y8b 88    88   `88'        VP  `8D      88      88    88 d8' `8b 
-88      88    88    88            odD'      88      88    88 88ooo88 
-88  ooo 88    88    88          .88'        88      88    88 88~~~88 
-88. ~8~ 88b  d88   .88.        j88.         88booo. 88b  d88 88   88    @uniquadev
- Y888P  ~Y8888P' Y888888P      888888D      Y88888P ~Y8888P' YP   YP  CONVERTER 
-]=]
-
--- Instances: 11 | Scripts: 0 | Modules: 0 | Tags: 0
-local G2L = {};
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview
-G2L["1"] = Instance.new("ScreenGui");
-G2L["1"]["Name"] = [[HackingMapPreview]];
-G2L["1"]["ZIndexBehavior"] = Enum.ZIndexBehavior.Sibling;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.List
-G2L["2"] = Instance.new("Frame", G2L["1"]);
-G2L["2"]["BorderSizePixel"] = 0;
-G2L["2"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["2"]["Size"] = UDim2.new(0.42174, 0, 0.18963, 0);
-G2L["2"]["Position"] = UDim2.new(0.57826, 0, 0.81037, 0);
-G2L["2"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["2"]["Name"] = [[List]];
-G2L["2"]["BackgroundTransparency"] = 1;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.List.UIListLayout
-G2L["3"] = Instance.new("UIListLayout", G2L["2"]);
-G2L["3"]["HorizontalAlignment"] = Enum.HorizontalAlignment.Right;
-G2L["3"]["Padding"] = UDim.new(0, 5);
-G2L["3"]["VerticalAlignment"] = Enum.VerticalAlignment.Center;
-G2L["3"]["FillDirection"] = Enum.FillDirection.Horizontal;
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.List.UIPadding
-G2L["4"] = Instance.new("UIPadding", G2L["2"]);
-G2L["4"]["PaddingRight"] = UDim.new(0, 5);
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.List.Option0
-G2L["5"] = Instance.new("ImageButton", G2L["2"]);
-G2L["5"]["Active"] = false;
-G2L["5"]["BorderSizePixel"] = 0;
-G2L["5"]["BackgroundTransparency"] = 1;
-G2L["5"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
-G2L["5"]["Selectable"] = false;
-G2L["5"]["Image"] = [[rbxassetid://13749858361]];
-G2L["5"]["Size"] = UDim2.new(0, 100, 0, 100);
-G2L["5"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["5"]["Name"] = [[Option0]];
-G2L["5"]["Position"] = UDim2.new(0.90628, 0, 0.83793, 0);
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.List.Option0.Icon
-G2L["6"] = Instance.new("ImageLabel", G2L["5"]);
-G2L["6"]["ZIndex"] = 2;
-G2L["6"]["BorderSizePixel"] = 0;
-G2L["6"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
-G2L["6"]["ImageColor3"] = Color3.fromRGB(21, 21, 21);
-G2L["6"]["Image"] = [[rbxassetid://13727834556]];
-G2L["6"]["Size"] = UDim2.new(0.5, 0, 0.5, 0);
-G2L["6"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["6"]["BackgroundTransparency"] = 1;
-G2L["6"]["Name"] = [[Icon]];
-G2L["6"]["Position"] = UDim2.new(0.25, 0, 0.25, 0);
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.List.Option1
-G2L["7"] = Instance.new("ImageButton", G2L["2"]);
-G2L["7"]["Active"] = false;
-G2L["7"]["BorderSizePixel"] = 0;
-G2L["7"]["BackgroundTransparency"] = 1;
-G2L["7"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
-G2L["7"]["Selectable"] = false;
-G2L["7"]["Image"] = [[rbxassetid://13749858361]];
-G2L["7"]["Size"] = UDim2.new(0, 100, 0, 100);
-G2L["7"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["7"]["Name"] = [[Option1]];
-G2L["7"]["Position"] = UDim2.new(0.90628, 0, 0.83793, 0);
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.List.Option1.Icon
-G2L["8"] = Instance.new("ImageLabel", G2L["7"]);
-G2L["8"]["ZIndex"] = 2;
-G2L["8"]["BorderSizePixel"] = 0;
-G2L["8"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
-G2L["8"]["ImageColor3"] = Color3.fromRGB(21, 21, 21);
-G2L["8"]["Image"] = [[rbxassetid://103724573987295]];
-G2L["8"]["Size"] = UDim2.new(0.5, 0, 0.5, 0);
-G2L["8"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["8"]["BackgroundTransparency"] = 1;
-G2L["8"]["Name"] = [[Icon]];
-G2L["8"]["Position"] = UDim2.new(0.25, 0, 0.25, 0);
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.HoverLabel
-G2L["9"] = Instance.new("TextLabel", G2L["1"]);
-G2L["9"]["BorderSizePixel"] = 0;
-G2L["9"]["TextSize"] = 22;
-G2L["9"]["TextXAlignment"] = Enum.TextXAlignment.Right;
-G2L["9"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
-G2L["9"]["FontFace"] = Font.new([[rbxasset://fonts/families/Inconsolata.json]], Enum.FontWeight.Medium, Enum.FontStyle.Normal);
-G2L["9"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
-G2L["9"]["BackgroundTransparency"] = 1;
-G2L["9"]["RichText"] = true;
-G2L["9"]["Size"] = UDim2.new(0.60938, 0, 0.09566, 0);
-G2L["9"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["9"]["Text"] = [[<font color="#cfcfcf"><font size="18"><b>CAMERA_LOOP</b></font></font><br/>Overwrite Incoming Camera Feeds - <font color="#a05bf9">15 Resources,</font> 15 Detection Risk]];
-G2L["9"]["Name"] = [[HoverLabel]];
-G2L["9"]["Position"] = UDim2.new(0.38988, 0, 0.71313, 0);
-
-
--- ServerScriptService.InfilEngineToolsCustom.Tools.HackingMapPreview.HackingMapPreview.Background
-G2L["a"] = Instance.new("ImageLabel", G2L["1"]);
-G2L["a"]["ZIndex"] = 0;
-G2L["a"]["BorderSizePixel"] = 0;
-G2L["a"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["a"]["Size"] = UDim2.new(0, 738, 0, 177);
-G2L["a"]["Position"] = UDim2.new(0.30834, 0, 0.71313, 0);
-G2L["a"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
-G2L["a"]["Name"] = [[Background]];
-G2L["a"]["Image"] = [[rbxassetid://17286999047]];
-G2L["a"]["ImageTransparency"] = .5;
-G2L["a"]["ImageColor3"] = Color3.fromRGB(0, 0, 0)
-G2L["a"]["BackgroundTransparency"] = 1;
-
-
-return G2L["1"]]]></ProtectedString>
-						<string name="ScriptGuid">{3C42BBD3-4EDB-4232-B59A-C291FCF2395A}</string>
-						<BinaryString name="AttributesSerialize"></BinaryString>
-						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-						<bool name="DefinesCapabilities">false</bool>
-						<string name="Name">InitUI</string>
-						<BinaryString name="SerializedOverrides"></BinaryString>
-						<int64 name="SourceAssetId">-1</int64>
-						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					</Properties>
-				</Item>
-				<Item class="ScreenGui" referent="RBX4F50820FC401408D80F6C2847E48F7A7">
-					<Properties>
-						<bool name="ClipToDeviceSafeArea">true</bool>
-						<int name="DisplayOrder">0</int>
-						<token name="SafeAreaCompatibility">1</token>
-						<token name="ScreenInsets">2</token>
-						<bool name="Enabled">true</bool>
-						<token name="InputSinkEnabled">0</token>
-						<bool name="ResetOnSpawn">true</bool>
-						<token name="ZIndexBehavior">1</token>
-						<bool name="AutoLocalize">true</bool>
-						<Ref name="RootLocalizationTable">null</Ref>
-						<token name="SelectionBehaviorDown">0</token>
-						<token name="SelectionBehaviorLeft">0</token>
-						<token name="SelectionBehaviorRight">0</token>
-						<token name="SelectionBehaviorUp">0</token>
-						<bool name="SelectionGroup">false</bool>
-						<BinaryString name="AttributesSerialize"></BinaryString>
-						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-						<bool name="DefinesCapabilities">false</bool>
-						<string name="Name">HackingMapPreview</string>
-						<BinaryString name="SerializedOverrides"></BinaryString>
-						<int64 name="SourceAssetId">-1</int64>
-						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					</Properties>
-					<Item class="Frame" referent="RBX443422AFE9E0419FA335D0D3E40B962A">
-						<Properties>
-							<token name="Style">0</token>
-							<bool name="Active">false</bool>
-							<Vector2 name="AnchorPoint">
-								<X>0</X>
-								<Y>0</Y>
-							</Vector2>
-							<token name="AutomaticSize">0</token>
-							<Color3 name="BackgroundColor3">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<float name="BackgroundTransparency">1</float>
-							<Color3 name="BorderColor3">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<token name="BorderMode">0</token>
-							<int name="BorderSizePixel">0</int>
-							<bool name="ClipsDescendants">false</bool>
-							<bool name="Draggable">false</bool>
-							<bool name="Interactable">true</bool>
-							<int name="LayoutOrder">0</int>
-							<Ref name="NextSelectionDown">null</Ref>
-							<Ref name="NextSelectionLeft">null</Ref>
-							<Ref name="NextSelectionRight">null</Ref>
-							<Ref name="NextSelectionUp">null</Ref>
-							<UDim2 name="Position">
-								<XS>0.578260005</XS>
-								<XO>0</XO>
-								<YS>0.810370028</YS>
-								<YO>0</YO>
-							</UDim2>
-							<float name="Rotation">0</float>
-							<bool name="Selectable">false</bool>
-							<Ref name="SelectionImageObject">null</Ref>
-							<int name="SelectionOrder">0</int>
-							<token name="Sink">0</token>
-							<UDim2 name="Size">
-								<XS>0.421739995</XS>
-								<XO>0</XO>
-								<YS>0.189630002</YS>
-								<YO>0</YO>
-							</UDim2>
-							<token name="SizeConstraint">0</token>
-							<bool name="Visible">true</bool>
-							<int name="ZIndex">1</int>
-							<bool name="AutoLocalize">true</bool>
-							<Ref name="RootLocalizationTable">null</Ref>
-							<token name="SelectionBehaviorDown">0</token>
-							<token name="SelectionBehaviorLeft">0</token>
-							<token name="SelectionBehaviorRight">0</token>
-							<token name="SelectionBehaviorUp">0</token>
-							<bool name="SelectionGroup">false</bool>
-							<BinaryString name="AttributesSerialize"></BinaryString>
-							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-							<bool name="DefinesCapabilities">false</bool>
-							<string name="Name">List</string>
-							<BinaryString name="SerializedOverrides"></BinaryString>
-							<int64 name="SourceAssetId">-1</int64>
-							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						</Properties>
-						<Item class="UIListLayout" referent="RBX15DAA72EF43A4577AC17B99ADA0D4E4F">
-							<Properties>
-								<token name="HorizontalFlex">0</token>
-								<token name="ItemLineAlignment">0</token>
-								<UDim name="Padding">
-									<S>0</S>
-									<O>5</O>
-								</UDim>
-								<token name="VerticalFlex">0</token>
-								<bool name="Wraps">false</bool>
-								<token name="FillDirection">0</token>
-								<token name="HorizontalAlignment">2</token>
-								<token name="SortOrder">0</token>
-								<token name="VerticalAlignment">0</token>
-								<BinaryString name="AttributesSerialize"></BinaryString>
-								<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-								<bool name="DefinesCapabilities">false</bool>
-								<string name="Name">UIListLayout</string>
-								<BinaryString name="SerializedOverrides"></BinaryString>
-								<int64 name="SourceAssetId">-1</int64>
-								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-							</Properties>
-						</Item>
-						<Item class="UIPadding" referent="RBX0A92FCCD12114F42B7131A21E443A3F1">
-							<Properties>
-								<UDim name="PaddingBottom">
-									<S>0</S>
-									<O>0</O>
-								</UDim>
-								<UDim name="PaddingLeft">
-									<S>0</S>
-									<O>0</O>
-								</UDim>
-								<UDim name="PaddingRight">
-									<S>0</S>
-									<O>5</O>
-								</UDim>
-								<UDim name="PaddingTop">
-									<S>0</S>
-									<O>0</O>
-								</UDim>
-								<BinaryString name="AttributesSerialize"></BinaryString>
-								<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-								<bool name="DefinesCapabilities">false</bool>
-								<string name="Name">UIPadding</string>
-								<BinaryString name="SerializedOverrides"></BinaryString>
-								<int64 name="SourceAssetId">-1</int64>
-								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-							</Properties>
-						</Item>
-						<Item class="ImageButton" referent="RBXEE0D2204E8FB4173AFA5B4A6361E312B">
-							<Properties>
-								<Content name="HoverImageContent">
-									<null></null>
-								</Content>
-								<Color3 name="ImageColor3">
-									<R>1</R>
-									<G>1</G>
-									<B>1</B>
-								</Color3>
-								<Content name="ImageContent">
-									<uri>rbxassetid://13749858361</uri>
-								</Content>
-								<Vector2 name="ImageRectOffset">
-									<X>0</X>
-									<Y>0</Y>
-								</Vector2>
-								<Vector2 name="ImageRectSize">
-									<X>0</X>
-									<Y>0</Y>
-								</Vector2>
-								<float name="ImageTransparency">0</float>
-								<Content name="PressedImageContent">
-									<null></null>
-								</Content>
-								<token name="ResampleMode">0</token>
-								<token name="ScaleType">0</token>
-								<Rect2D name="SliceCenter">
-									<min>
-										<X>0</X>
-										<Y>0</Y>
-									</min>
-									<max>
-										<X>0</X>
-										<Y>0</Y>
-									</max>
-								</Rect2D>
-								<float name="SliceScale">1</float>
-								<UDim2 name="TileSize">
-									<XS>1</XS>
-									<XO>0</XO>
-									<YS>1</YS>
-									<YO>0</YO>
-								</UDim2>
-								<bool name="AutoButtonColor">true</bool>
-								<Ref name="HoverHapticEffect">null</Ref>
-								<bool name="Modal">false</bool>
-								<Ref name="PressHapticEffect">null</Ref>
-								<bool name="Selected">false</bool>
-								<token name="Style">0</token>
-								<bool name="Active">false</bool>
-								<Vector2 name="AnchorPoint">
-									<X>0</X>
-									<Y>0</Y>
-								</Vector2>
-								<token name="AutomaticSize">0</token>
-								<Color3 name="BackgroundColor3">
-									<R>1</R>
-									<G>1</G>
-									<B>1</B>
-								</Color3>
-								<float name="BackgroundTransparency">1</float>
-								<Color3 name="BorderColor3">
-									<R>0</R>
-									<G>0</G>
-									<B>0</B>
-								</Color3>
-								<token name="BorderMode">0</token>
-								<int name="BorderSizePixel">0</int>
-								<bool name="ClipsDescendants">false</bool>
-								<bool name="Draggable">false</bool>
-								<bool name="Interactable">true</bool>
-								<int name="LayoutOrder">0</int>
-								<Ref name="NextSelectionDown">null</Ref>
-								<Ref name="NextSelectionLeft">null</Ref>
-								<Ref name="NextSelectionRight">null</Ref>
-								<Ref name="NextSelectionUp">null</Ref>
-								<UDim2 name="Position">
-									<XS>0.906279981</XS>
-									<XO>0</XO>
-									<YS>0.837930024</YS>
-									<YO>0</YO>
-								</UDim2>
-								<float name="Rotation">0</float>
-								<bool name="Selectable">false</bool>
-								<Ref name="SelectionImageObject">null</Ref>
-								<int name="SelectionOrder">0</int>
-								<token name="Sink">1</token>
-								<UDim2 name="Size">
-									<XS>0</XS>
-									<XO>100</XO>
-									<YS>0</YS>
-									<YO>100</YO>
-								</UDim2>
-								<token name="SizeConstraint">0</token>
-								<bool name="Visible">true</bool>
-								<int name="ZIndex">1</int>
-								<bool name="AutoLocalize">true</bool>
-								<Ref name="RootLocalizationTable">null</Ref>
-								<token name="SelectionBehaviorDown">0</token>
-								<token name="SelectionBehaviorLeft">0</token>
-								<token name="SelectionBehaviorRight">0</token>
-								<token name="SelectionBehaviorUp">0</token>
-								<bool name="SelectionGroup">false</bool>
-								<BinaryString name="AttributesSerialize"></BinaryString>
-								<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-								<bool name="DefinesCapabilities">false</bool>
-								<string name="Name">Option0</string>
-								<BinaryString name="SerializedOverrides"></BinaryString>
-								<int64 name="SourceAssetId">-1</int64>
-								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-							</Properties>
-							<Item class="ImageLabel" referent="RBX62F36A232E91496B8EE7F98440454E95">
-								<Properties>
-									<Color3 name="ImageColor3">
-										<R>0.0823529437</R>
-										<G>0.0823529437</G>
-										<B>0.0823529437</B>
-									</Color3>
-									<Content name="ImageContent">
-										<uri>rbxassetid://13727834556</uri>
-									</Content>
-									<Vector2 name="ImageRectOffset">
-										<X>0</X>
-										<Y>0</Y>
-									</Vector2>
-									<Vector2 name="ImageRectSize">
-										<X>0</X>
-										<Y>0</Y>
-									</Vector2>
-									<float name="ImageTransparency">0</float>
-									<token name="ResampleMode">0</token>
-									<token name="ScaleType">0</token>
-									<Rect2D name="SliceCenter">
-										<min>
-											<X>0</X>
-											<Y>0</Y>
-										</min>
-										<max>
-											<X>0</X>
-											<Y>0</Y>
-										</max>
-									</Rect2D>
-									<float name="SliceScale">1</float>
-									<UDim2 name="TileSize">
-										<XS>1</XS>
-										<XO>0</XO>
-										<YS>1</YS>
-										<YO>0</YO>
-									</UDim2>
-									<bool name="Active">false</bool>
-									<Vector2 name="AnchorPoint">
-										<X>0</X>
-										<Y>0</Y>
-									</Vector2>
-									<token name="AutomaticSize">0</token>
-									<Color3 name="BackgroundColor3">
-										<R>1</R>
-										<G>1</G>
-										<B>1</B>
-									</Color3>
-									<float name="BackgroundTransparency">1</float>
-									<Color3 name="BorderColor3">
-										<R>0</R>
-										<G>0</G>
-										<B>0</B>
-									</Color3>
-									<token name="BorderMode">0</token>
-									<int name="BorderSizePixel">0</int>
-									<bool name="ClipsDescendants">false</bool>
-									<bool name="Draggable">false</bool>
-									<bool name="Interactable">true</bool>
-									<int name="LayoutOrder">0</int>
-									<Ref name="NextSelectionDown">null</Ref>
-									<Ref name="NextSelectionLeft">null</Ref>
-									<Ref name="NextSelectionRight">null</Ref>
-									<Ref name="NextSelectionUp">null</Ref>
-									<UDim2 name="Position">
-										<XS>0.25</XS>
-										<XO>0</XO>
-										<YS>0.25</YS>
-										<YO>0</YO>
-									</UDim2>
-									<float name="Rotation">0</float>
-									<bool name="Selectable">false</bool>
-									<Ref name="SelectionImageObject">null</Ref>
-									<int name="SelectionOrder">0</int>
-									<token name="Sink">0</token>
-									<UDim2 name="Size">
-										<XS>0.5</XS>
-										<XO>0</XO>
-										<YS>0.5</YS>
-										<YO>0</YO>
-									</UDim2>
-									<token name="SizeConstraint">0</token>
-									<bool name="Visible">true</bool>
-									<int name="ZIndex">2</int>
-									<bool name="AutoLocalize">true</bool>
-									<Ref name="RootLocalizationTable">null</Ref>
-									<token name="SelectionBehaviorDown">0</token>
-									<token name="SelectionBehaviorLeft">0</token>
-									<token name="SelectionBehaviorRight">0</token>
-									<token name="SelectionBehaviorUp">0</token>
-									<bool name="SelectionGroup">false</bool>
-									<BinaryString name="AttributesSerialize"></BinaryString>
-									<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-									<bool name="DefinesCapabilities">false</bool>
-									<string name="Name">Icon</string>
-									<BinaryString name="SerializedOverrides"></BinaryString>
-									<int64 name="SourceAssetId">-1</int64>
-									<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-								</Properties>
-							</Item>
-						</Item>
-						<Item class="ImageButton" referent="RBX721C930E56E24C16B5E96C606EAA1F3E">
-							<Properties>
-								<Content name="HoverImageContent">
-									<null></null>
-								</Content>
-								<Color3 name="ImageColor3">
-									<R>1</R>
-									<G>1</G>
-									<B>1</B>
-								</Color3>
-								<Content name="ImageContent">
-									<uri>rbxassetid://13749858361</uri>
-								</Content>
-								<Vector2 name="ImageRectOffset">
-									<X>0</X>
-									<Y>0</Y>
-								</Vector2>
-								<Vector2 name="ImageRectSize">
-									<X>0</X>
-									<Y>0</Y>
-								</Vector2>
-								<float name="ImageTransparency">0</float>
-								<Content name="PressedImageContent">
-									<null></null>
-								</Content>
-								<token name="ResampleMode">0</token>
-								<token name="ScaleType">0</token>
-								<Rect2D name="SliceCenter">
-									<min>
-										<X>0</X>
-										<Y>0</Y>
-									</min>
-									<max>
-										<X>0</X>
-										<Y>0</Y>
-									</max>
-								</Rect2D>
-								<float name="SliceScale">1</float>
-								<UDim2 name="TileSize">
-									<XS>1</XS>
-									<XO>0</XO>
-									<YS>1</YS>
-									<YO>0</YO>
-								</UDim2>
-								<bool name="AutoButtonColor">true</bool>
-								<Ref name="HoverHapticEffect">null</Ref>
-								<bool name="Modal">false</bool>
-								<Ref name="PressHapticEffect">null</Ref>
-								<bool name="Selected">false</bool>
-								<token name="Style">0</token>
-								<bool name="Active">false</bool>
-								<Vector2 name="AnchorPoint">
-									<X>0</X>
-									<Y>0</Y>
-								</Vector2>
-								<token name="AutomaticSize">0</token>
-								<Color3 name="BackgroundColor3">
-									<R>1</R>
-									<G>1</G>
-									<B>1</B>
-								</Color3>
-								<float name="BackgroundTransparency">1</float>
-								<Color3 name="BorderColor3">
-									<R>0</R>
-									<G>0</G>
-									<B>0</B>
-								</Color3>
-								<token name="BorderMode">0</token>
-								<int name="BorderSizePixel">0</int>
-								<bool name="ClipsDescendants">false</bool>
-								<bool name="Draggable">false</bool>
-								<bool name="Interactable">true</bool>
-								<int name="LayoutOrder">0</int>
-								<Ref name="NextSelectionDown">null</Ref>
-								<Ref name="NextSelectionLeft">null</Ref>
-								<Ref name="NextSelectionRight">null</Ref>
-								<Ref name="NextSelectionUp">null</Ref>
-								<UDim2 name="Position">
-									<XS>0.906279981</XS>
-									<XO>0</XO>
-									<YS>0.837930024</YS>
-									<YO>0</YO>
-								</UDim2>
-								<float name="Rotation">0</float>
-								<bool name="Selectable">false</bool>
-								<Ref name="SelectionImageObject">null</Ref>
-								<int name="SelectionOrder">0</int>
-								<token name="Sink">1</token>
-								<UDim2 name="Size">
-									<XS>0</XS>
-									<XO>100</XO>
-									<YS>0</YS>
-									<YO>100</YO>
-								</UDim2>
-								<token name="SizeConstraint">0</token>
-								<bool name="Visible">true</bool>
-								<int name="ZIndex">1</int>
-								<bool name="AutoLocalize">true</bool>
-								<Ref name="RootLocalizationTable">null</Ref>
-								<token name="SelectionBehaviorDown">0</token>
-								<token name="SelectionBehaviorLeft">0</token>
-								<token name="SelectionBehaviorRight">0</token>
-								<token name="SelectionBehaviorUp">0</token>
-								<bool name="SelectionGroup">false</bool>
-								<BinaryString name="AttributesSerialize"></BinaryString>
-								<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-								<bool name="DefinesCapabilities">false</bool>
-								<string name="Name">Option1</string>
-								<BinaryString name="SerializedOverrides"></BinaryString>
-								<int64 name="SourceAssetId">-1</int64>
-								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-							</Properties>
-							<Item class="ImageLabel" referent="RBX86D8A44A522E4F8D88D81FF5AA2F606D">
-								<Properties>
-									<Color3 name="ImageColor3">
-										<R>0.0823529437</R>
-										<G>0.0823529437</G>
-										<B>0.0823529437</B>
-									</Color3>
-									<Content name="ImageContent">
-										<uri>rbxassetid://103724573987295</uri>
-									</Content>
-									<Vector2 name="ImageRectOffset">
-										<X>0</X>
-										<Y>0</Y>
-									</Vector2>
-									<Vector2 name="ImageRectSize">
-										<X>0</X>
-										<Y>0</Y>
-									</Vector2>
-									<float name="ImageTransparency">0</float>
-									<token name="ResampleMode">0</token>
-									<token name="ScaleType">0</token>
-									<Rect2D name="SliceCenter">
-										<min>
-											<X>0</X>
-											<Y>0</Y>
-										</min>
-										<max>
-											<X>0</X>
-											<Y>0</Y>
-										</max>
-									</Rect2D>
-									<float name="SliceScale">1</float>
-									<UDim2 name="TileSize">
-										<XS>1</XS>
-										<XO>0</XO>
-										<YS>1</YS>
-										<YO>0</YO>
-									</UDim2>
-									<bool name="Active">false</bool>
-									<Vector2 name="AnchorPoint">
-										<X>0</X>
-										<Y>0</Y>
-									</Vector2>
-									<token name="AutomaticSize">0</token>
-									<Color3 name="BackgroundColor3">
-										<R>1</R>
-										<G>1</G>
-										<B>1</B>
-									</Color3>
-									<float name="BackgroundTransparency">1</float>
-									<Color3 name="BorderColor3">
-										<R>0</R>
-										<G>0</G>
-										<B>0</B>
-									</Color3>
-									<token name="BorderMode">0</token>
-									<int name="BorderSizePixel">0</int>
-									<bool name="ClipsDescendants">false</bool>
-									<bool name="Draggable">false</bool>
-									<bool name="Interactable">true</bool>
-									<int name="LayoutOrder">0</int>
-									<Ref name="NextSelectionDown">null</Ref>
-									<Ref name="NextSelectionLeft">null</Ref>
-									<Ref name="NextSelectionRight">null</Ref>
-									<Ref name="NextSelectionUp">null</Ref>
-									<UDim2 name="Position">
-										<XS>0.25</XS>
-										<XO>0</XO>
-										<YS>0.25</YS>
-										<YO>0</YO>
-									</UDim2>
-									<float name="Rotation">0</float>
-									<bool name="Selectable">false</bool>
-									<Ref name="SelectionImageObject">null</Ref>
-									<int name="SelectionOrder">0</int>
-									<token name="Sink">0</token>
-									<UDim2 name="Size">
-										<XS>0.5</XS>
-										<XO>0</XO>
-										<YS>0.5</YS>
-										<YO>0</YO>
-									</UDim2>
-									<token name="SizeConstraint">0</token>
-									<bool name="Visible">true</bool>
-									<int name="ZIndex">2</int>
-									<bool name="AutoLocalize">true</bool>
-									<Ref name="RootLocalizationTable">null</Ref>
-									<token name="SelectionBehaviorDown">0</token>
-									<token name="SelectionBehaviorLeft">0</token>
-									<token name="SelectionBehaviorRight">0</token>
-									<token name="SelectionBehaviorUp">0</token>
-									<bool name="SelectionGroup">false</bool>
-									<BinaryString name="AttributesSerialize"></BinaryString>
-									<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-									<bool name="DefinesCapabilities">false</bool>
-									<string name="Name">Icon</string>
-									<BinaryString name="SerializedOverrides"></BinaryString>
-									<int64 name="SourceAssetId">-1</int64>
-									<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-								</Properties>
-							</Item>
-						</Item>
-					</Item>
-					<Item class="TextLabel" referent="RBXB06BA987964441D1A68493FC95DBAEF8">
-						<Properties>
-							<Font name="FontFace">
-								<Family><url>rbxasset://fonts/families/Inconsolata.json</url></Family>
-								<Weight>500</Weight>
-								<Style>Normal</Style>
-							</Font>
-							<float name="LineHeight">1</float>
-							<string name="LocalizationMatchIdentifier"></string>
-							<string name="LocalizationMatchedSourceText"></string>
-							<int name="MaxVisibleGraphemes">-1</int>
-							<string name="OpenTypeFeatures"></string>
-							<bool name="RichText">true</bool>
-							<string name="Text">&lt;font color=&quot;#cfcfcf&quot;&gt;&lt;font size=&quot;18&quot;&gt;&lt;b&gt;CAMERA_LOOP&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;&lt;br/&gt;Overwrite Incoming Camera Feeds - &lt;font color=&quot;#a05bf9&quot;&gt;15 Resources,&lt;/font&gt; 15 Detection Risk</string>
-							<Color3 name="TextColor3">
-								<R>1</R>
-								<G>1</G>
-								<B>1</B>
-							</Color3>
-							<token name="TextDirection">0</token>
-							<bool name="TextScaled">false</bool>
-							<float name="TextSize">22</float>
-							<Color3 name="TextStrokeColor3">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<float name="TextStrokeTransparency">1</float>
-							<float name="TextTransparency">0</float>
-							<token name="TextTruncate">0</token>
-							<bool name="TextWrapped">false</bool>
-							<token name="TextXAlignment">1</token>
-							<token name="TextYAlignment">1</token>
-							<bool name="Active">false</bool>
-							<Vector2 name="AnchorPoint">
-								<X>0</X>
-								<Y>0</Y>
-							</Vector2>
-							<token name="AutomaticSize">0</token>
-							<Color3 name="BackgroundColor3">
-								<R>1</R>
-								<G>1</G>
-								<B>1</B>
-							</Color3>
-							<float name="BackgroundTransparency">1</float>
-							<Color3 name="BorderColor3">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<token name="BorderMode">0</token>
-							<int name="BorderSizePixel">0</int>
-							<bool name="ClipsDescendants">false</bool>
-							<bool name="Draggable">false</bool>
-							<bool name="Interactable">true</bool>
-							<int name="LayoutOrder">0</int>
-							<Ref name="NextSelectionDown">null</Ref>
-							<Ref name="NextSelectionLeft">null</Ref>
-							<Ref name="NextSelectionRight">null</Ref>
-							<Ref name="NextSelectionUp">null</Ref>
-							<UDim2 name="Position">
-								<XS>0.389880002</XS>
-								<XO>0</XO>
-								<YS>0.713129997</YS>
-								<YO>0</YO>
-							</UDim2>
-							<float name="Rotation">0</float>
-							<bool name="Selectable">false</bool>
-							<Ref name="SelectionImageObject">null</Ref>
-							<int name="SelectionOrder">0</int>
-							<token name="Sink">0</token>
-							<UDim2 name="Size">
-								<XS>0.609380007</XS>
-								<XO>0</XO>
-								<YS>0.095660001</YS>
-								<YO>0</YO>
-							</UDim2>
-							<token name="SizeConstraint">0</token>
-							<bool name="Visible">true</bool>
-							<int name="ZIndex">1</int>
-							<bool name="AutoLocalize">true</bool>
-							<Ref name="RootLocalizationTable">null</Ref>
-							<token name="SelectionBehaviorDown">0</token>
-							<token name="SelectionBehaviorLeft">0</token>
-							<token name="SelectionBehaviorRight">0</token>
-							<token name="SelectionBehaviorUp">0</token>
-							<bool name="SelectionGroup">false</bool>
-							<BinaryString name="AttributesSerialize"></BinaryString>
-							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-							<bool name="DefinesCapabilities">false</bool>
-							<string name="Name">HoverLabel</string>
-							<BinaryString name="SerializedOverrides"></BinaryString>
-							<int64 name="SourceAssetId">-1</int64>
-							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						</Properties>
-					</Item>
-					<Item class="ImageLabel" referent="RBX96FC635DD33D457B961F3862FD4000C8">
-						<Properties>
-							<Color3 name="ImageColor3">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<Content name="ImageContent">
-								<uri>rbxassetid://17286999047</uri>
-							</Content>
-							<Vector2 name="ImageRectOffset">
-								<X>0</X>
-								<Y>0</Y>
-							</Vector2>
-							<Vector2 name="ImageRectSize">
-								<X>0</X>
-								<Y>0</Y>
-							</Vector2>
-							<float name="ImageTransparency">0.5</float>
-							<token name="ResampleMode">0</token>
-							<token name="ScaleType">0</token>
-							<Rect2D name="SliceCenter">
-								<min>
-									<X>0</X>
-									<Y>0</Y>
-								</min>
-								<max>
-									<X>0</X>
-									<Y>0</Y>
-								</max>
-							</Rect2D>
-							<float name="SliceScale">1</float>
-							<UDim2 name="TileSize">
-								<XS>1</XS>
-								<XO>0</XO>
-								<YS>1</YS>
-								<YO>0</YO>
-							</UDim2>
-							<bool name="Active">false</bool>
-							<Vector2 name="AnchorPoint">
-								<X>0</X>
-								<Y>0</Y>
-							</Vector2>
-							<token name="AutomaticSize">0</token>
-							<Color3 name="BackgroundColor3">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<float name="BackgroundTransparency">1</float>
-							<Color3 name="BorderColor3">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<token name="BorderMode">0</token>
-							<int name="BorderSizePixel">0</int>
-							<bool name="ClipsDescendants">false</bool>
-							<bool name="Draggable">false</bool>
-							<bool name="Interactable">true</bool>
-							<int name="LayoutOrder">0</int>
-							<Ref name="NextSelectionDown">null</Ref>
-							<Ref name="NextSelectionLeft">null</Ref>
-							<Ref name="NextSelectionRight">null</Ref>
-							<Ref name="NextSelectionUp">null</Ref>
-							<UDim2 name="Position">
-								<XS>0.308340013</XS>
-								<XO>0</XO>
-								<YS>0.713129997</YS>
-								<YO>0</YO>
-							</UDim2>
-							<float name="Rotation">0</float>
-							<bool name="Selectable">false</bool>
-							<Ref name="SelectionImageObject">null</Ref>
-							<int name="SelectionOrder">0</int>
-							<token name="Sink">0</token>
-							<UDim2 name="Size">
-								<XS>0</XS>
-								<XO>738</XO>
-								<YS>0</YS>
-								<YO>177</YO>
-							</UDim2>
-							<token name="SizeConstraint">0</token>
-							<bool name="Visible">true</bool>
-							<int name="ZIndex">0</int>
-							<bool name="AutoLocalize">true</bool>
-							<Ref name="RootLocalizationTable">null</Ref>
-							<token name="SelectionBehaviorDown">0</token>
-							<token name="SelectionBehaviorLeft">0</token>
-							<token name="SelectionBehaviorRight">0</token>
-							<token name="SelectionBehaviorUp">0</token>
-							<bool name="SelectionGroup">false</bool>
-							<BinaryString name="AttributesSerialize"></BinaryString>
-							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-							<bool name="DefinesCapabilities">false</bool>
-							<string name="Name">Background</string>
-							<BinaryString name="SerializedOverrides"></BinaryString>
-							<int64 name="SourceAssetId">-1</int64>
-							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						</Properties>
-					</Item>
-				</Item>
-				<Item class="ScreenGui" referent="RBX5F9877A5E90B4C329DC0F5BF0FC34D16">
-					<Properties>
-						<bool name="ClipToDeviceSafeArea">true</bool>
-						<int name="DisplayOrder">0</int>
-						<token name="SafeAreaCompatibility">1</token>
-						<token name="ScreenInsets">2</token>
-						<bool name="Enabled">true</bool>
-						<token name="InputSinkEnabled">0</token>
-						<bool name="ResetOnSpawn">true</bool>
-						<token name="ZIndexBehavior">1</token>
-						<bool name="AutoLocalize">true</bool>
-						<Ref name="RootLocalizationTable">null</Ref>
-						<token name="SelectionBehaviorDown">0</token>
-						<token name="SelectionBehaviorLeft">0</token>
-						<token name="SelectionBehaviorRight">0</token>
-						<token name="SelectionBehaviorUp">0</token>
-						<bool name="SelectionGroup">false</bool>
-						<BinaryString name="AttributesSerialize"></BinaryString>
-						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-						<bool name="DefinesCapabilities">false</bool>
-						<string name="Name">HackingMapPreview</string>
-						<BinaryString name="SerializedOverrides"></BinaryString>
-						<int64 name="SourceAssetId">-1</int64>
-						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					</Properties>
-					<Item class="Frame" referent="RBXA0BDE6A0CBC14D1FA732D2C8148048CE">
-						<Properties>
-							<token name="Style">0</token>
-							<bool name="Active">false</bool>
-							<Vector2 name="AnchorPoint">
-								<X>0</X>
-								<Y>0</Y>
-							</Vector2>
-							<token name="AutomaticSize">0</token>
-							<Color3 name="BackgroundColor3">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<float name="BackgroundTransparency">1</float>
-							<Color3 name="BorderColor3">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<token name="BorderMode">0</token>
-							<int name="BorderSizePixel">0</int>
-							<bool name="ClipsDescendants">false</bool>
-							<bool name="Draggable">false</bool>
-							<bool name="Interactable">true</bool>
-							<int name="LayoutOrder">0</int>
-							<Ref name="NextSelectionDown">null</Ref>
-							<Ref name="NextSelectionLeft">null</Ref>
-							<Ref name="NextSelectionRight">null</Ref>
-							<Ref name="NextSelectionUp">null</Ref>
-							<UDim2 name="Position">
-								<XS>0.578260005</XS>
-								<XO>0</XO>
-								<YS>0.810370028</YS>
-								<YO>0</YO>
-							</UDim2>
-							<float name="Rotation">0</float>
-							<bool name="Selectable">false</bool>
-							<Ref name="SelectionImageObject">null</Ref>
-							<int name="SelectionOrder">0</int>
-							<token name="Sink">0</token>
-							<UDim2 name="Size">
-								<XS>0.421739995</XS>
-								<XO>0</XO>
-								<YS>0.189630002</YS>
-								<YO>0</YO>
-							</UDim2>
-							<token name="SizeConstraint">0</token>
-							<bool name="Visible">true</bool>
-							<int name="ZIndex">1</int>
-							<bool name="AutoLocalize">true</bool>
-							<Ref name="RootLocalizationTable">null</Ref>
-							<token name="SelectionBehaviorDown">0</token>
-							<token name="SelectionBehaviorLeft">0</token>
-							<token name="SelectionBehaviorRight">0</token>
-							<token name="SelectionBehaviorUp">0</token>
-							<bool name="SelectionGroup">false</bool>
-							<BinaryString name="AttributesSerialize"></BinaryString>
-							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-							<bool name="DefinesCapabilities">false</bool>
-							<string name="Name">List</string>
-							<BinaryString name="SerializedOverrides"></BinaryString>
-							<int64 name="SourceAssetId">-1</int64>
-							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						</Properties>
-						<Item class="UIListLayout" referent="RBXE2AECCA867E547D49F7F7ACBA4651D10">
-							<Properties>
-								<token name="HorizontalFlex">0</token>
-								<token name="ItemLineAlignment">0</token>
-								<UDim name="Padding">
-									<S>0</S>
-									<O>5</O>
-								</UDim>
-								<token name="VerticalFlex">0</token>
-								<bool name="Wraps">false</bool>
-								<token name="FillDirection">0</token>
-								<token name="HorizontalAlignment">2</token>
-								<token name="SortOrder">0</token>
-								<token name="VerticalAlignment">0</token>
-								<BinaryString name="AttributesSerialize"></BinaryString>
-								<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-								<bool name="DefinesCapabilities">false</bool>
-								<string name="Name">UIListLayout</string>
-								<BinaryString name="SerializedOverrides"></BinaryString>
-								<int64 name="SourceAssetId">-1</int64>
-								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-							</Properties>
-						</Item>
-						<Item class="UIPadding" referent="RBXD2A39AAEF0D3416FAF9F91BB099E2E61">
-							<Properties>
-								<UDim name="PaddingBottom">
-									<S>0</S>
-									<O>0</O>
-								</UDim>
-								<UDim name="PaddingLeft">
-									<S>0</S>
-									<O>0</O>
-								</UDim>
-								<UDim name="PaddingRight">
-									<S>0</S>
-									<O>5</O>
-								</UDim>
-								<UDim name="PaddingTop">
-									<S>0</S>
-									<O>0</O>
-								</UDim>
-								<BinaryString name="AttributesSerialize"></BinaryString>
-								<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-								<bool name="DefinesCapabilities">false</bool>
-								<string name="Name">UIPadding</string>
-								<BinaryString name="SerializedOverrides"></BinaryString>
-								<int64 name="SourceAssetId">-1</int64>
-								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-							</Properties>
-						</Item>
-						<Item class="ImageButton" referent="RBXB652AC1C6A1941B99519DC55E969A1B0">
-							<Properties>
-								<Content name="HoverImageContent">
-									<null></null>
-								</Content>
-								<Color3 name="ImageColor3">
-									<R>1</R>
-									<G>1</G>
-									<B>1</B>
-								</Color3>
-								<Content name="ImageContent">
-									<uri>rbxassetid://13749858361</uri>
-								</Content>
-								<Vector2 name="ImageRectOffset">
-									<X>0</X>
-									<Y>0</Y>
-								</Vector2>
-								<Vector2 name="ImageRectSize">
-									<X>0</X>
-									<Y>0</Y>
-								</Vector2>
-								<float name="ImageTransparency">0</float>
-								<Content name="PressedImageContent">
-									<null></null>
-								</Content>
-								<token name="ResampleMode">0</token>
-								<token name="ScaleType">0</token>
-								<Rect2D name="SliceCenter">
-									<min>
-										<X>0</X>
-										<Y>0</Y>
-									</min>
-									<max>
-										<X>0</X>
-										<Y>0</Y>
-									</max>
-								</Rect2D>
-								<float name="SliceScale">1</float>
-								<UDim2 name="TileSize">
-									<XS>1</XS>
-									<XO>0</XO>
-									<YS>1</YS>
-									<YO>0</YO>
-								</UDim2>
-								<bool name="AutoButtonColor">true</bool>
-								<Ref name="HoverHapticEffect">null</Ref>
-								<bool name="Modal">false</bool>
-								<Ref name="PressHapticEffect">null</Ref>
-								<bool name="Selected">false</bool>
-								<token name="Style">0</token>
-								<bool name="Active">false</bool>
-								<Vector2 name="AnchorPoint">
-									<X>0</X>
-									<Y>0</Y>
-								</Vector2>
-								<token name="AutomaticSize">0</token>
-								<Color3 name="BackgroundColor3">
-									<R>1</R>
-									<G>1</G>
-									<B>1</B>
-								</Color3>
-								<float name="BackgroundTransparency">1</float>
-								<Color3 name="BorderColor3">
-									<R>0</R>
-									<G>0</G>
-									<B>0</B>
-								</Color3>
-								<token name="BorderMode">0</token>
-								<int name="BorderSizePixel">0</int>
-								<bool name="ClipsDescendants">false</bool>
-								<bool name="Draggable">false</bool>
-								<bool name="Interactable">true</bool>
-								<int name="LayoutOrder">0</int>
-								<Ref name="NextSelectionDown">null</Ref>
-								<Ref name="NextSelectionLeft">null</Ref>
-								<Ref name="NextSelectionRight">null</Ref>
-								<Ref name="NextSelectionUp">null</Ref>
-								<UDim2 name="Position">
-									<XS>0.906279981</XS>
-									<XO>0</XO>
-									<YS>0.837930024</YS>
-									<YO>0</YO>
-								</UDim2>
-								<float name="Rotation">0</float>
-								<bool name="Selectable">false</bool>
-								<Ref name="SelectionImageObject">null</Ref>
-								<int name="SelectionOrder">0</int>
-								<token name="Sink">1</token>
-								<UDim2 name="Size">
-									<XS>0</XS>
-									<XO>100</XO>
-									<YS>0</YS>
-									<YO>100</YO>
-								</UDim2>
-								<token name="SizeConstraint">0</token>
-								<bool name="Visible">true</bool>
-								<int name="ZIndex">1</int>
-								<bool name="AutoLocalize">true</bool>
-								<Ref name="RootLocalizationTable">null</Ref>
-								<token name="SelectionBehaviorDown">0</token>
-								<token name="SelectionBehaviorLeft">0</token>
-								<token name="SelectionBehaviorRight">0</token>
-								<token name="SelectionBehaviorUp">0</token>
-								<bool name="SelectionGroup">false</bool>
-								<BinaryString name="AttributesSerialize"></BinaryString>
-								<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-								<bool name="DefinesCapabilities">false</bool>
-								<string name="Name">Option0</string>
-								<BinaryString name="SerializedOverrides"></BinaryString>
-								<int64 name="SourceAssetId">-1</int64>
-								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-							</Properties>
-							<Item class="ImageLabel" referent="RBXD405061A97ED4059B2400BB5208B24A2">
-								<Properties>
-									<Color3 name="ImageColor3">
-										<R>0.0823529437</R>
-										<G>0.0823529437</G>
-										<B>0.0823529437</B>
-									</Color3>
-									<Content name="ImageContent">
-										<uri>rbxassetid://13727834556</uri>
-									</Content>
-									<Vector2 name="ImageRectOffset">
-										<X>0</X>
-										<Y>0</Y>
-									</Vector2>
-									<Vector2 name="ImageRectSize">
-										<X>0</X>
-										<Y>0</Y>
-									</Vector2>
-									<float name="ImageTransparency">0</float>
-									<token name="ResampleMode">0</token>
-									<token name="ScaleType">0</token>
-									<Rect2D name="SliceCenter">
-										<min>
-											<X>0</X>
-											<Y>0</Y>
-										</min>
-										<max>
-											<X>0</X>
-											<Y>0</Y>
-										</max>
-									</Rect2D>
-									<float name="SliceScale">1</float>
-									<UDim2 name="TileSize">
-										<XS>1</XS>
-										<XO>0</XO>
-										<YS>1</YS>
-										<YO>0</YO>
-									</UDim2>
-									<bool name="Active">false</bool>
-									<Vector2 name="AnchorPoint">
-										<X>0</X>
-										<Y>0</Y>
-									</Vector2>
-									<token name="AutomaticSize">0</token>
-									<Color3 name="BackgroundColor3">
-										<R>1</R>
-										<G>1</G>
-										<B>1</B>
-									</Color3>
-									<float name="BackgroundTransparency">1</float>
-									<Color3 name="BorderColor3">
-										<R>0</R>
-										<G>0</G>
-										<B>0</B>
-									</Color3>
-									<token name="BorderMode">0</token>
-									<int name="BorderSizePixel">0</int>
-									<bool name="ClipsDescendants">false</bool>
-									<bool name="Draggable">false</bool>
-									<bool name="Interactable">true</bool>
-									<int name="LayoutOrder">0</int>
-									<Ref name="NextSelectionDown">null</Ref>
-									<Ref name="NextSelectionLeft">null</Ref>
-									<Ref name="NextSelectionRight">null</Ref>
-									<Ref name="NextSelectionUp">null</Ref>
-									<UDim2 name="Position">
-										<XS>0.25</XS>
-										<XO>0</XO>
-										<YS>0.25</YS>
-										<YO>0</YO>
-									</UDim2>
-									<float name="Rotation">0</float>
-									<bool name="Selectable">false</bool>
-									<Ref name="SelectionImageObject">null</Ref>
-									<int name="SelectionOrder">0</int>
-									<token name="Sink">0</token>
-									<UDim2 name="Size">
-										<XS>0.5</XS>
-										<XO>0</XO>
-										<YS>0.5</YS>
-										<YO>0</YO>
-									</UDim2>
-									<token name="SizeConstraint">0</token>
-									<bool name="Visible">true</bool>
-									<int name="ZIndex">2</int>
-									<bool name="AutoLocalize">true</bool>
-									<Ref name="RootLocalizationTable">null</Ref>
-									<token name="SelectionBehaviorDown">0</token>
-									<token name="SelectionBehaviorLeft">0</token>
-									<token name="SelectionBehaviorRight">0</token>
-									<token name="SelectionBehaviorUp">0</token>
-									<bool name="SelectionGroup">false</bool>
-									<BinaryString name="AttributesSerialize"></BinaryString>
-									<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-									<bool name="DefinesCapabilities">false</bool>
-									<string name="Name">Icon</string>
-									<BinaryString name="SerializedOverrides"></BinaryString>
-									<int64 name="SourceAssetId">-1</int64>
-									<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-								</Properties>
-							</Item>
-						</Item>
-						<Item class="ImageButton" referent="RBXD94A48F4FB6E426383F9B73A0A56317D">
-							<Properties>
-								<Content name="HoverImageContent">
-									<null></null>
-								</Content>
-								<Color3 name="ImageColor3">
-									<R>1</R>
-									<G>1</G>
-									<B>1</B>
-								</Color3>
-								<Content name="ImageContent">
-									<uri>rbxassetid://13749858361</uri>
-								</Content>
-								<Vector2 name="ImageRectOffset">
-									<X>0</X>
-									<Y>0</Y>
-								</Vector2>
-								<Vector2 name="ImageRectSize">
-									<X>0</X>
-									<Y>0</Y>
-								</Vector2>
-								<float name="ImageTransparency">0</float>
-								<Content name="PressedImageContent">
-									<null></null>
-								</Content>
-								<token name="ResampleMode">0</token>
-								<token name="ScaleType">0</token>
-								<Rect2D name="SliceCenter">
-									<min>
-										<X>0</X>
-										<Y>0</Y>
-									</min>
-									<max>
-										<X>0</X>
-										<Y>0</Y>
-									</max>
-								</Rect2D>
-								<float name="SliceScale">1</float>
-								<UDim2 name="TileSize">
-									<XS>1</XS>
-									<XO>0</XO>
-									<YS>1</YS>
-									<YO>0</YO>
-								</UDim2>
-								<bool name="AutoButtonColor">true</bool>
-								<Ref name="HoverHapticEffect">null</Ref>
-								<bool name="Modal">false</bool>
-								<Ref name="PressHapticEffect">null</Ref>
-								<bool name="Selected">false</bool>
-								<token name="Style">0</token>
-								<bool name="Active">false</bool>
-								<Vector2 name="AnchorPoint">
-									<X>0</X>
-									<Y>0</Y>
-								</Vector2>
-								<token name="AutomaticSize">0</token>
-								<Color3 name="BackgroundColor3">
-									<R>1</R>
-									<G>1</G>
-									<B>1</B>
-								</Color3>
-								<float name="BackgroundTransparency">1</float>
-								<Color3 name="BorderColor3">
-									<R>0</R>
-									<G>0</G>
-									<B>0</B>
-								</Color3>
-								<token name="BorderMode">0</token>
-								<int name="BorderSizePixel">0</int>
-								<bool name="ClipsDescendants">false</bool>
-								<bool name="Draggable">false</bool>
-								<bool name="Interactable">true</bool>
-								<int name="LayoutOrder">0</int>
-								<Ref name="NextSelectionDown">null</Ref>
-								<Ref name="NextSelectionLeft">null</Ref>
-								<Ref name="NextSelectionRight">null</Ref>
-								<Ref name="NextSelectionUp">null</Ref>
-								<UDim2 name="Position">
-									<XS>0.906279981</XS>
-									<XO>0</XO>
-									<YS>0.837930024</YS>
-									<YO>0</YO>
-								</UDim2>
-								<float name="Rotation">0</float>
-								<bool name="Selectable">false</bool>
-								<Ref name="SelectionImageObject">null</Ref>
-								<int name="SelectionOrder">0</int>
-								<token name="Sink">1</token>
-								<UDim2 name="Size">
-									<XS>0</XS>
-									<XO>100</XO>
-									<YS>0</YS>
-									<YO>100</YO>
-								</UDim2>
-								<token name="SizeConstraint">0</token>
-								<bool name="Visible">true</bool>
-								<int name="ZIndex">1</int>
-								<bool name="AutoLocalize">true</bool>
-								<Ref name="RootLocalizationTable">null</Ref>
-								<token name="SelectionBehaviorDown">0</token>
-								<token name="SelectionBehaviorLeft">0</token>
-								<token name="SelectionBehaviorRight">0</token>
-								<token name="SelectionBehaviorUp">0</token>
-								<bool name="SelectionGroup">false</bool>
-								<BinaryString name="AttributesSerialize"></BinaryString>
-								<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-								<bool name="DefinesCapabilities">false</bool>
-								<string name="Name">Option1</string>
-								<BinaryString name="SerializedOverrides"></BinaryString>
-								<int64 name="SourceAssetId">-1</int64>
-								<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-							</Properties>
-							<Item class="ImageLabel" referent="RBX50E546A27D4448F0B681AFD6183E261C">
-								<Properties>
-									<Color3 name="ImageColor3">
-										<R>0.0823529437</R>
-										<G>0.0823529437</G>
-										<B>0.0823529437</B>
-									</Color3>
-									<Content name="ImageContent">
-										<uri>rbxassetid://103724573987295</uri>
-									</Content>
-									<Vector2 name="ImageRectOffset">
-										<X>0</X>
-										<Y>0</Y>
-									</Vector2>
-									<Vector2 name="ImageRectSize">
-										<X>0</X>
-										<Y>0</Y>
-									</Vector2>
-									<float name="ImageTransparency">0</float>
-									<token name="ResampleMode">0</token>
-									<token name="ScaleType">0</token>
-									<Rect2D name="SliceCenter">
-										<min>
-											<X>0</X>
-											<Y>0</Y>
-										</min>
-										<max>
-											<X>0</X>
-											<Y>0</Y>
-										</max>
-									</Rect2D>
-									<float name="SliceScale">1</float>
-									<UDim2 name="TileSize">
-										<XS>1</XS>
-										<XO>0</XO>
-										<YS>1</YS>
-										<YO>0</YO>
-									</UDim2>
-									<bool name="Active">false</bool>
-									<Vector2 name="AnchorPoint">
-										<X>0</X>
-										<Y>0</Y>
-									</Vector2>
-									<token name="AutomaticSize">0</token>
-									<Color3 name="BackgroundColor3">
-										<R>1</R>
-										<G>1</G>
-										<B>1</B>
-									</Color3>
-									<float name="BackgroundTransparency">1</float>
-									<Color3 name="BorderColor3">
-										<R>0</R>
-										<G>0</G>
-										<B>0</B>
-									</Color3>
-									<token name="BorderMode">0</token>
-									<int name="BorderSizePixel">0</int>
-									<bool name="ClipsDescendants">false</bool>
-									<bool name="Draggable">false</bool>
-									<bool name="Interactable">true</bool>
-									<int name="LayoutOrder">0</int>
-									<Ref name="NextSelectionDown">null</Ref>
-									<Ref name="NextSelectionLeft">null</Ref>
-									<Ref name="NextSelectionRight">null</Ref>
-									<Ref name="NextSelectionUp">null</Ref>
-									<UDim2 name="Position">
-										<XS>0.25</XS>
-										<XO>0</XO>
-										<YS>0.25</YS>
-										<YO>0</YO>
-									</UDim2>
-									<float name="Rotation">0</float>
-									<bool name="Selectable">false</bool>
-									<Ref name="SelectionImageObject">null</Ref>
-									<int name="SelectionOrder">0</int>
-									<token name="Sink">0</token>
-									<UDim2 name="Size">
-										<XS>0.5</XS>
-										<XO>0</XO>
-										<YS>0.5</YS>
-										<YO>0</YO>
-									</UDim2>
-									<token name="SizeConstraint">0</token>
-									<bool name="Visible">true</bool>
-									<int name="ZIndex">2</int>
-									<bool name="AutoLocalize">true</bool>
-									<Ref name="RootLocalizationTable">null</Ref>
-									<token name="SelectionBehaviorDown">0</token>
-									<token name="SelectionBehaviorLeft">0</token>
-									<token name="SelectionBehaviorRight">0</token>
-									<token name="SelectionBehaviorUp">0</token>
-									<bool name="SelectionGroup">false</bool>
-									<BinaryString name="AttributesSerialize"></BinaryString>
-									<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-									<bool name="DefinesCapabilities">false</bool>
-									<string name="Name">Icon</string>
-									<BinaryString name="SerializedOverrides"></BinaryString>
-									<int64 name="SourceAssetId">-1</int64>
-									<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-								</Properties>
-							</Item>
-						</Item>
-					</Item>
-					<Item class="TextLabel" referent="RBX6B63B5372A174394AA31CC81B010F418">
-						<Properties>
-							<Font name="FontFace">
-								<Family><url>rbxasset://fonts/families/Inconsolata.json</url></Family>
-								<Weight>500</Weight>
-								<Style>Normal</Style>
-							</Font>
-							<float name="LineHeight">1</float>
-							<string name="LocalizationMatchIdentifier"></string>
-							<string name="LocalizationMatchedSourceText"></string>
-							<int name="MaxVisibleGraphemes">-1</int>
-							<string name="OpenTypeFeatures"></string>
-							<bool name="RichText">true</bool>
-							<string name="Text">&lt;font color=&quot;#cfcfcf&quot;&gt;&lt;font size=&quot;18&quot;&gt;&lt;b&gt;CAMERA_LOOP&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;&lt;br/&gt;Overwrite Incoming Camera Feeds - &lt;font color=&quot;#a05bf9&quot;&gt;15 Resources,&lt;/font&gt; 15 Detection Risk</string>
-							<Color3 name="TextColor3">
-								<R>1</R>
-								<G>1</G>
-								<B>1</B>
-							</Color3>
-							<token name="TextDirection">0</token>
-							<bool name="TextScaled">false</bool>
-							<float name="TextSize">22</float>
-							<Color3 name="TextStrokeColor3">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<float name="TextStrokeTransparency">1</float>
-							<float name="TextTransparency">0</float>
-							<token name="TextTruncate">0</token>
-							<bool name="TextWrapped">false</bool>
-							<token name="TextXAlignment">1</token>
-							<token name="TextYAlignment">1</token>
-							<bool name="Active">false</bool>
-							<Vector2 name="AnchorPoint">
-								<X>0</X>
-								<Y>0</Y>
-							</Vector2>
-							<token name="AutomaticSize">0</token>
-							<Color3 name="BackgroundColor3">
-								<R>1</R>
-								<G>1</G>
-								<B>1</B>
-							</Color3>
-							<float name="BackgroundTransparency">1</float>
-							<Color3 name="BorderColor3">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<token name="BorderMode">0</token>
-							<int name="BorderSizePixel">0</int>
-							<bool name="ClipsDescendants">false</bool>
-							<bool name="Draggable">false</bool>
-							<bool name="Interactable">true</bool>
-							<int name="LayoutOrder">0</int>
-							<Ref name="NextSelectionDown">null</Ref>
-							<Ref name="NextSelectionLeft">null</Ref>
-							<Ref name="NextSelectionRight">null</Ref>
-							<Ref name="NextSelectionUp">null</Ref>
-							<UDim2 name="Position">
-								<XS>0.389880002</XS>
-								<XO>0</XO>
-								<YS>0.713129997</YS>
-								<YO>0</YO>
-							</UDim2>
-							<float name="Rotation">0</float>
-							<bool name="Selectable">false</bool>
-							<Ref name="SelectionImageObject">null</Ref>
-							<int name="SelectionOrder">0</int>
-							<token name="Sink">0</token>
-							<UDim2 name="Size">
-								<XS>0.609380007</XS>
-								<XO>0</XO>
-								<YS>0.095660001</YS>
-								<YO>0</YO>
-							</UDim2>
-							<token name="SizeConstraint">0</token>
-							<bool name="Visible">true</bool>
-							<int name="ZIndex">1</int>
-							<bool name="AutoLocalize">true</bool>
-							<Ref name="RootLocalizationTable">null</Ref>
-							<token name="SelectionBehaviorDown">0</token>
-							<token name="SelectionBehaviorLeft">0</token>
-							<token name="SelectionBehaviorRight">0</token>
-							<token name="SelectionBehaviorUp">0</token>
-							<bool name="SelectionGroup">false</bool>
-							<BinaryString name="AttributesSerialize"></BinaryString>
-							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-							<bool name="DefinesCapabilities">false</bool>
-							<string name="Name">HoverLabel</string>
-							<BinaryString name="SerializedOverrides"></BinaryString>
-							<int64 name="SourceAssetId">-1</int64>
-							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						</Properties>
-					</Item>
-					<Item class="ImageLabel" referent="RBX7023482494E94DE28E6E0F982ECD1E1E">
-						<Properties>
-							<Color3 name="ImageColor3">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<Content name="ImageContent">
-								<uri>rbxassetid://17286999047</uri>
-							</Content>
-							<Vector2 name="ImageRectOffset">
-								<X>0</X>
-								<Y>0</Y>
-							</Vector2>
-							<Vector2 name="ImageRectSize">
-								<X>0</X>
-								<Y>0</Y>
-							</Vector2>
-							<float name="ImageTransparency">0.5</float>
-							<token name="ResampleMode">0</token>
-							<token name="ScaleType">0</token>
-							<Rect2D name="SliceCenter">
-								<min>
-									<X>0</X>
-									<Y>0</Y>
-								</min>
-								<max>
-									<X>0</X>
-									<Y>0</Y>
-								</max>
-							</Rect2D>
-							<float name="SliceScale">1</float>
-							<UDim2 name="TileSize">
-								<XS>1</XS>
-								<XO>0</XO>
-								<YS>1</YS>
-								<YO>0</YO>
-							</UDim2>
-							<bool name="Active">false</bool>
-							<Vector2 name="AnchorPoint">
-								<X>0</X>
-								<Y>0</Y>
-							</Vector2>
-							<token name="AutomaticSize">0</token>
-							<Color3 name="BackgroundColor3">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<float name="BackgroundTransparency">1</float>
-							<Color3 name="BorderColor3">
-								<R>0</R>
-								<G>0</G>
-								<B>0</B>
-							</Color3>
-							<token name="BorderMode">0</token>
-							<int name="BorderSizePixel">0</int>
-							<bool name="ClipsDescendants">false</bool>
-							<bool name="Draggable">false</bool>
-							<bool name="Interactable">true</bool>
-							<int name="LayoutOrder">0</int>
-							<Ref name="NextSelectionDown">null</Ref>
-							<Ref name="NextSelectionLeft">null</Ref>
-							<Ref name="NextSelectionRight">null</Ref>
-							<Ref name="NextSelectionUp">null</Ref>
-							<UDim2 name="Position">
-								<XS>0.308340013</XS>
-								<XO>0</XO>
-								<YS>0.713129997</YS>
-								<YO>0</YO>
-							</UDim2>
-							<float name="Rotation">0</float>
-							<bool name="Selectable">false</bool>
-							<Ref name="SelectionImageObject">null</Ref>
-							<int name="SelectionOrder">0</int>
-							<token name="Sink">0</token>
-							<UDim2 name="Size">
-								<XS>0</XS>
-								<XO>738</XO>
-								<YS>0</YS>
-								<YO>177</YO>
-							</UDim2>
-							<token name="SizeConstraint">0</token>
-							<bool name="Visible">true</bool>
-							<int name="ZIndex">0</int>
-							<bool name="AutoLocalize">true</bool>
-							<Ref name="RootLocalizationTable">null</Ref>
-							<token name="SelectionBehaviorDown">0</token>
-							<token name="SelectionBehaviorLeft">0</token>
-							<token name="SelectionBehaviorRight">0</token>
-							<token name="SelectionBehaviorUp">0</token>
-							<bool name="SelectionGroup">false</bool>
-							<BinaryString name="AttributesSerialize"></BinaryString>
-							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-							<bool name="DefinesCapabilities">false</bool>
-							<string name="Name">Background</string>
-							<BinaryString name="SerializedOverrides"></BinaryString>
-							<int64 name="SourceAssetId">-1</int64>
-							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						</Properties>
-					</Item>
-				</Item>
-			</Item>
-			<Item class="ModuleScript" referent="RBXCD271F112F7346FAB47269BEE82FFBAD">
-				<Properties>
-					<Content name="LinkedSource"><null></null></Content>
-					<ProtectedString name="Source"><![CDATA[local module = {}
+						<ProtectedString name="Source"><![CDATA[local module = {}
 type Token = string
 type Hook = (...any) -> nil
 type HookType = "APIExtensionLoaded"|"APIExtensionUnloaded"|"PreSerialize"|"PreSerializeMissionSetup"|"SerializerUnloaded"
@@ -5646,6 +3378,7 @@ module.DockUI = nil
 module.UseDockUI = true
 module.DockWidgetInfo = DockWidgetPluginGuiInfo.new(Enum.InitialDockState.Left)
 module.YieldForMission = false
+module.Reference = nil:: APIReference
 
 module.UIHolderFrame = nil
 module.UIList = 1
@@ -5757,7 +3490,7 @@ local function UpdateUI()
 end
 
 function module.SetupAPI()
-	shared["InfilToolsCustom_IconLibraryAPI"] = {
+	module.Reference.AddAPIExtension("IconLibrary", "Scare", {
 		AddIcon = module.AddButton,
 		AddPermanentIcon = function(data)
 			warn("Icon Library - A plugin is currently adding an icon to your library. If you didn't approve this, consider vetting your plugins")
@@ -5794,7 +3527,7 @@ function module.SetupAPI()
 			end
 			return t
 		end,
-	}
+	})
 end
 
 function module.SetupCustomUI(UI: ScrollingFrame)
@@ -5983,16 +3716,17 @@ end
 
 return module
 ]]></ProtectedString>
-					<string name="ScriptGuid">{7316ED67-3AF4-4863-A3DD-9CAFD7141AF6}</string>
-					<BinaryString name="AttributesSerialize"></BinaryString>
-					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-					<bool name="DefinesCapabilities">false</bool>
-					<string name="Name">IconLibrary</string>
-					<BinaryString name="SerializedOverrides"></BinaryString>
-					<int64 name="SourceAssetId">-1</int64>
-					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				</Properties>
-				<Item class="ModuleScript" referent="RBX828DCF40843A4466A851D09131EC5987">
+						<string name="ScriptGuid">{7575A3DA-3683-45C5-8F60-4B65D4C5D7E0}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<string name="Name">_init</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBXB01AB6395B7A4C2AA04559FDE6830F15">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
 						<ProtectedString name="Source"><![CDATA[-- Essentially a spreadsheet of icons to be shown by the library
@@ -6132,19 +3866,726 @@ return {
 	Create(104747422388096, Category.Perk),
 }
 ]]></ProtectedString>
-						<string name="ScriptGuid">{172ED94D-F159-4E7B-A613-E2D3DFBD34FF}</string>
+						<string name="ScriptGuid">{C47488CB-2D7F-4726-9F6D-58583B32E826}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
 						<string name="Name">lib</string>
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
-						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Folder" referent="RBX8400A504A35F4D668207E732A41F9320">
+				<Properties>
+					<Content name="ExplorerIconContent">
+						<null></null>
+					</Content>
+					<Color3 name="IconTint">
+						<R>0</R>
+						<G>0</G>
+						<B>0</B>
+					</Color3>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<string name="Name">Init</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
+				</Properties>
+				<Item class="ModuleScript" referent="RBX04B3D203B2C3438B927AC51833D3370F">
+					<Properties>
+						<Content name="LinkedSource"><null></null></Content>
+						<ProtectedString name="Source"><![CDATA[-- This asset is licensed under Creative Commons BY-NC-SA 4.0
+
+--[[
+	This sample defines a custom disguise for players
+]]
+
+return {
+	CustomStrings = {
+	},
+	DialogueTrigger = {},
+	DialogueTriggerV2 = {},
+	Dialogue = {},
+	CustomDisguises = {},
+	Globals = {},
+	Internals = {},
+	ClientState = {},
+
+	--[[
+	ForcedLoadout = {
+		Guns = {},
+		Items = {},
+	},
+	Character = {
+		Perks = {},
+		Speaker = {}
+	}
+	]] -- This is left commented out due to its impact on the mission when included.
+	
+	HackingMapIntel = {},
+
+	HackingMapFullyRevealed = false,
+	LightingSettings = "Daytime",
+	SoundTravelDistance = 1,
+
+	Colors = {
+		Wood = Color3.fromRGB(99, 95, 98),
+		WoodLight = Color3.fromRGB(149, 137, 136),
+		Metal = Color3.fromRGB(105, 106, 113),
+	},
+	CameraConfig = {
+		Main = {
+			OperatorTag = "CamOperator",
+			RoomTag = "SecurityCenter",
+		}
+	},
+	Cells = {
+	},
+	CustomMissionChallenges = {},
+	CustomMissionIntel = {},
+	Preplanning = {},
+	EnforceClass = {
+		None = {}, -- Never sees through disguise
+	},
+	Objectives = {
+		Mission = {},
+		Stealth = {},
+		Stealth2 = {},
+		Combat = {},
+		Intel = {},
+		Intel2 = {},
+		Intel3 = {},
+		Intel4 = {},
+		Timer = {
+			ShowTimer = "",
+			TrackVariable = "",
+		},
+	},
+	ExtraLoot = {},
+}
+]]></ProtectedString>
+						<string name="ScriptGuid">{FDF64ABC-4FEB-45EF-A82F-4EE1C5B3F07D}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<string name="Name">MissionSetup</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX30A562D989CD4D5BB52AFE21A59808D7">
+					<Properties>
+						<Content name="LinkedSource"><null></null></Content>
+						<ProtectedString name="Source"><![CDATA[local module = {}
+
+module.YieldForMission = false
+
+module.Setup = {
+	"Initiation",
+	"Creates a DebugMission, removes lighting",
+	"rbxassetid://74211640878573",
+	"Initiation",
+}
+module.Button = nil
+module.Reference = nil
+module.Structure = {
+	{
+		Name = "Barrier",
+	},
+	{
+		Name = "BotStorage",
+	},
+	{
+		Name = "BotTemplates",
+	},
+	{
+		Name = "Bots",
+	},
+	{
+		Name = "Cells",
+	},
+	{
+		Name = "CombatFlowMap",
+	},
+	{
+		Name = "ConditionalGeometry",
+	},
+	{
+		Name = "CustomItems",
+	},
+	{
+		Name = "CustomProps",
+	},
+	{
+		Name = "Disabled",
+	},
+	{
+		Name = "Geometry",
+	},
+	{
+		Name = "Glass",
+	},
+	{
+		Name = "LoudSpawns",
+	},
+	{
+		Name = "Nodes",
+	},
+	{
+		Name = "Props",
+	},
+	{
+		Name = "StateComponents",
+	},
+	{
+		Name = "StateComponentTemplates",
+	},
+	{
+		Name = "StateComponentsPreprocess",
+	},
+	{
+		Name = "CustomMissionSettings",
+		Class = "BoolValue",
+	},
+	{
+		Name = "AuthorName",
+		Class = "StringValue",
+		Parent = "CustomMissionSettings",
+	},
+	{
+		Name = "EnforceCellLinks",
+		Class = "BoolValue",
+		Properties = {Value = true},
+		Parent = "CustomMissionSettings",
+	},
+	{
+		Name = "ExportVersion",
+		Class = "StringValue",
+		Parent = "CustomMissionSettings",
+	},
+	{
+		Name = "MissionDesc",
+		Class = "StringValue",
+		Parent = "CustomMissionSettings",
+	},
+	{
+		Name = "MissionName",
+		Class = "StringValue",
+		Parent = "CustomMissionSettings",
+	},
+	{
+		Name = "StringMissionSetup",
+		Class = "StringValue",
+	},
+	{
+		Name = "TableMissionSetup",
+		Class = "StringValue"
+	},
+	
+}
+function module.Activate()
+	module.Button.Enabled = false
+	if not workspace:FindFirstChild("DebugMission") then
+		local DebugMission = Instance.new("Folder")
+		DebugMission.Parent = workspace
+		DebugMission.Name = "DebugMission"
+		for _, v in module.Structure do
+			local InstanceRef = Instance.new(v.Class or "Folder")
+			InstanceRef.Parent = DebugMission:FindFirstChild(v.Parent or "DebugMission", true) or DebugMission
+			InstanceRef.Name = v.Name
+			for a, b in v.Properties or {} do
+				InstanceRef[a] = b
+			end
+		end
+		local setup = script.MissionSetup:Clone()
+		setup.Parent = DebugMission
+	end
+	if not game.ReplicatedStorage:FindFirstChild("Assets") then
+		local s, e = pcall(function()
+			return game.HttpService:GetAsync("https://raw.githubusercontent.com/MoonstoneSkies/InfiltrationEngine-Custom-Missions/main/Templates/Props.rbxm")
+		end)
+		if s and e ~= nil then
+			local tobuffer = buffer.fromstring(e)
+			game.SerializationService:DeserializeInstancesAsync(tobuffer)[1]:Clone().Parent = game.ReplicatedStorage
+		end
+	end
+	game.Lighting:ClearAllChildren()
+end
+function module.Init()
+	module.Button.Enabled = not workspace:FindFirstChild("DebugMission")	
+end
+
+return module
+]]></ProtectedString>
+						<string name="ScriptGuid">{6CC8FEFD-57D6-4FC8-9691-B2B39ACFC8BE}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<string name="Name">_init</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Folder" referent="RBX3662F13DAE9047AD9B114B038A22E417">
+				<Properties>
+					<Content name="ExplorerIconContent">
+						<null></null>
+					</Content>
+					<Color3 name="IconTint">
+						<R>0</R>
+						<G>0</G>
+						<B>0</B>
+					</Color3>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<string name="Name">ShuffleSet</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
+				</Properties>
+				<Item class="ModuleScript" referent="RBX5F6C8300BA004386883DDEFAB2FE3461">
+					<Properties>
+						<Content name="LinkedSource"><null></null></Content>
+						<ProtectedString name="Source"><![CDATA[local module = {}
+export type DebugMission = Folder & {
+	Props: Folder,
+	Geometry: Folder
+}
+export type ShuffleTagResult = {[string]: {ShuffleTargets: {BasePart}, PartCollections: {BasePart}}}
+function module.GetAllPartCollections(DebugMission: DebugMission)
+	local collections = {}
+	for i, v in DebugMission.Props:QueryDescendants("BasePart") do
+		if v.Name == "PartCollection" then
+			table.insert(collections, v)
+		end
+	end
+	return collections
+end
+
+function module.GetAllShuffleTargets(DebugMission: DebugMission)
+	local collections = {}
+	for i, v in DebugMission.Props:QueryDescendants("BasePart") do
+		if v.Name == "ShuffleTarget" then
+			table.insert(collections, v)
+		end
+	end
+	if workspace:FindFirstChild("ShuffleTargetRendering") and workspace.ShuffleTargetRendering:FindFirstChild("WorldModel") and workspace.ShuffleTargetRendering.WorldModel:FindFirstChild("_ShuffleTargetRender") then
+		for i, v in workspace.ShuffleTargetRendering.WorldModel:FindFirstChild("_ShuffleTargetRender"):QueryDescendants("BasePart") do
+			if v.Name == "ShuffleTarget" then
+				table.insert(collections, v)
+			end
+		end
+		
+	end
+	return collections
+end
+
+function module.SetAllTargetTransparency(DebugMission, transparency: number)
+	for _, v in module.GetAllShuffleTargets(DebugMission) do
+		v.Transparency = transparency
+	end
+end
+
+function module.GetPartCollections(DebugMission: DebugMission, ShuffleTarget: string)
+	local collections = {}
+	for i, v in module.GetAllPartCollections(DebugMission) do
+		if v:GetAttribute("ShuffleTarget") ~= ShuffleTarget then continue end
+		table.insert(collections, v)
+	end
+	return collections
+end
+function module.GetShuffleTargets(DebugMission: DebugMission, ShuffleTag: string)
+	local collections = {}
+	for i, v in module.GetAllShuffleTargets() do
+		if v:GetAttribute("ShuffleTarget") ~= ShuffleTag then continue end
+		table.insert(collections, v)
+	end
+	return collections
+end
+
+function module.GetShuffleTags(DebugMission: DebugMission): ShuffleTagResult
+	local PartCollections = module.GetAllPartCollections(DebugMission)
+	local ShuffleTargets = module.GetAllShuffleTargets(DebugMission)
+	local tags = {}
+	for i, v in ShuffleTargets do
+		local tag = v:GetAttribute("ShuffleTag")
+		local ResolvePriority = tostring(v:GetAttribute("ResolvePriority") or 0)
+		if not tags[ResolvePriority] then
+			tags[ResolvePriority] = {}
+		end
+		if not tags[ResolvePriority][tag] then
+			tags[ResolvePriority][tag] = {ShuffleTargets = {v}, PartCollections = module.GetPartCollections(DebugMission, tag)}
+		else
+			table.insert(tags[ResolvePriority][tag].ShuffleTargets, v)
+		end
+	end
+	return tags
+end
+
+function module.GetPartsInBounds(DebugMission: DebugMission, self: BasePart)
+	local overlapParams = OverlapParams.new()
+	overlapParams.FilterDescendantsInstances = DebugMission:GetDescendants()
+	overlapParams.FilterType = Enum.RaycastFilterType.Include
+	local PartsInBounds = workspace:GetPartsInPart(self, overlapParams)
+	return PartsInBounds
+end
+
+return module
+]]></ProtectedString>
+						<string name="ScriptGuid">{172AB247-0E59-470E-B068-7E8F9F3C397E}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<string name="Name">Util</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX6A0399EA07D549CF8DEB582FF3EAF51E">
+					<Properties>
+						<Content name="LinkedSource"><null></null></Content>
+						<ProtectedString name="Source"><![CDATA[local module = {}
+local Util = require(script.Util)
+type Token = string
+type Hook = (...any) -> nil
+type HookType = "APIExtensionLoaded"|"APIExtensionUnloaded"|"PreSerialize"|"PreSerializeMissionSetup"|"SerializerUnloaded"
+type APIExtension = { [string] : (...any) -> ...any }
+type APIReference = {
+	-- Generic
+	GetAPIVersion 			: () -> number,
+	GetCodeVersion 			: () -> number,
+	GetAttributesMap 		: () -> { [string] : { [number] : any } },
+	GetAttributeTypes 		: () -> { [string] : number },
+	GetRegistrantFactory	: (author: string, plugin: string) -> ((hookName: string) -> string), 
+
+	-- HookTypes
+	GetHookTypes 			: () -> { [number] : string },
+	IsHookTypeValid 		: (hookType: string, warnCaller: string?) -> boolean,
+
+	-- Hooks
+	AddHook 				: (hookType: HookType, registrant: string, hook: Hook, hookState: {any}?) -> Token,
+	RemoveHook 				: (token: Token) -> nil,
+
+	-- APIExtensions
+	AddAPIExtension 		: (name: string, author: string, contents: APIExtension) -> Token,
+	GetAPIExtension			: (name: string, author: string) -> APIExtension,
+	RemoveAPIExtension		: (token: Token) -> nil
+}
+module.Setup = {
+	"ShuffleSet",
+	"Creates a preview of possible shuffle target seeds",
+	"rbxassetid://76525404680211",
+	"Shuffle Set",
+}
+local TakenCollections = {}
+local TakenShuffles = {}
+local BreakShuffles = {}
+
+local function GetShuffle(v, i)
+	local victimshuffle = v.ShuffleTargets[i]
+	if table.find(BreakShuffles, victimshuffle) then return end
+	if table.find(TakenCollections, victimshuffle) then victimshuffle = GetShuffle(v, math.random(1, #v.ShuffleTargets)) end
+	table.insert(TakenCollections, victimshuffle)
+	return victimshuffle
+end
+local function GetCollection(v, i)
+	local victimshuffle = v.PartCollections[i]
+	--if table.find(BreakShuffles, victimshuffle) then return end
+	if table.find(TakenShuffles, victimshuffle) then victimshuffle = GetCollection(v, math.random(1, #v.PartCollections)) end
+	table.insert(TakenShuffles, victimshuffle)
+	return victimshuffle
+end
+local function CreateRender(Root)
+	local x = Instance.new("Model")
+	x.Name = "_ShuffleTargetRender"
+	x.Parent = Root
+	return x
+end
+module.Reference = nil:: APIReference
+module.PositionTrackConnections = {}
+local function GenerateRandom(v, i)
+	Random.new():Shuffle(v.PartCollections)
+	Random.new():Shuffle(v.ShuffleTargets)
+	return GetCollection(v, i), GetShuffle(v, i)
+end
+local function CreateSingleTarget(victimshuffle: BasePart, victimcollection, DebugMission, Root, v, i)
+	table.insert(TakenCollections, victimshuffle)
+	local DebugModel = Instance.new("Model")
+	local parts = Util.GetPartsInBounds(DebugMission, victimcollection)
+	for _, part in parts do
+		local clone = part:Clone()
+		if part.Name == "ShuffleTarget" then
+			table.insert(BreakShuffles, part)
+			clone.Parent = Root:FindFirstChild("_ShuffleTargetRender") or CreateRender(Root)
+		else
+			clone.Parent = DebugModel
+		end
+
+		if part:FindFirstAncestor("Props") and game.ReplicatedStorage:FindFirstChild("Assets") and game.ReplicatedStorage.Assets.Props:FindFirstChild(part.Name) then
+			if not workspace:FindFirstChild("PropPreviewModels") then continue end -- Filter if prop preview is enabled
+			local Assets = game.ReplicatedStorage:FindFirstChild("Assets")
+			local Props = Assets.Props
+			local Prop = Props:FindFirstChild(part.Name):Clone():: Model
+			if not Prop or #Prop:GetDescendants() <= 1 then continue end
+			Prop.Parent = DebugModel
+			clone.Transparency = 1
+			Prop.PrimaryPart = Prop:FindFirstChild("Base")
+			Prop:PivotTo(clone:GetPivot())
+		end
+	end
+	DebugModel.Parent = Root
+	local CloneOrigin = victimcollection:Clone()
+	CloneOrigin.Parent = DebugModel
+	CloneOrigin.Transparency = 1
+	DebugModel.PrimaryPart = CloneOrigin
+	DebugModel:PivotTo(victimshuffle:GetPivot())
+	table.insert(module.PositionTrackConnections, victimshuffle:GetPropertyChangedSignal("Position"):Connect(function()
+		DebugModel:PivotTo(victimshuffle:GetPivot())
+	end))
+	table.insert(module.PositionTrackConnections, victimshuffle:GetPropertyChangedSignal("Parent"):Connect(function()
+		if not victimshuffle or not victimshuffle.Parent then
+			DebugModel:Destroy()
+		end
+	end))
+	return DebugModel
+end
+
+local function CreateTarget(v, DebugMission, Root)
+	for i=1, #v.ShuffleTargets do
+		local victimcollection, victimshuffle = GenerateRandom(v, i)
+		if victimshuffle == nil or victimcollection == nil then continue end
+		CreateSingleTarget(victimshuffle, victimcollection, DebugMission, Root, v, i)
+	end
+end
+local function SortDict(self, func: any)
+	local tab = {}
+
+	for i, v in self do
+		table.insert(tab, v)
+	end
+
+	table.sort(tab, func)
+	local newtab = {}
+	for i = 1,#tab do
+		newtab[tostring(i)] = tab[i]
+	end
+	return newtab
+end
+local function Create(DebugMission, Root)
+	local Tags = Util.GetShuffleTags(DebugMission)
+	Tags = SortDict(Tags, function() return function(a, b)
+		return tonumber(a) < tonumber(b)
+		end end)
+	local LowestPriority = 0
+	for priority, c in Tags do
+	for tag, v in c do
+		
+		--[[for a, b in v do
+			b.PartCollections = {Util.GetPartCollections(DebugMission, tag)}
+		end]]
+		CreateTarget(v, DebugMission, Root)
+		
+	end
+	end
+	print("Shuffle Set - loaded shuffle targets into workspace")
+end
+local function Cleanup(root)
+	TakenCollections = {}
+	TakenShuffles = {}
+	root:ClearAllChildren()
+	for i, v: RBXScriptConnection in module.PositionTrackConnections do
+		v:Disconnect()
+	end
+end
+local function RefreshAll(root, debugMission)
+	Cleanup(root)
+	Create(debugMission, root)
+end
+local Active = false
+module.HoldingControl = false
+function module.Init()
+	if workspace:FindFirstChild("ShuffleTargetRendering") then
+		workspace.ShuffleTargetRendering:Destroy()
+	end
+	game.UserInputService.InputBegan:Connect(function(input)
+		module.HoldingControl = input:IsModifierKeyDown(Enum.ModifierKey.Ctrl)
+	end)
+	game.UserInputService.InputEnded:Connect(function(input)
+		module.HoldingControl = input:IsModifierKeyDown(Enum.ModifierKey.Ctrl)
+	end)
+	workspace.DescendantAdded:Connect(function(desc)
+		if desc.Name == "ShuffleTarget" and desc:FindFirstAncestor("Props") and Active then
+			RefreshAll(workspace.ShuffleTargetRendering, workspace.DebugMission)
+		end
+	end)
+	for i, v in Util.GetAllShuffleTargets(workspace.DebugMission) do
+		v:GetAttributeChangedSignal("ShuffleTag"):Connect(function()
+			if not Active then return end
+			RefreshAll(workspace.ShuffleTargetRendering, workspace.DebugMission)
+		end)
+	end
+		
+end
+
+function module.Activate()
+	if not workspace:FindFirstChild("DebugMission") then return end
+	
+	if not workspace:FindFirstChild("ShuffleTargetRendering") then
+		local RenderFolder = Instance.new("Folder")
+		RenderFolder.Parent = workspace
+		RenderFolder.Name = "ShuffleTargetRendering"
+		Instance.new("WorldModel", RenderFolder)
+		Instance.new("Model", RenderFolder:FindFirstChildOfClass("WorldModel")).Name = "_ShuffleTargetRender"
+	end
+	local root = workspace.ShuffleTargetRendering:FindFirstChildOfClass("WorldModel")
+	--[[workspace.DescendantAdded:Connect(function(ins)
+		if ins.Name == "ShuffleTarget" and Active and ins:GetAttribute("ShuffleTag") ~= nil then
+			local tag = Util.GetShuffleTags(workspace.DebugMission)[ins:GetAttribute("ShuffleTag")]
+			CreateTarget(tag)
+		end
+	end)]]
+	
+	
+	if not module.HoldingControl then
+		Active = not Active
+	else
+		print("Shuffle Set - Refreshing...")
+	end
+	if Active or module.HoldingControl then
+		Create(workspace:FindFirstChild("DebugMission"), root)
+		Util.SetAllTargetTransparency(workspace:FindFirstChild("DebugMission"), 1)
+	else
+		print("Shuffle Set - Cleaning up...")
+		Cleanup(root)
+		Util.SetAllTargetTransparency(workspace:FindFirstChild("DebugMission"), .5)
+	end
+end
+return module
+]]></ProtectedString>
+						<string name="ScriptGuid">{8283216F-B46E-4E73-81AE-2A740A40C016}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<string name="Name">_init</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">6YKvomxFVCJm5hKVELoCag==</SharedString>
 					</Properties>
 				</Item>
 			</Item>
 		</Item>
-		<Item class="StringValue" referent="RBX9ED712C13BFF44508FA9AD605DA8574E">
+		<Item class="ModuleScript" referent="RBXA5EBE16DF6C74AAD83BB2935DB743953">
+			<Properties>
+				<Content name="LinkedSource"><null></null></Content>
+				<ProtectedString name="Source"><![CDATA[-- This plugin was automatically built with Sprixitite's "SpongeSuite-PluginBuilder"
+-- The plugin may be found at the following link: https://www.github.com/Sprixitite/SpongeSuite-PluginBuilder
+
+-- ATTENTION: Removal of this attribution notice for redistribution violates the plugin's terms of use
+error('Attempt to require SpongeSuite-PluginBuilder attribution notice!')]]></ProtectedString>
+				<string name="ScriptGuid">{72AFF25F-AB96-43FE-8CFD-40E3F8626957}</string>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<string name="Name">@__PluginBuilderAttribution__@</string>
+				<BinaryString name="SerializedOverrides"></BinaryString>
+				<int64 name="SourceAssetId">-1</int64>
+				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			</Properties>
+		</Item>
+		<Item class="Script" referent="RBX80334C530CF34CD490B7C9B94D7E4283">
+			<Properties>
+				<ProtectedString name="Source"><![CDATA[local Consumer = require(script.Parent.APIConsumer)
+local toolbar = plugin:CreateToolbar("Infil2")
+local Tools = script.Parent.Tools
+local API = nil
+for _, v in Tools:GetChildren() do
+	if not v:IsA("ModuleScript") and v:IsA("Folder") and v:FindFirstChild("_init") then
+		-- This is used to allow building from source while sustaining
+		local module = Instance.new("ModuleScript")
+		module.Parent = v.Parent
+		module.Source = v._init.Source
+		v._init:Destroy()
+		for _, b in v:GetChildren() do
+			b.Parent = module
+		end
+		module.Name = v.Name
+		v:Destroy()
+		v = module
+	end
+	task.spawn(function()
+		local content = require(v)
+		local success, NoButton = pcall(function() return v.NoButton end)
+		if not success then NoButton = false end
+		local s, YieldForMission = pcall(function() return content.YieldForMission end)
+		local success3, UseDockUI = pcall(function() return content.UseDockUI end)
+		if not s or YieldForMission == nil then YieldForMission = true end
+		if YieldForMission then 
+			repeat task.wait() until workspace:FindFirstChild("DebugMission") 
+				or game.ReplicatedStorage:FindFirstChild("DebugMission") 
+		end
+		if success3 and UseDockUI then
+			content.DockUI = plugin:CreateDockWidgetPluginGuiAsync(content.Setup[1], content.DockWidgetInfo)
+		end
+		if NoButton == false then
+			local button = toolbar:CreateButton(unpack(content.Setup))
+			content.Button = button
+			button.Click:Connect(content.Activate)
+		end
+		content.Reference = API
+		content.Init()
+	end)
+end
+
+local PluginSettingStore = script.Parent.PluginSettingStorage
+local HttpService = game:GetService("HttpService")
+local success, playerSettings = pcall(function()
+	return plugin:GetSetting("PluginSettings")
+end)
+if success and playerSettings ~= nil then
+	PluginSettingStore.Value = HttpService:JSONEncode(playerSettings)
+else
+	plugin:SetSetting("PluginSettings", {})
+	PluginSettingStore.Value = "{}"
+end
+PluginSettingStore:GetPropertyChangedSignal("Value"):Connect(function()
+	local self = PluginSettingStore.Value
+	plugin:SetSetting("PluginSettings", HttpService:JSONDecode(self))
+end)
+
+API = Consumer.WaitForAPI(15)
+while task.wait(10) do
+	local s, e = Consumer.TryGetAPI()
+	if s then API = e end
+	for _, v in Tools:GetChildren() do
+		if not v:IsA("ModuleScript") then continue end
+		local content = require(v)
+		content.Reference = API
+	end
+end
+]]></ProtectedString>
+				<bool name="Disabled">false</bool>
+				<Content name="LinkedSource"><null></null></Content>
+				<token name="RunContext">0</token>
+				<string name="ScriptGuid">{589C5ECA-11B4-4EB2-9182-DAFC0956CBEA}</string>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<string name="Name">Main</string>
+				<BinaryString name="SerializedOverrides"></BinaryString>
+				<int64 name="SourceAssetId">-1</int64>
+				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			</Properties>
+		</Item>
+		<Item class="StringValue" referent="RBXC2B6789821E542F0806FB3BB2F577F99">
 			<Properties>
 				<string name="Value"></string>
 				<BinaryString name="AttributesSerialize"></BinaryString>
@@ -6159,5 +4600,6 @@ return {
 	</Item>
 	<SharedStrings>
 		<SharedString md5="yuZpQdnvvUBOTYh1jqZ2cA=="></SharedString>
+		<SharedString md5="6YKvomxFVCJm5hKVELoCag==">UmVtb3RlX0luZmlsdHJhdGlvbkVuZ2luZS1DdXN0b20tVG9vbGluZw==</SharedString>
 	</SharedStrings>
 </roblox>
