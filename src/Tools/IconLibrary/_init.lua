@@ -35,6 +35,7 @@ module.DockUI = nil
 module.UseDockUI = true
 module.DockWidgetInfo = DockWidgetPluginGuiInfo.new(Enum.InitialDockState.Left)
 module.YieldForMission = false
+module.Reference = nil:: APIReference
 
 module.UIHolderFrame = nil
 module.UIList = 1
@@ -146,7 +147,7 @@ local function UpdateUI()
 end
 
 function module.SetupAPI()
-	shared["InfilToolsCustom_IconLibraryAPI"] = {
+	module.Reference.AddAPIExtension("IconLibrary", "Scare", {
 		AddIcon = module.AddButton,
 		AddPermanentIcon = function(data)
 			warn("Icon Library - A plugin is currently adding an icon to your library. If you didn't approve this, consider vetting your plugins")
@@ -183,7 +184,7 @@ function module.SetupAPI()
 			end
 			return t
 		end,
-	}
+	})
 end
 
 function module.SetupCustomUI(UI: ScrollingFrame)
