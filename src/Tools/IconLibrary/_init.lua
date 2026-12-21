@@ -363,7 +363,10 @@ function module.Init()
 	
 	-- API (for the bot seed calculator guy)
 	
-	module.SetupAPI()
+	task.spawn(function()
+		repeat task.wait(1) until module.Reference ~= nil
+		module.SetupAPI()
+	end)
 	
 	for _, id in lib do
 		module.AddButton(id)
