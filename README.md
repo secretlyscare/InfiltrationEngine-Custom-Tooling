@@ -7,7 +7,7 @@ Prepares the workspace for colonization. Creates a DebugMission, deletes lightin
 ## Digital Eye
 Upon activating, all network switches, servers, laptops, computers and access points will display their available hacks when clicked. Comes with its own list of internal hack description keys. Can be clicked again while active to disable the plugin. When clicking a hack, the hack will be selected, and vice versa.
 ## Shuffle Set
-Upon activation, will estimate shuffle target and part collection randomization and place them in a WorldRoot. This allows them to be seen but not selected.
+Upon activation, will estimate shuffle target and part collection randomization and place them in a WorldModel. This allows them to be seen but not selected, similar to the Prop Preview plugin. If Prop Preview is enabled, this plugin will also show prop models.
 ## Icon Library
 A list of icons used in InfiltrationEngine missions. Each icon can have its icon name copied by selecting the name text and copying it to your clipboard, its icon by clicking it, or the icon without the `rbxassetid://` prefix by right clicking it.
 ### Categories
