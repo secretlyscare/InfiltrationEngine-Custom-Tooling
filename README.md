@@ -9,7 +9,7 @@ Upon activating, all network switches, servers, laptops, computers and access po
 ## Shuffle Set
 Upon activation, will estimate shuffle target and part collection randomization and place them in a WorldRoot. This allows them to be seen but not selected.
 ## Icon Library
-A list of icons used in InfiltrationEngine missions. Can be copied for their asset ids or their names. 
+A list of icons used in InfiltrationEngine missions. Each icon can have its icon name copied by selecting the name text and copying it to your clipboard, its icon by clicking it, or the icon without the `rbxassetid://` prefix by right clicking it.
 ### Categories
 Icons can be searched for using their names, or their categories, such as the following, or a variant of them:
 * Hacking
