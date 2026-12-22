@@ -19,7 +19,8 @@ Icons can be searched for using their names, or their categories, such as the fo
 * Keycards
 * Badges
 * Perks
-* Custom
+* Custom<br>
+
 The full list of categories can be found in the plugin's `Tools/IconLibrary/lib` script, or in the `src/Tools/IconLibrary/lib` folder of this repository.
 ### Custom List Items
 Using the _Custom Icon_ button, you can add your own icons to the default library. These will save permanently to your local device and can be searched for under the _Custom_ category.
