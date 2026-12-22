@@ -82,7 +82,7 @@ local DefaultButton = {
 
 function module.AddButton(id)
 	local UI = module.UIHolderFrame
-	local UIButton = Create(unpack(DefaultButton))
+	local UIButton = Create(unpack(DefaultButton)):: TextButton
 	UIButton:SetAttribute("Category", id.Category or "")
 	UIButton.Name = id.Name
 	UIButton.Parent = UI
@@ -103,14 +103,25 @@ function module.AddButton(id)
 		TextColor3 = Pallete.Text,
 	}):: TextBox
 	NameText.Parent = UIButton
-	UIButton.Activated:Connect(function()
-		NameText.Text = UIIconPreview.Image
+	local function DisplayIconId(noPrefix: boolean?)
+		local shownText = UIIconPreview.Image
+		if noPrefix == true then
+			shownText = shownText:gsub("rbxassetid://", "")
+			for _, v in module.UIHolderFrame:GetDescendants() do
+				if v:IsA("TextBox") and v.Parent ~= UIButton then
+					v:ReleaseFocus()
+				end
+			end
+		end
+		NameText.Text = shownText
 		NameText:CaptureFocus()
 		NameText.SelectionStart = 0
 		NameText.CursorPosition = #NameText.Text+1
 		NameText.FocusLost:Wait()
 		NameText.Text = id.Name
-	end)
+	end
+	UIButton.MouseButton1Click:Connect(DisplayIconId)
+	UIButton.MouseButton2Click:Connect(function() DisplayIconId(true) end) -- Connects to a seperate function to pass custom argument
 end
 
 function module.Activate()
@@ -362,6 +373,7 @@ function module.Init()
 	module.SetupCustomUI(UI)
 	
 	-- API (for the bot seed calculator guy)
+	
 	
 	task.spawn(function()
 		repeat task.wait(1) until module.Reference ~= nil
